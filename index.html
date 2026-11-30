@@ -24,7 +24,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 @media (prefers-reduced-motion: reduce){.hint{animation:none}}
 html{scroll-behavior:smooth}
-#produkte-sec{border-top:0;padding-top:40px}
+#produkte-sec,.projsec{border-top:0;padding-top:40px}
 .hero h1{font-weight:400;font-size:clamp(22px,3vw,34px);letter-spacing:.01em;margin:0 0 14px;text-wrap:balance}
 .hero p{color:var(--muted);margin:0 auto;max-width:46ch}
 .cta{display:inline-block;margin-top:34px;border:1px solid var(--ink);padding:12px 26px}
@@ -208,6 +208,82 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
 .btn2{margin-top:8px;text-align:center;padding:7px;border-radius:6px;background:#0d389e;color:#fff}
 .win .body{display:grid;gap:10px;align-content:start}
 @media (max-width:860px){.shots,.dgrid{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.flow{flex-direction:column;align-items:center}}
+
+/* Leistungen: Gitter + Handy-Ansichten */
+#leistungen-sec{border-top:0;padding-top:40px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+a.svc{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .25s ease,border-color .25s ease}
+a.svc:hover{opacity:1;transform:translateY(-3px);border-color:var(--muted)}
+a.svc:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.svc .img{aspect-ratio:4/3;background:var(--soft);border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.svc svg{width:58px;height:58px;stroke:var(--ink);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-weight:400;font-size:15px;margin:14px 0 4px;letter-spacing:.02em}
+.svc p{margin:0;color:var(--muted)}
+.svc .more{margin-top:12px}
+a.svc:hover .more{color:var(--ink)}
+.mini{width:62%;display:flex;flex-direction:column;gap:6px}
+.mini i{height:14px;border-radius:7px;width:70%}
+.mini i.o{background:#3987e5;align-self:flex-end}.mini i.a{background:var(--line)}
+.mini i.s{width:45%}.mini i.l{width:85%}
+.shots.ph2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center}
+.note{margin:14px 0 0;font-size:11px}
+.phone{width:280px;max-width:100%;background:#0b0b0c;border-radius:34px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1)}
+.scr{border-radius:26px;overflow:hidden;height:540px;display:flex;flex-direction:column;font-size:11.5px;letter-spacing:0;line-height:1.45}
+.ph-top{font-size:10px;font-weight:600;padding:8px 18px 2px}
+.ph-h{display:flex;align-items:center;gap:9px;padding:6px 12px 9px}
+.ph-h .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#0d389e,#001f6b);color:#fff;font-weight:600;flex:none}
+.ph-h .nm{font-weight:600;font-size:12px}.ph-h small{opacity:.7;font-size:10px}
+.ph-b{flex:1;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;min-height:0}
+.ph-b>*{flex:none}
+.bb{max-width:84%;padding:6px 9px 4px;border-radius:12px;align-self:flex-start}
+.bb.o{align-self:flex-end}
+.bb small{display:block;text-align:right;font-size:9px;opacity:.6;margin-top:2px}
+.bb i{font-style:italic;opacity:.9}
+.day{align-self:center;font-size:9.5px;padding:2px 9px;border-radius:9px;margin:2px 0 4px}
+.kb{display:flex;gap:4px;margin-top:6px}
+.kb b{flex:1;text-align:center;font-weight:500;padding:5px 4px;border-radius:7px;font-size:10.5px}
+.ph-i{margin:8px;padding:8px 12px;border-radius:18px;font-size:11px;opacity:.75}
+/* Telegram-Stil (dunkel) */
+.tg .scr{background:#0e1621;color:#fff}.tg .ph-top,.tg .ph-h{background:#17212b}
+.tg .bb.a{background:#182533}.tg .bb.o{background:#2b5278}
+.tg .kb b{background:#2b5278;color:#fff}.tg .day{background:rgba(255,255,255,.08);color:#aab}.tg .ph-i{background:#17212b;color:#889}
+/* WhatsApp-Stil (hell) */
+.wa .scr{background:#efeae2;color:#111}.wa .ph-top,.wa .ph-h{background:#075e54;color:#fff}
+.wa .bb.a{background:#fff}.wa .bb.o{background:#d9fdd3}
+.wa .kb b{background:#f0f2f5;color:#027eb5}.wa .day{background:#fff;color:#54656f}.wa .ph-i{background:#fff;color:#667}
+/* SMS-Stil */
+.sm .scr{background:#fff;color:#111}.sm .ph-top,.sm .ph-h{background:#f6f6f8}
+.sm .bb.a{background:#e9e9eb}.sm .bb.o{background:#34c759;color:#fff}.sm .day{color:#8e8e93}
+/* Anruf */
+.call .scr{background:linear-gradient(180deg,#0d389e,#05123a);color:#fff}
+.call .ph-h{flex-direction:column;text-align:center;gap:6px;padding:18px 12px 6px}
+.call .ph-h .av{width:52px;height:52px;font-size:20px;background:rgba(255,255,255,.15)}
+.call .bb{font-size:11px}.call .bb.a{background:rgba(255,255,255,.12)}.call .bb.o{background:rgba(57,135,229,.55)}
+.call .bb small{text-align:left;opacity:.7}
+.callbar{display:flex;gap:3px;justify-content:center;align-items:center;height:22px;margin-bottom:6px}
+.callbar i{width:3px;background:#8fbaf3;border-radius:2px;height:40%}
+.callbar i:nth-child(2n){height:90%}.callbar i:nth-child(3n){height:60%}
+.refs{display:grid;gap:10px}
+a.ref{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+a.ref:hover{opacity:1;border-color:var(--muted)}
+a.ref small{color:var(--muted)}
+.win .kb b{background:rgba(57,135,229,.3);color:#fff}
+@media (max-width:860px){.sgrid{grid-template-columns:1fr}.shots.ph2{grid-template-columns:1fr;gap:32px}}
+@media (min-width:861px) and (max-width:1100px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mailv{background:#fff;color:#111;border-radius:10px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);font-size:12px;letter-spacing:0;line-height:1.55;max-width:460px;width:100%}
+.mailv .bar{background:#e9ebf0;padding:9px 12px;display:flex;gap:6px;align-items:center}
+.mailv .bar i{width:10px;height:10px;border-radius:50%;background:#c5c9d2}
+.mailv .bar span{margin-left:12px;font-size:10px;color:#6b7280}
+.mv-b{padding:18px 20px 20px}
+.mv-s{font-size:15px;font-weight:600;margin-bottom:10px}
+.mv-m{display:flex;gap:10px;align-items:center;font-size:11px;color:#6b7280;padding-bottom:12px;border-bottom:1px solid #eceef2}
+.mv-m b{color:#111}
+.av2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#0d389e,#001f6b);color:#fff!important;font-size:11px;flex:none}
+.mv-t p{margin:12px 0 0}
+.mv-cal{display:flex;gap:10px;align-items:center;margin-top:16px;border:1px solid #e3e6ec;border-radius:8px;padding:10px 12px;font-size:11px}
+.mv-cal>div{flex:1}
+.mv-cal>span{background:#0d389e;color:#fff;border-radius:6px;padding:5px 10px;font-size:10.5px}
 </style>
 </head>
 <body>
@@ -220,7 +296,8 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
   </div>
   <nav class="up" aria-label="Menü">
     <a href="#ueber-mich"><span class="de">Über mich</span><span class="en">About</span></a>
-    <a href="#produkte"><span class="de">Produkte</span><span class="en">Products</span></a>
+    <a href="#leistungen"><span class="de">Leistungen</span><span class="en">Services</span></a>
+    <a href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a>
     <a href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a>
   </nav>
   <div class="foot up"><span class="de">KI-Beratung</span><span class="en">AI consulting</span><br>Frankfurt am Main<br><a href="#impressum"><span class="de">Impressum</span><span class="en">Legal notice</span></a> · <a href="#datenschutz"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></div>
@@ -231,8 +308,15 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
     <div class="hero">
       <h1><span class="de">KI-Lösungen, die Ihren Alltag vereinfachen.</span><span class="en">AI solutions that simplify your everyday work.</span></h1>
     </div>
-    <section id="produkte-sec">
-      <div class="label up"><span class="de">Produkte</span><span class="en">Products</span></div>
+    <section id="leistungen-sec">
+      <div class="label up"><span class="de">Leistungen</span><span class="en">Services</span></div>
+      <div class="sgrid"><a class="svc" href="#agent"><div class="img"><div class="mini tg"><i class="o"></i><i class="a"></i><i class="o s"></i><i class="a l"></i></div></div><h3><span class="de">Persönlicher KI-Agent</span><span class="en">Personal AI agent</span></h3><p><span class="de">Ihr Assistent in Telegram und WhatsApp: Mails, Termine, Erinnerungen.</span><span class="en">Your assistant in Telegram and WhatsApp: email, appointments, reminders.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a><a class="svc" href="#mail"><div class="img"><svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="M6 14l18 13 18-13"/><circle cx="38" cy="12" r="5" fill="#3987e5" stroke="none"/></svg></div><h3><span class="de">KI-E-Mail-Agent</span><span class="en">AI email agent</span></h3><p><span class="de">Sortiert Ihr Postfach und schreibt Antwortentwürfe zur Freigabe.</span><span class="en">Sorts your inbox and drafts replies for approval.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a><a class="svc" href="#phone"><div class="img"><svg viewBox="0 0 48 48"><path d="M14 8h6l3 8-4 3a22 22 0 0 0 10 10l3-4 8 3v6a3 3 0 0 1-3 3C20 37 11 28 11 11a3 3 0 0 1 3-3z"/><path d="M30 10a10 10 0 0 1 8 8M30 4a16 16 0 0 1 14 14"/></svg></div><h3><span class="de">KI-Telefonassistent</span><span class="en">AI phone assistant</span></h3><p><span class="de">Nimmt Anrufe an, bucht Termine, schickt Ihnen eine Notiz.</span><span class="en">Answers calls, books appointments, sends you a note.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a><a class="svc" href="#sms"><div class="img"><svg viewBox="0 0 48 48"><path d="M8 10h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H20l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/><path d="M14 19h20M14 25h12"/></svg></div><h3><span class="de">Automatische SMS</span><span class="en">Automated SMS</span></h3><p><span class="de">Erinnern, bestätigen, verschieben – weniger Terminausfälle.</span><span class="en">Remind, confirm, reschedule – fewer no-shows.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a><a class="svc" href="#software"><div class="img"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="26" rx="3"/><path d="M5 15h38M18 41h12M24 35v6M15 22l-4 3 4 3M33 22l4 3-4 3M27 20l-6 10"/></svg></div><h3><span class="de">Individuelle Software</span><span class="en">Custom software</span></h3><p><span class="de">Apps für Ihre Abläufe – Mac, iPhone, Browser.</span><span class="en">Apps for your processes – Mac, iPhone, browser.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a><a class="svc" href="#web"><div class="img"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="3"/><path d="M5 15h38"/><circle cx="10" cy="11.5" r="1"/><circle cx="14" cy="11.5" r="1"/><path d="M12 22h24M12 28h16M12 34h20"/></svg></div><h3><span class="de">Webdesign</span><span class="en">Web design</span></h3><p><span class="de">Schlichte, schnelle Websites, zweisprachig, ohne Cookies.</span><span class="en">Clean, fast websites, bilingual, no cookies.</span></p><p class="more up"><span class="de">Ansehen</span><span class="en">View</span> →</p></a></div>
+    </section>
+  </div>
+
+  <div class="view" id="v-projekte">
+    <section id="projekte-sec" class="projsec">
+      <div class="label up"><span class="de">Projekte</span><span class="en">Projects</span></div>
     <a class="product" href="#crm">
       <div class="txt">
         <div class="up" style="color:var(--muted)">01 · <span class="st"><span class="de">Im Einsatz</span><span class="en">In use</span></span></div>
@@ -412,28 +496,12 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         </div></div>
       </div>
     </a>
-    <a class="product" href="#web">
-      <div class="txt">
-        <div class="up" style="color:var(--muted)">06 · <span class="st"><span class="de">Angebot</span><span class="en">Service</span></span></div>
-        <h3>agra WEB</h3>
-        <p><span class="de">Webdesign für Ihr Unternehmen. Schlicht, schnell und auf jedem Gerät lesbar, zweisprachig, hell und dunkel, ohne Cookies. Wie diese Seite.</span><span class="en">Web design for your business. Clean, fast and readable on every device, bilingual, light and dark, no cookies. Like this site.</span></p>
-        <p class="up"><span class="de">Websites · Hosting</span><span class="en">Websites · hosting</span></p>
-        <p class="more up"><span class="de">Mehr erfahren</span><span class="en">Learn more</span> →</p>
-      </div>
-      <div class="web" role="img" aria-label="Beispiel einer Website">
-        <div class="bar"><i></i><i></i><i></i><span><span class="de">ihr-unternehmen.de</span><span class="en">your-business.com</span></span></div>
-        <div class="pg">
-          <div class="sb"><b class="l"></b><b></b><b style="width:80%"></b><b style="width:60%"></b></div>
-          <div class="ct"><h4><span class="de">Ihr Unternehmen, klar erklärt.</span><span class="en">Your business, clearly explained.</span></h4><p><span class="de">Eine Seite, die sagt, was Sie tun, und wie man Sie erreicht.</span><span class="en">A site that says what you do and how to reach you.</span></p><span class="btn"><span class="de">KONTAKT</span><span class="en">CONTACT</span></span><div class="row3"><i></i><i></i><i></i></div></div>
-        </div>
-      </div>
-    </a>
     </section>
   </div>
 
   <div class="view" id="v-crm">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
       <div class="dhead">
         <h2>agraCRM</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
@@ -511,12 +579,12 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SwiftUI</span><span>SwiftData</span><span>Swift Charts</span><span><span class="de">keine Fremdpakete</span><span class="en">no third-party packages</span></span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: Mac-App im täglichen Einsatz, iOS-Version in Planung.</span><span class="en">As of 26 Nov 2026: Mac app in daily use, iOS version planned.</span></p></div>
       </div>
-      <a class="nextp up" href="#trade"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agraTRADE →</a>
+      <a class="nextp up" href="#trade"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraTRADE →</a>
     </section>
   </div>
   <div class="view" id="v-trade">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
       <div class="dhead">
         <h2>agraTRADE</h2>
         <span class="pillst up"><span class="de">Testbetrieb</span><span class="en">Testing</span></span>
@@ -582,12 +650,12 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SwiftUI</span><span>SwiftData</span><span>Kraken REST</span><span>mempool.space</span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: 10 Bots im Testbetrieb, Daten werden für spätere Backtests gesammelt.</span><span class="en">As of 26 Nov 2026: 10 bots in test mode, data is being recorded for later backtests.</span></p></div>
       </div>
-      <a class="nextp up" href="#career"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agraCAREER →</a>
+      <a class="nextp up" href="#career"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCAREER →</a>
     </section>
   </div>
   <div class="view" id="v-career">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
       <div class="dhead">
         <h2>agraCAREER</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
@@ -648,12 +716,12 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SwiftUI</span><span>Claude Code</span><span><span class="de">CSV als Datenbasis</span><span class="en">CSV as data layer</span></span><span>WebKit</span><span><span class="de">kein Login, Netz nur für den Browser</span><span class="en">no login, network only for the browser</span></span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 27.11.2026: täglich im Einsatz, zuletzt eingebauter Browser mit Tabs und Ausfüll-Profilen ergänzt.</span><span class="en">As of 27 Nov 2026: in daily use, built-in browser with tabs and autofill profiles added recently.</span></p></div>
       </div>
-      <a class="nextp up" href="#chat"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agraCHAT →</a>
+      <a class="nextp up" href="#chat"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCHAT →</a>
     </section>
   </div>
   <div class="view" id="v-chat">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
       <div class="dhead">
         <h2>agraCHAT</h2>
         <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
@@ -688,12 +756,12 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SwiftUI</span><span>Ollama</span><span>RAG</span><span>Embeddings</span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: Logik fertig und an echten Dateien geprüft, App in Entwicklung.</span><span class="en">As of 26 Nov 2026: logic finished and tested on real files, app in development.</span></p></div>
       </div>
-      <a class="nextp up" href="#browse"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agraBROWSE →</a>
+      <a class="nextp up" href="#browse"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraBROWSE →</a>
     </section>
   </div>
   <div class="view" id="v-browse">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
       <div class="dhead">
         <h2>agraBROWSE</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
@@ -727,14 +795,211 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>JavaScript</span><span>Safari Web Extension</span><span>Manifest V3</span><span><span class="de">ohne KI, offline</span><span class="en">no AI, offline</span></span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: Version 1.1 installiert und auf echten Seiten geprüft.</span><span class="en">As of 26 Nov 2026: version 1.1 installed and tested on real sites.</span></p></div>
       </div>
-      <a class="nextp up" href="#web"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agra WEB →</a>
+      <a class="nextp up" href="#crm"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCRM →</a>
+    </section>
+  </div>
+    <div class="view" id="v-agent">
+    <section class="detail">
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
+      <div class="dhead">
+        <h2><span class="de">Persönlicher KI-Agent</span><span class="en">Personal AI agent</span></h2>
+        <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
+      </div>
+      <p class="dlead"><span class="de">Ihr eigener Assistent in Telegram oder WhatsApp. Sie schreiben oder sprechen, wie mit einem Menschen – er schreibt Mails, trägt Termine ein, erinnert Sie und organisiert Ihren Alltag. Vor jedem Versand fragt er nach.</span><span class="en">Your own assistant in Telegram or WhatsApp. Write or speak as you would to a person – it drafts emails, books appointments, reminds you and organises your day. It asks before sending anything.</span></p>
+      <p class="up dplat"><span class="de">Telegram · WhatsApp · Sprachnachrichten</span><span class="en">Telegram · WhatsApp · voice messages</span></p>
+      <div class="shots ph2"><div class="phone tg"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Agra Assistent</div><small><span class="de">Bot · online</span><span class="en">bot · online</span></small></div></div><div class="ph-b"><div class="day"><span class="de">Heute</span><span class="en">Today</span></div><div class="bb o"><span class="de">Schreib eine Mail an Herrn Becker und mach einen Termin für die Besichtigung nächste Woche aus.</span><span class="en">Email Mr Becker and set up a viewing appointment for next week.</span><small>09:12</small></div><div class="bb a"><span class="de">Entwurf an <b>t.becker@beispiel.de</b>:<br><i>Sehr geehrter Herr Becker, gerne würde ich die Besichtigung mit Ihnen abstimmen. Passt Ihnen Dienstag, 8.12., 10 Uhr oder Mittwoch, 9.12., 15 Uhr?</i></span><span class="en">Draft to <b>t.becker@example.com</b>:<br><i>Dear Mr Becker, I'd like to arrange the viewing. Would Tuesday 8 Dec at 10 am or Wednesday 9 Dec at 3 pm suit you?</i></span><div class="kb"><b><span class="de">Senden</span><span class="en">Send</span></b><b><span class="de">Ändern</span><span class="en">Edit</span></b></div><small>09:12</small></div><div class="bb o"><span class="de">Senden</span><span class="en">Send</span><small>09:13</small></div><div class="bb a"><span class="de">Herr Becker hat geantwortet: <b>Di 8.12., 10:00</b> passt. Im Kalender eingetragen ✓</span><span class="en">Mr Becker replied: <b>Tue 8 Dec, 10:00</b> works. Added to your calendar ✓</span><small>11:47</small></div></div><div class="ph-i"><span><span class="de">Nachricht</span><span class="en">Message</span></span></div></div></div><div class="phone wa"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Agra Assistent</div><small><span class="de">online</span><span class="en">online</span></small></div></div><div class="ph-b"><div class="day"><span class="de">Heute</span><span class="en">Today</span></div><div class="bb o"><span class="de">Setz mir einen Termin Do 14 Uhr Zahnarzt und erinner mich am Vortag</span><span class="en">Book dentist Thu 2 pm and remind me the day before</span><small>18:02</small></div><div class="bb a"><span class="de">Eingetragen: <b>Do 3.12., 14:00 Zahnarzt</b>. Erinnerung am Mi um 18:00 ⏰</span><span class="en">Booked: <b>Thu 3 Dec, 14:00 dentist</b>. Reminder Wed at 18:00 ⏰</span><small>18:02</small></div><div class="bb o"><span class="de">Was steht morgen an?</span><span class="en">What's on tomorrow?</span><small>18:05</small></div><div class="bb a"><span class="de">Morgen, Mo 30.11.:<br>• 09:30 Telefonat Steuerkanzlei<br>• 13:00 Mittag mit Sara<br>• 17:00 Fitnessstudio<br>Offen: Angebot an Krämer schicken.</span><span class="en">Tomorrow, Mon 30 Nov:<br>• 09:30 call with tax office<br>• 13:00 lunch with Sara<br>• 17:00 gym<br>Open: send quote to Krämer.</span><small>18:05</small></div><div class="bb o"><span class="de">Schreib Sara, dass ich 15 Min später komme</span><span class="en">Tell Sara I'll be 15 min late</span><small>12:41</small></div><div class="bb a"><span class="de">Nachricht an Sara gesendet ✓</span><span class="en">Message sent to Sara ✓</span><small>12:41</small></div></div><div class="ph-i"><span><span class="de">Nachricht</span><span class="en">Message</span></span></div></div></div></div>
+      <div class="label up" style="margin-top:56px"><span class="de">Beispiel: Termin verschieben</span><span class="en">Example: moving an appointment</span></div><div class="shots ph2"><div class="phone tg"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Agra Assistent</div><small><span class="de">Bot · online</span><span class="en">bot · online</span></small></div></div><div class="ph-b"><div class="day"><span class="de">Mo 7.12.</span><span class="en">Mon 7 Dec</span></div><div class="bb o"><span class="de">Verschieb den Termin mit Herrn Becker morgen um 30 Minuten nach hinten und sag ihm Bescheid.</span><span class="en">Push tomorrow's appointment with Mr Becker back by 30 minutes and let him know.</span><small>16:20</small></div><div class="bb a"><span class="de">Termin: <b>Di 8.12., 10:00</b> Besichtigung, Herr Becker.<br>Neu: <b>10:30–11:30</b>.<br>Förmliche Mail an Herrn Becker ist vorbereitet.</span><span class="en">Appointment: <b>Tue 8 Dec, 10:00</b> viewing, Mr Becker.<br>New: <b>10:30–11:30</b>.<br>A formal email to Mr Becker is ready.</span><div class="kb"><b><span class="de">Zeigen</span><span class="en">Show</span></b><b><span class="de">Senden</span><span class="en">Send</span></b></div><small>16:20</small></div><div class="bb o"><span class="de">Senden</span><span class="en">Send</span><small>16:21</small></div><div class="bb a"><span class="de">Gesendet ✓ Kalender auf 10:30 geändert, Einladung aktualisiert.</span><span class="en">Sent ✓ Calendar moved to 10:30, invitation updated.</span><small>16:21</small></div><div class="bb a"><span class="de">Herr Becker hat bestätigt: 10:30 passt 👍</span><span class="en">Mr Becker confirmed: 10:30 works 👍</span><small>16:48</small></div></div><div class="ph-i"><span><span class="de">Nachricht</span><span class="en">Message</span></span></div></div></div><div class="shot"><div class="mailv" role="img" aria-label="E-Mail beim Empfänger">
+        <div class="bar"><i></i><i></i><i></i><span><span class="de">Posteingang – Thomas Becker</span><span class="en">Inbox – Thomas Becker</span></span></div>
+        <div class="mv-b">
+          <div class="mv-h">
+            <div class="mv-s"><span class="de">Terminverschiebung: Besichtigung am 8.12.</span><span class="en">Rescheduling: viewing on 8 Dec</span></div>
+            <div class="mv-m"><b class="av2">MS</b><div><b>Max Schneider</b> &lt;m.schneider@<span class="de">beispiel</span><span class="en">example</span>.de&gt;<br><span class="de">An</span><span class="en">To</span>: Thomas Becker · <span class="de">Mo 7.12.2026, 16:21</span><span class="en">Mon 7 Dec 2026, 16:21</span></div></div>
+          </div>
+          <div class="mv-t">
+            <p><span class="de">Sehr geehrter Herr Becker,</span><span class="en">Dear Mr Becker,</span></p>
+            <p><span class="de">leider muss ich unseren Termin zur Besichtigung morgen, Dienstag, den 8. Dezember, um 30 Minuten verschieben. Neuer Beginn ist <b>10:30 Uhr</b>, der Treffpunkt bleibt unverändert.</span><span class="en">unfortunately I need to move our viewing appointment tomorrow, Tuesday 8 December, by 30 minutes. The new start time is <b>10:30 am</b>; the meeting point stays the same.</span></p>
+            <p><span class="de">Ich bitte die kurzfristige Änderung zu entschuldigen. Sollte Ihnen die neue Uhrzeit nicht passen, geben Sie mir bitte kurz Bescheid – dann finden wir gerne einen anderen Termin.</span><span class="en">Please excuse the short notice. If the new time does not suit you, just let me know and we will find another slot.</span></p>
+            <p><span class="de">Mit freundlichen Grüßen</span><span class="en">Kind regards</span><br>Max Schneider</p>
+          </div>
+          <div class="mv-cal"><b>📅</b><div><b><span class="de">Aktualisiert: Besichtigung</span><span class="en">Updated: viewing</span></b><br><span class="de">Di 8.12.2026 · 10:30–11:30</span><span class="en">Tue 8 Dec 2026 · 10:30–11:30</span></div><span><span class="de">Annehmen</span><span class="en">Accept</span></span></div>
+        </div>
+      </div></div></div><p class="muted note"><span class="de">Links Ihr Auftrag an den Agenten, rechts die E-Mail, die beim Empfänger ankommt.</span><span class="en">Left: your instruction to the agent. Right: the email the recipient receives.</span></p>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
+      <div class="flow"><div class="node"><span class="de">Nachricht</span><span class="en">Message</span><small><span class="de">Text oder Sprache</span><span class="en">text or voice</span></small></div><span class="arr">→</span><div class="node"><span class="de">KI-Agent</span><span class="en">AI agent</span><small><span class="de">versteht den Auftrag</span><span class="en">understands the task</span></small></div><span class="arr">→</span><div class="node"><span class="de">Ihre Dienste</span><span class="en">Your services</span><small><span class="de">Mail · Kalender · Kontakte</span><span class="en">mail · calendar · contacts</span></small></div><span class="arr">→</span><div class="node"><span class="de">Freigabe</span><span class="en">Approval</span><small><span class="de">Sie bestätigen</span><span class="en">you confirm</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Mails schreiben, beantworten und nachfassen</span><span class="en">Write, answer and follow up emails</span></li><li><span class="de">Termine eintragen, verschieben, absagen</span><span class="en">Book, move and cancel appointments</span></li><li><span class="de">Erinnerungen, To-dos, Tagesüberblick am Morgen</span><span class="en">Reminders, to-dos, morning briefing</span></li><li><span class="de">Sprachnachrichten verstehen</span><span class="en">Understands voice messages</span></li><li><span class="de">Vor dem Senden immer Freigabe</span><span class="en">Always asks before sending</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>Telegram Bot API</span><span>WhatsApp Business</span><span>Google / Microsoft 365 / iCloud</span><span><span class="de">Sprach-KI</span><span class="en">speech AI</span></span><span><span class="de">EU-Hosting möglich</span><span class="en">EU hosting possible</span></span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
+          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
+      </div>
+      <a class="nextp up" href="#mail"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">KI-E-Mail-Agent</span><span class="en">AI email agent</span> →</a>
+    </section>
+  </div>
+  <div class="view" id="v-mail">
+    <section class="detail">
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
+      <div class="dhead">
+        <h2><span class="de">KI-E-Mail-Agent</span><span class="en">AI email agent</span></h2>
+        <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
+      </div>
+      <p class="dlead"><span class="de">Der Agent liest Ihr Postfach, sortiert nach Anfragen, Rechnungen und Unwichtigem, schreibt Antwortentwürfe in Ihrem Ton und meldet sich morgens mit einer Zusammenfassung. Gesendet wird nur, was Sie freigeben.</span><span class="en">The agent reads your mailbox, sorts requests, invoices and noise, drafts replies in your tone and sends you a morning summary. Only what you approve gets sent.</span></p>
+      <p class="up dplat"><span class="de">Gmail · Outlook · iCloud · IMAP</span><span class="en">Gmail · Outlook · iCloud · IMAP</span></p>
+      <div class="shots ph2"><div class="shot"><div class="win" role="img" aria-label="E-Mail-Agent, Posteingang">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h"><span class="de">Posteingang</span><span class="en">Inbox</span></div>
+          <div class="it on"><span class="de">Anfragen</span><span class="en">Requests</span> <small>3</small></div>
+          <div class="it"><span class="de">Rechnungen</span><span class="en">Invoices</span> <small>5</small></div>
+          <div class="it"><span class="de">Termine</span><span class="en">Appointments</span> <small>2</small></div>
+          <div class="it">Newsletter <small>14</small></div>
+          <div class="it">Spam <small>9</small></div>
+          <div class="h"><span class="de">Heute</span><span class="en">Today</span></div>
+          <div class="it"><span class="de">Entwürfe</span><span class="en">Drafts</span> <small>3</small></div>
+          <div class="it"><span class="de">Gesendet</span><span class="en">Sent</span> <small>7</small></div>
+        </div>
+        <div class="body">
+          <div class="title"><span class="de">Anfragen</span><span class="en">Requests</span></div>
+          <div class="c">
+            <div class="row"><span>Hausverwaltung Becker · <span class="de">Angebot Wartung</span><span class="en">maintenance quote</span></span><span class="pill o"><span class="de">dringend</span><span class="en">urgent</span></span></div>
+            <div class="row"><span>S. Yılmaz · <span class="de">Terminwunsch</span><span class="en">appointment request</span></span><span class="pill b"><span class="de">Entwurf fertig</span><span class="en">draft ready</span></span></div>
+            <div class="row"><span>Malerbetrieb Krämer · <span class="de">Rückfrage Rechnung</span><span class="en">invoice question</span></span><span class="pill g"><span class="de">beantwortet</span><span class="en">answered</span></span></div>
+          </div>
+          <div class="c">
+            <div class="t"><span class="de">Antwortentwurf an S. Yılmaz</span><span class="en">Draft reply to S. Yılmaz</span></div>
+            <div class="muted" style="line-height:1.6"><span class="de">Guten Tag Frau Yılmaz, vielen Dank für Ihre Anfrage. Gerne biete ich Ihnen Donnerstag, 3.12., um 10 Uhr an. Passt Ihnen das?</span><span class="en">Hello Ms Yılmaz, thank you for your request. I can offer Thursday 3 Dec at 10 am. Does that suit you?</span></div>
+            <div class="kb" style="margin-top:8px"><b><span class="de">Senden</span><span class="en">Send</span></b><b><span class="de">Ändern</span><span class="en">Edit</span></b><b><span class="de">Verwerfen</span><span class="en">Discard</span></b></div>
+          </div>
+        </div>
+      </div></div><div class="phone tg"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Agra Assistent</div><small><span class="de">Bot · online</span><span class="en">bot · online</span></small></div></div><div class="ph-b"><div class="day"><span class="de">Heute</span><span class="en">Today</span></div><div class="bb a"><span class="de">Guten Morgen ☀️ Seit gestern 31 Mails:<br>• 3 Anfragen (1 dringend)<br>• 5 Rechnungen – abgelegt<br>• 23 Newsletter/Spam – aussortiert</span><span class="en">Good morning ☀️ 31 emails since yesterday:<br>• 3 requests (1 urgent)<br>• 5 invoices – filed<br>• 23 newsletters/spam – sorted out</span><small>07:30</small></div><div class="bb a"><span class="de">Antwort an Frau Yılmaz (Terminwunsch) ist vorbereitet.</span><span class="en">Reply to Ms Yılmaz (appointment request) is ready.</span><div class="kb"><b><span class="de">Zeigen</span><span class="en">Show</span></b><b><span class="de">Senden</span><span class="en">Send</span></b></div><small>07:30</small></div><div class="bb o"><span class="de">Senden. Und Becker: Angebot bis Freitag zusagen</span><span class="en">Send. And Becker: promise the quote by Friday</span><small>07:34</small></div><div class="bb a"><span class="de">Beides gesendet ✓ Erinnerung für das Becker-Angebot am Do 16:00 gesetzt.</span><span class="en">Both sent ✓ Reminder for the Becker quote set for Thu 16:00.</span><small>07:34</small></div></div><div class="ph-i"><span><span class="de">Nachricht</span><span class="en">Message</span></span></div></div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
+      <div class="flow"><div class="node"><span class="de">Postfach</span><span class="en">Mailbox</span><small><span class="de">neue Mails</span><span class="en">new emails</span></small></div><span class="arr">→</span><div class="node"><span class="de">Sortieren</span><span class="en">Sort</span><small><span class="de">Anfrage · Rechnung · Spam</span><span class="en">request · invoice · spam</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span><small><span class="de">in Ihrem Ton</span><span class="en">in your tone</span></small></div><span class="arr">→</span><div class="node"><span class="de">Freigabe</span><span class="en">Approval</span><small><span class="de">per Klick oder Chat</span><span class="en">one click or chat</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Automatisch sortieren und ablegen</span><span class="en">Sort and file automatically</span></li><li><span class="de">Antwortentwürfe in Ihrem Schreibstil</span><span class="en">Draft replies in your writing style</span></li><li><span class="de">Rechnungen erkennen und weiterleiten</span><span class="en">Detect and forward invoices</span></li><li><span class="de">Tägliche Zusammenfassung per Telegram/WhatsApp</span><span class="en">Daily summary via Telegram/WhatsApp</span></li><li><span class="de">Auf Wunsch lokal, ohne Cloud</span><span class="en">Can run locally, no cloud</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>IMAP / Microsoft Graph / Gmail API</span><span><span class="de">lokale Modelle (Ollama)</span><span class="en">local models (Ollama)</span></span><span><span class="de">Anonymisierung</span><span class="en">anonymisation</span></span><span>Telegram</span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
+          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
+      </div>
+      <a class="nextp up" href="#phone"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">KI-Telefonassistent</span><span class="en">AI phone assistant</span> →</a>
+    </section>
+  </div>
+  <div class="view" id="v-phone">
+    <section class="detail">
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
+      <div class="dhead">
+        <h2><span class="de">KI-Telefonassistent</span><span class="en">AI phone assistant</span></h2>
+        <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
+      </div>
+      <p class="dlead"><span class="de">Nimmt Anrufe an, wenn Sie keine Zeit haben – rund um die Uhr, mit natürlicher Stimme. Er beantwortet häufige Fragen, bucht Termine direkt in Ihren Kalender und schickt Ihnen eine kurze Zusammenfassung jedes Gesprächs.</span><span class="en">Answers calls when you're busy – around the clock, with a natural voice. It handles common questions, books appointments straight into your calendar and sends you a short summary of every call.</span></p>
+      <p class="up dplat"><span class="de">Telefon · Kalender · SMS · WhatsApp</span><span class="en">Phone · calendar · SMS · WhatsApp</span></p>
+      <div class="shots ph2"><div class="phone call"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm"><span class="de">KI-Assistent nimmt ab</span><span class="en">AI assistant answering</span></div><small>+49 69 •••• 4417 · 01:42</small></div></div><div class="ph-b"><div class="callbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bb a"><span class="de">Praxis Dr. Wagner, hier ist die digitale Assistenz. Wie kann ich helfen?</span><span class="en">Dr Wagner's practice, this is the digital assistant. How can I help?</span><small><span class="de">KI</span><span class="en">AI</span></small></div><div class="bb o"><span class="de">Ich bräuchte einen Termin zur Kontrolle, am liebsten vormittags.</span><span class="en">I need a check-up appointment, ideally in the morning.</span><small><span class="de">Anrufer</span><span class="en">Caller</span></small></div><div class="bb a"><span class="de">Ich habe Mittwoch, 2.12., um 9:30 oder Freitag, 4.12., um 10:15. Was passt Ihnen?</span><span class="en">I have Wednesday 2 Dec at 9:30 or Friday 4 Dec at 10:15. Which suits you?</span><small><span class="de">KI</span><span class="en">AI</span></small></div><div class="bb o"><span class="de">Mittwoch, 9:30.</span><span class="en">Wednesday, 9:30.</span><small><span class="de">Anrufer</span><span class="en">Caller</span></small></div><div class="bb a"><span class="de">Eingetragen. Sie bekommen gleich eine SMS zur Bestätigung.</span><span class="en">Booked. You'll get a confirmation text shortly.</span><small><span class="de">KI</span><span class="en">AI</span></small></div></div></div></div><div class="phone wa"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Agra Assistent</div><small><span class="de">online</span><span class="en">online</span></small></div></div><div class="ph-b"><div class="day"><span class="de">Heute</span><span class="en">Today</span></div><div class="bb a"><span class="de">📞 <b>Neuer Anruf 11:02</b> (1:42 Min)<br>Frau Schäfer, Kontrolltermin<br>→ <b>Mi 2.12., 9:30</b> gebucht, SMS gesendet ✓</span><span class="en">📞 <b>New call 11:02</b> (1:42 min)<br>Ms Schäfer, check-up<br>→ <b>Wed 2 Dec, 9:30</b> booked, text sent ✓</span><small>11:04</small></div><div class="bb a"><span class="de">📞 <b>Anruf 11:20</b> (0:58 Min)<br>Malerbetrieb Krämer möchte Rückruf wegen Angebot.<br>Vorschlag: heute 15:00</span><span class="en">📞 <b>Call 11:20</b> (0:58 min)<br>Krämer painters want a call back about the quote.<br>Suggestion: today 15:00</span><div class="kb"><b><span class="de">Eintragen</span><span class="en">Add</span></b><b><span class="de">Anderer Zeitpunkt</span><span class="en">Other time</span></b></div><small>11:21</small></div><div class="bb o"><span class="de">Eintragen</span><span class="en">Add</span><small>11:25</small></div><div class="bb a"><span class="de">Rückruf 15:00 im Kalender ✓</span><span class="en">Call back 15:00 in calendar ✓</span><small>11:25</small></div></div><div class="ph-i"><span><span class="de">Nachricht</span><span class="en">Message</span></span></div></div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
+      <div class="flow"><div class="node"><span class="de">Anruf</span><span class="en">Call</span><small><span class="de">Ihre Nummer</span><span class="en">your number</span></small></div><span class="arr">→</span><div class="node"><span class="de">KI-Stimme</span><span class="en">AI voice</span><small><span class="de">versteht und antwortet</span><span class="en">understands and answers</span></small></div><span class="arr">→</span><div class="node"><span class="de">Kalender</span><span class="en">Calendar</span><small><span class="de">Termin gebucht</span><span class="en">appointment booked</span></small></div><span class="arr">→</span><div class="node"><span class="de">Zusammenfassung</span><span class="en">Summary</span><small><span class="de">per Chat oder Mail</span><span class="en">via chat or email</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Annahme rund um die Uhr oder nur bei Besetzt</span><span class="en">Answers 24/7 or only when busy</span></li><li><span class="de">Termine buchen, verschieben, absagen</span><span class="en">Book, move and cancel appointments</span></li><li><span class="de">Häufige Fragen: Öffnungszeiten, Preise, Anfahrt</span><span class="en">FAQs: opening hours, prices, directions</span></li><li><span class="de">Weiterleiten an Sie bei Dringendem</span><span class="en">Forwards urgent calls to you</span></li><li><span class="de">Gesprächsnotiz nach jedem Anruf</span><span class="en">Call note after every call</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span><span class="de">Sprach-KI</span><span class="en">speech AI</span></span><span><span class="de">Telefonie (SIP)</span><span class="en">telephony (SIP)</span></span><span><span class="de">Kalender-Anbindung</span><span class="en">calendar sync</span></span><span>SMS</span><span>WhatsApp</span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
+          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
+      </div>
+      <a class="nextp up" href="#sms"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">Automatische SMS</span><span class="en">Automated SMS</span> →</a>
+    </section>
+  </div>
+  <div class="view" id="v-sms">
+    <section class="detail">
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
+      <div class="dhead">
+        <h2><span class="de">Automatische SMS</span><span class="en">Automated SMS</span></h2>
+        <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
+      </div>
+      <p class="dlead"><span class="de">Terminerinnerungen, Bestätigungen und Rückfragen laufen automatisch per SMS oder WhatsApp. Kunden können mit einem Wort bestätigen oder verschieben, frei gewordene Termine gehen an die Warteliste.</span><span class="en">Appointment reminders, confirmations and follow-ups run automatically by SMS or WhatsApp. Customers confirm or reschedule with one word, freed slots go to the waiting list.</span></p>
+      <p class="up dplat"><span class="de">SMS · WhatsApp · Kalender</span><span class="en">SMS · WhatsApp · calendar</span></p>
+      <div class="shots ph2"><div class="phone sm"><div class="scr"><div class="ph-top">9:41</div><div class="ph-h"><b class="av">A</b><div><div class="nm">Praxis Dr. Wagner</div><small>SMS</small></div></div><div class="ph-b"><div class="day"><span class="de">Gestern 18:00</span><span class="en">Yesterday 18:00</span></div><div class="bb a"><span class="de">Erinnerung: Ihr Termin ist morgen, Di 1.12., um 9:30. Antworten Sie JA zur Bestätigung oder VERSCHIEBEN.</span><span class="en">Reminder: your appointment is tomorrow, Tue 1 Dec, at 9:30. Reply YES to confirm or MOVE.</span><small>18:00</small></div><div class="bb o"><span class="de">VERSCHIEBEN</span><span class="en">MOVE</span><small>18:14</small></div><div class="bb a"><span class="de">Kein Problem. Frei sind: 1) Do 3.12., 11:00  2) Fr 4.12., 8:30. Antworten Sie 1 oder 2.</span><span class="en">No problem. Free slots: 1) Thu 3 Dec, 11:00  2) Fri 4 Dec, 8:30. Reply 1 or 2.</span><small>18:14</small></div><div class="bb o"><span class="de">1</span><span class="en">1</span><small>18:15</small></div><div class="bb a"><span class="de">Verschoben auf Do 3.12., 11:00 ✓ Ihr alter Termin wurde freigegeben.</span><span class="en">Moved to Thu 3 Dec, 11:00 ✓ Your old slot has been released.</span><small>18:15</small></div></div></div></div><div class="shot"><div class="win" role="img" aria-label="SMS-Übersicht">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h"><span class="de">Heute</span><span class="en">Today</span></div>
+          <div class="it on"><span class="de">Termine</span><span class="en">Appointments</span> <small>24</small></div>
+          <div class="it"><span class="de">Bestätigt</span><span class="en">Confirmed</span> <small>19</small></div>
+          <div class="it"><span class="de">Verschoben</span><span class="en">Moved</span> <small>3</small></div>
+          <div class="it"><span class="de">Offen</span><span class="en">Open</span> <small>2</small></div>
+          <div class="h"><span class="de">Vorlagen</span><span class="en">Templates</span></div>
+          <div class="it"><span class="de">Erinnerung</span><span class="en">Reminder</span></div>
+          <div class="it"><span class="de">Bewertung</span><span class="en">Review</span></div>
+          <div class="it"><span class="de">Zahlung</span><span class="en">Payment</span></div>
+        </div>
+        <div class="body">
+          <div class="title"><span class="de">Erinnerungen Di 1.12.</span><span class="en">Reminders Tue 1 Dec</span></div>
+          <div class="c">
+            <div class="row"><span>08:00 · K. Schäfer</span><span class="pill g"><span class="de">bestätigt</span><span class="en">confirmed</span></span></div>
+            <div class="row"><span>08:45 · M. Demir</span><span class="pill g"><span class="de">bestätigt</span><span class="en">confirmed</span></span></div>
+            <div class="row"><span>09:30 · L. Hoffmann</span><span class="pill b"><span class="de">verschoben → Do</span><span class="en">moved → Thu</span></span></div>
+            <div class="row"><span>10:15 · A. Nowak</span><span class="pill o"><span class="de">keine Antwort</span><span class="en">no reply</span></span></div>
+            <div class="row"><span>11:00 · R. Becker</span><span class="pill g"><span class="de">bestätigt</span><span class="en">confirmed</span></span></div>
+          </div>
+          <div class="c"><div class="t"><span class="de">Freigewordener Termin 9:30</span><span class="en">Freed slot 9:30</span></div>
+            <div class="muted"><span class="de">An Warteliste angeboten: J. Wolf hat angenommen ✓</span><span class="en">Offered to waiting list: J. Wolf accepted ✓</span></div></div>
+        </div>
+      </div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
+      <div class="flow"><div class="node"><span class="de">Termin</span><span class="en">Appointment</span><small><span class="de">im Kalender</span><span class="en">in calendar</span></small></div><span class="arr">→</span><div class="node"><span class="de">Erinnerung</span><span class="en">Reminder</span><small><span class="de">am Vortag</span><span class="en">day before</span></small></div><span class="arr">→</span><div class="node"><span class="de">Antwort</span><span class="en">Reply</span><small><span class="de">JA · VERSCHIEBEN</span><span class="en">YES · MOVE</span></small></div><span class="arr">→</span><div class="node"><span class="de">Kalender</span><span class="en">Calendar</span><small><span class="de">automatisch aktuell</span><span class="en">always up to date</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Erinnerungen vor jedem Termin</span><span class="en">Reminders before every appointment</span></li><li><span class="de">Bestätigen und verschieben per Antwort</span><span class="en">Confirm and reschedule by reply</span></li><li><span class="de">Warteliste für frei gewordene Termine</span><span class="en">Waiting list for freed slots</span></li><li><span class="de">Bewertungsanfrage nach dem Termin</span><span class="en">Review request after the appointment</span></li><li><span class="de">Nur an Kunden mit Einwilligung</span><span class="en">Only to customers who opted in</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SMS-Gateway</span><span>WhatsApp Business</span><span><span class="de">Kalender-Anbindung</span><span class="en">calendar sync</span></span><span><span class="de">DSGVO-konforme Einwilligung</span><span class="en">GDPR-compliant opt-in</span></span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
+          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
+      </div>
+      <a class="nextp up" href="#software"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">Individuelle Software</span><span class="en">Custom software</span> →</a>
+    </section>
+  </div>
+  <div class="view" id="v-software">
+    <section class="detail">
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
+      <div class="dhead">
+        <h2><span class="de">Individuelle Software</span><span class="en">Custom software</span></h2>
+        <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
+      </div>
+      <p class="dlead"><span class="de">Software, die genau Ihren Ablauf abbildet statt umgekehrt: Aufträge, Kunden, Angebote, Auswertungen – als App für Mac, iPhone oder im Browser. Wiederkehrende Schritte übernimmt die KI.</span><span class="en">Software that fits your process instead of the other way round: jobs, customers, quotes, reports – as an app for Mac, iPhone or the browser. AI takes over repetitive steps.</span></p>
+      <p class="up dplat"><span class="de">macOS · iOS · Web</span><span class="en">macOS · iOS · web</span></p>
+      <div class="shots ph2"><div class="shot"><div class="win" role="img" aria-label="Beispiel einer individuellen Software">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h"><span class="de">Bereiche</span><span class="en">Areas</span></div>
+          <div class="it">Start</div>
+          <div class="it on"><span class="de">Aufträge</span><span class="en">Jobs</span></div>
+          <div class="it"><span class="de">Kunden</span><span class="en">Customers</span></div>
+          <div class="it"><span class="de">Angebote</span><span class="en">Quotes</span></div>
+          <div class="it"><span class="de">Rechnungen</span><span class="en">Invoices</span></div>
+          <div class="it"><span class="de">Auswertung</span><span class="en">Reports</span></div>
+        </div>
+        <div class="body">
+          <div class="title"><span class="de">Aufträge · Dezember</span><span class="en">Jobs · December</span></div>
+          <div class="cards">
+            <div class="c"><div class="t"><span class="de">Offen</span><span class="en">Open</span></div><div class="row"><span><span class="de">Neu</span><span class="en">New</span></span><span>6</span></div><div class="row"><span><span class="de">In Arbeit</span><span class="en">In progress</span></span><span>11</span></div><div class="row"><span><span class="de">Wartet auf Kunde</span><span class="en">Waiting for customer</span></span><span>3</span></div></div>
+            <div class="c"><div class="t"><span class="de">Diese Woche</span><span class="en">This week</span></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i class="hi" style="height:90%"></i><i style="height:55%"></i><i style="height:30%"></i></div><div class="axis"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span></div></div>
+          </div>
+          <div class="c">
+            <div class="row"><span>#2041 · <span class="de">Badsanierung Krämer</span><span class="en">Bathroom Krämer</span></span><span class="pill b"><span class="de">In Arbeit</span><span class="en">In progress</span></span></div>
+            <div class="row"><span>#2042 · <span class="de">Wartung Hausverwaltung Becker</span><span class="en">Maintenance Becker</span></span><span class="pill o"><span class="de">Angebot offen</span><span class="en">quote open</span></span></div>
+            <div class="row"><span>#2043 · <span class="de">Fassade Yılmaz</span><span class="en">Facade Yılmaz</span></span><span class="pill g"><span class="de">abgerechnet</span><span class="en">invoiced</span></span></div>
+          </div>
+        </div>
+      </div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Eigene Projekte als Referenz</span><span class="en">Own projects as reference</span></div><div class="refs"><a href="#crm" class="ref"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref"><b>agraCAREER</b><small><span class="de">Bewerbungen automatisiert</span><span class="en">Automated applications</span></small></a><a href="#chat" class="ref"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#browse" class="ref"><b>agraBROWSE</b><small><span class="de">Safari-Erweiterung</span><span class="en">Safari extension</span></small></a></div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
+      <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span><small><span class="de">klickbar</span><span class="en">clickable</span></small></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Genau auf Ihre Abläufe zugeschnitten</span><span class="en">Tailored to your processes</span></li><li><span class="de">Import aus Excel und bestehenden Listen</span><span class="en">Import from Excel and existing lists</span></li><li><span class="de">KI-Funktionen: Texte, Auswertungen, Vorschläge</span><span class="en">AI features: texts, reports, suggestions</span></li><li><span class="de">Mehrere Benutzer mit Anmeldung</span><span class="en">Multiple users with login</span></li><li><span class="de">Daten bleiben bei Ihnen</span><span class="en">Your data stays with you</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>Swift / SwiftUI</span><span>Python</span><span>JavaScript</span><span>SQLite</span><span><span class="de">lokale KI</span><span class="en">local AI</span></span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
+          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
+      </div>
+      <a class="nextp up" href="#web"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">Webdesign</span><span class="en">Web design</span> →</a>
     </section>
   </div>
   <div class="view" id="v-web">
     <section class="detail">
-      <a class="back up" href="#produkte">← <span class="de">Alle Produkte</span><span class="en">All products</span></a>
+      <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
       <div class="dhead">
-        <h2>agra WEB</h2>
+        <h2><span class="de">Webdesign</span><span class="en">Web design</span></h2>
         <span class="pillst up"><span class="de">Angebot</span><span class="en">Service</span></span>
       </div>
       <p class="dlead"><span class="de">Websites, die sagen, was Sie tun und wie man Sie erreicht. Eine Datei, kein Baukasten, keine Cookies. Gehostet bei GitHub Pages oder auf Ihrer eigenen Domain.</span><span class="en">Websites that say what you do and how to reach you. One file, no site builder, no cookies. Hosted on GitHub Pages or your own domain.</span></p>
@@ -753,7 +1018,7 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: diese Seite ist das erste Projekt.</span><span class="en">As of 26 Nov 2026: this site is the first project.</span></p></div>
       </div>
-      <a class="nextp up" href="#crm"><span class="de">Nächstes Produkt</span><span class="en">Next product</span>: agraCRM →</a>
+      <a class="nextp up" href="#agent"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">Persönlicher KI-Agent</span><span class="en">Personal AI agent</span> →</a>
     </section>
   </div>
 
@@ -867,18 +1132,20 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
 <script>
 (function(){
   var root=document.documentElement;
-  var names=["start","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","browse","web"];
-  var sec=document.getElementById("produkte-sec");
+  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","browse","web","agent","mail","phone","sms","software"];
+  var proj=["crm","trade","career","chat","browse"], svcs=["web","agent","mail","phone","sms","software"];
+  var sec=document.getElementById("leistungen-sec");
   function nav(h){document.querySelectorAll("aside nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)})}
   function show(){
-    var h=(location.hash||"").slice(1), v=h==="produkte"?"start":(names.indexOf(h)<0?"start":h);
+    var h=(location.hash||"").slice(1); if(h==="produkte")h="projekte";
+    var v=h==="leistungen"?"start":(names.indexOf(h)<0?"start":h);
     names.forEach(function(n){document.getElementById("v-"+n).classList.toggle("on",n===v)});
-    nav(h==="produkte"||["crm","trade","career","chat","browse","web"].indexOf(h)>=0?"produkte":v);
-    if(h==="produkte"){sec.scrollIntoView({behavior:"smooth"})} else {window.scrollTo(0,0)}
+    nav(h==="leistungen"||svcs.indexOf(h)>=0?"leistungen":(proj.indexOf(h)>=0?"projekte":v));
+    if(h==="leistungen"){sec.scrollIntoView({behavior:"smooth"})} else {window.scrollTo(0,0)}
   }
   window.addEventListener("scroll",function(){
     if(!document.getElementById("v-start").classList.contains("on"))return;
-    nav(sec.getBoundingClientRect().top<window.innerHeight*0.5?"produkte":"start");
+    nav(sec.getBoundingClientRect().top<window.innerHeight*0.5?"leistungen":"start");
   },{passive:true});
   function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
