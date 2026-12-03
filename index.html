@@ -113,10 +113,30 @@ main{max-width:1100px;width:100%;margin:0 auto;padding:0 40px 60px}
   aside{position:sticky;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 16px;gap:12px;z-index:5;}
   aside nav{flex-direction:row;gap:0;overflow-x:auto}
   aside nav a{padding:6px 8px;white-space:nowrap}
+  aside{flex-wrap:wrap;row-gap:10px} aside nav{width:100%;min-width:0;justify-content:space-between}
   aside .foot,.brand span{display:none}
   main{padding:0 16px 40px}
   .about,.kgrid{grid-template-columns:1fr}
 }
+
+
+/* agraWAVES: Zeitleiste, Drum-Raster, Piano-Roll */
+.tbar{display:flex;gap:8px;align-items:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbar b{font-weight:700;color:#fff}
+.tl{position:relative;display:grid;gap:5px}
+.rul,.trk{display:grid;grid-template-columns:60px 1fr;gap:6px;align-items:center}
+.rul span:last-child{display:flex;justify-content:space-between;color:var(--muted);font-size:9px}
+.trk b{font-weight:400;font-size:10px;color:#e8ecf5;white-space:nowrap;overflow:hidden;border-left:3px solid var(--cc);padding-left:5px}
+.lane{position:relative;height:22px;background:rgba(255,255,255,.05);border-radius:4px}
+.clip{position:absolute;top:2px;bottom:2px;border-radius:3px;background:var(--cc);opacity:.9;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 3px)}
+.phd{position:absolute;top:0;bottom:0;left:calc(66px + 38%);width:1px;background:#f5c542}
+.meter{display:flex;gap:3px;align-items:center}.meter i{display:block;width:44px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--good) 70%,var(--warn) 70% 88%,rgba(255,255,255,.12) 88%)}
+.seq{display:grid;grid-template-columns:60px repeat(16,minmax(0,1fr));gap:2px;align-items:center}
+.seq b{font-weight:400;font-size:10px;color:#e8ecf5;white-space:nowrap}
+.seq i{height:12px;border-radius:2px;background:rgba(255,255,255,.08)}.seq i:nth-of-type(4n+1){background:rgba(255,255,255,.14)}
+.seq i.on{background:#8fbaf3}
+.roll{position:relative;height:96px;border-radius:6px;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 12.5%)}
+.roll i{position:absolute;height:9px;border-radius:2px;background:var(--good)}
 
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1c1e; --ink:#f2f2f4; --muted:#9a9aa3; --line:#2f2f34; --soft:#26262a; color-scheme:dark;}}
 :root[data-theme="dark"]{--bg:#1c1c1e; --ink:#f2f2f4; --muted:#9a9aa3; --line:#2f2f34; --soft:#26262a; color-scheme:dark;}
@@ -307,6 +327,7 @@ a.ref small{color:var(--muted)}
   <div class="view" id="v-start">
     <div class="hero">
       <h1><span class="de">KI-Lösungen, die Ihren Alltag vereinfachen.</span><span class="en">AI solutions that simplify your everyday work.</span></h1>
+      <p style="max-width:58ch;line-height:1.7"><span class="de">Naturwissenschaft lernen heißt, die Dinge bis zu ihren Ursachen zu verfolgen. Die Stärke des Menschen ist, sozial zu sein. Darauf baut meine Spezialisierung in agentenbasierter KI auf: Ich kläre mit Ihnen Ziele und Einsatzmöglichkeiten agentenbasierter KI für Ihren Fall und mache daraus eine langfristige Beratungspartnerschaft.</span><span class="en">Learning science means tracing things back to their causes. Being social is the human strength. My specialisation in agentic AI builds on both: together we work out the goals and uses of agentic AI for your case and turn them into a long-term consulting partnership.</span></p>
     </div>
     <section id="leistungen-sec">
       <div class="label up"><span class="de">Leistungen</span><span class="en">Services</span></div>
@@ -494,6 +515,36 @@ a.ref small{color:var(--muted)}
           <div class="row"><span>Ort</span><span>Frankfurt am Main</span></div>
           <div class="btn2">In Lead-Liste · CSV für agraCRM</div>
         </div></div>
+      </div>
+    </a>
+    <a class="product" href="#waves">
+      <div class="txt">
+        <div class="up" style="color:var(--muted)">06 · <span class="st"><span class="de">In Arbeit</span><span class="en">In progress</span></span></div>
+        <h3>agraWAVES</h3>
+        <p><span class="de">Musikproduktion, minimalistisch. Sounds importieren und aufnehmen, Drums und Melodien setzen, schneiden, loopen und als Song exportieren – ohne Vorwissen.</span><span class="en">Minimal music production. Import and record sounds, add drums and melodies, cut, loop and export a song – no prior knowledge needed.</span></p>
+        <p class="up">macOS</p>
+        <p class="more up"><span class="de">Mehr erfahren</span><span class="en">Learn more</span> →</p>
+      </div>
+      <div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
+        <div class="body">
+          <div class="tbar"><b>▶ Night Drive</b><span>92 BPM</span><span>A minor</span><span style="margin-left:auto">Master</span><span class="meter"><i></i></span></div>
+          <div class="tl">
+            <div class="rul"><span></span><span><span>1</span><span>5</span><span>9</span><span>13</span><span>17</span></span></div>
+            <div class="trk" style="--cc:#3987e5"><b>Drums</b><div class="lane"><i class="clip" style="left:0%;width:48%"></i><i class="clip" style="left:50%;width:50%"></i></div></div>
+            <div class="trk" style="--cc:#2fbf4a"><b>Bass</b><div class="lane"><i class="clip" style="left:12%;width:36%"></i><i class="clip" style="left:50%;width:38%"></i></div></div>
+            <div class="trk" style="--cc:#eda100"><b>Piano</b><div class="lane"><i class="clip" style="left:0%;width:24%"></i><i class="clip" style="left:25%;width:24%"></i><i class="clip" style="left:62%;width:30%"></i></div></div>
+            <div class="trk" style="--cc:#e5484d"><b>Vocals</b><div class="lane"><i class="clip" style="left:25%;width:20%"></i><i class="clip" style="left:56%;width:28%"></i></div></div>
+            <div class="trk" style="--cc:#a46bd9"><b>Pad Loop</b><div class="lane"><i class="clip" style="left:0%;width:100%"></i></div></div>
+            <i class="phd"></i>
+          </div>
+          <div class="c"><div class="t">Clip · Vocals 2</div>
+            <div class="row"><span>Fit to Song Tempo</span><span class="pill g">on</span></div>
+            <div class="row"><span>Pitch</span><span>−2</span></div>
+            <div class="row"><span>Fade in / out</span><span>0.2 s / 1.5 s</span></div>
+          </div>
+        </div>
       </div>
     </a>
     </section>
@@ -711,7 +762,7 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Fläche</span><span>54 m²</span></div>
             <div class="row"><span>Status</span><span class="pill g">neu</span></div>
           </div></div>
-      </div></div></div></div>
+      </div></div></div>
       <div class="label up" style="margin-top:56px"><span class="de">Aufbau</span><span class="en">Structure</span></div>
       <div class="flow"><div class="node"><span class="de">KI-Agent</span><span class="en">AI agent</span><small><span class="de">2× täglich</span><span class="en">twice a day</span></small></div><span class="arr">→</span><div class="node"><span class="de">Gemeinsame Liste</span><span class="en">Shared list</span><small>CSV</small></div><span class="arr">→</span><div class="node">agraHUNT<small>SwiftUI</small></div><span class="arr">→</span><div class="node"><span class="de">Bewerben</span><span class="en">Apply</span><small>Browser · Mail · Finder</small></div></div>
       <div class="dgrid">
@@ -797,6 +848,56 @@ a.ref small{color:var(--muted)}
         <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Füllt nur leere Felder, nie Passwort, Karte oder IBAN</span><span class="en">Fills only empty fields, never password, card or IBAN</span></li><li><span class="de">Klickt nie „Akzeptieren“</span><span class="en">Never clicks “Accept”</span></li><li><span class="de">Erkennt 11 Cookie-Anbieter</span><span class="en">Recognises 11 consent providers</span></li><li><span class="de">Lead aus dem Impressum per Klick</span><span class="en">Lead from the imprint in one click</span></li><li><span class="de">Tests: 87 von 87 bestanden</span><span class="en">Tests: 87 of 87 passed</span></li></ul></div>
         <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>JavaScript</span><span>Safari Web Extension</span><span>Manifest V3</span><span><span class="de">ohne KI, offline</span><span class="en">no AI, offline</span></span></div>
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: Version 1.1 installiert und auf echten Seiten geprüft.</span><span class="en">As of 26 Nov 2026: version 1.1 installed and tested on real sites.</span></p></div>
+      </div>
+      <a class="nextp up" href="#waves"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraWAVES →</a>
+    </section>
+  </div>
+  <div class="view" id="v-waves">
+    <section class="detail">
+      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <div class="dhead">
+        <h2>agraWAVES</h2>
+        <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
+      </div>
+      <p class="dlead"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p>
+      <p class="up dplat">macOS</p>
+      <div class="shots "><div class="shot"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
+        <div class="body">
+          <div class="tbar"><b>▶ Night Drive</b><span>92 BPM</span><span>A minor</span><span style="margin-left:auto">Master</span><span class="meter"><i></i></span></div>
+          <div class="tl">
+            <div class="rul"><span></span><span><span>1</span><span>5</span><span>9</span><span>13</span><span>17</span></span></div>
+            <div class="trk" style="--cc:#3987e5"><b>Drums</b><div class="lane"><i class="clip" style="left:0%;width:48%"></i><i class="clip" style="left:50%;width:50%"></i></div></div>
+            <div class="trk" style="--cc:#2fbf4a"><b>Bass</b><div class="lane"><i class="clip" style="left:12%;width:36%"></i><i class="clip" style="left:50%;width:38%"></i></div></div>
+            <div class="trk" style="--cc:#eda100"><b>Piano</b><div class="lane"><i class="clip" style="left:0%;width:24%"></i><i class="clip" style="left:25%;width:24%"></i><i class="clip" style="left:62%;width:30%"></i></div></div>
+            <div class="trk" style="--cc:#e5484d"><b>Vocals</b><div class="lane"><i class="clip" style="left:25%;width:20%"></i><i class="clip" style="left:56%;width:28%"></i></div></div>
+            <div class="trk" style="--cc:#a46bd9"><b>Pad Loop</b><div class="lane"><i class="clip" style="left:0%;width:100%"></i></div></div>
+            <i class="phd"></i>
+          </div>
+          <div class="c"><div class="t">Clip · Vocals 2</div>
+            <div class="row"><span>Fit to Song Tempo</span><span class="pill g">on</span></div>
+            <div class="row"><span>Pitch</span><span>−2</span></div>
+            <div class="row"><span>Fade in / out</span><span>0.2 s / 1.5 s</span></div>
+          </div>
+        </div>
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraWAVES, Drum-Raster und Piano-Roll">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
+        <div class="body">
+          <div class="tbar"><b>Drums</b><span>Kit: Room</span><span>Swing 18 %</span></div>
+          <div class="seq"><b>Kick</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><b>Snare</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><b>Hi-Hat</b><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><b>Clap</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i></div>
+          <div class="tbar"><b>Piano Roll</b><span>Electric Piano</span><span>Scale: A minor</span><span>Quantize 1/8</span></div>
+          <div class="roll"><i style="left:0%;top:60px;width:12%"></i><i style="left:12.5%;top:48px;width:12%"></i><i style="left:25%;top:36px;width:12%"></i><i style="left:37.5%;top:48px;width:24%"></i><i style="left:62.5%;top:24px;width:12%"></i><i style="left:75%;top:36px;width:12%"></i><i style="left:87.5%;top:48px;width:12%"></i></div>
+        </div>
+      </div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Aufbau</span><span class="en">Structure</span></div>
+      <div class="flow"><div class="node"><span class="de">Sounds &amp; Aufnahmen</span><span class="en">Sounds &amp; recordings</span><small><span class="de">Import · Mikrofon</span><span class="en">import · microphone</span></small></div><span class="arr">→</span><div class="node"><span class="de">Spuren</span><span class="en">Tracks</span><small><span class="de">offline gerendert</span><span class="en">rendered offline</span></small></div><span class="arr">→</span><div class="node"><span class="de">Mixer &amp; Effekte</span><span class="en">Mixer &amp; effects</span><small><span class="de">Master · Limiter</span><span class="en">master · limiter</span></small></div><span class="arr">→</span><div class="node"><span class="de">Export</span><span class="en">Export</span><small><span class="de">WAV · M4A · Stems</span><span class="en">WAV · M4A · stems</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Import von MP3, WAV, M4A und AIFF, eigene Aufnahmen</span><span class="en">Import MP3, WAV, M4A and AIFF, record your own</span></li><li><span class="de">Clips schneiden, kopieren, loopen, überblenden</span><span class="en">Cut, copy, loop and crossfade clips</span></li><li><span class="de">Drum-Raster mit Kits, Swing und eigenen Samples</span><span class="en">Drum grid with kits, swing and your own samples</span></li><li><span class="de">Piano-Roll mit 7 Instrumenten, Tonart- und Akkord-Hilfe, Quantisieren</span><span class="en">Piano roll with 7 instruments, key and chord helper, quantize</span></li><li><span class="de">Fremde Loops ans Song-Tempo anpassen, Tonhöhe ±12</span><span class="en">Fit external loops to song tempo, pitch ±12</span></li><li><span class="de">Effekte pro Spur, Master mit Limiter und Pegelanzeige</span><span class="en">Per-track effects, master with limiter and meters</span></li><li><span class="de">Automatische Sicherung mit Wiederherstellung</span><span class="en">Autosave with crash recovery</span></li><li><span class="de">Export als WAV/M4A und Einzelspuren</span><span class="en">Export to WAV/M4A and stems</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>SwiftUI</span><span>AVAudioEngine</span><span>General MIDI</span><span><span class="de">31 Unit-Tests</span><span class="en">31 unit tests</span></span><span><span class="de">lokal, ohne Bezahldienste</span><span class="en">local, no paid services</span></span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 03.12.2026: Grundversion und zweite Ausbaustufe installiert. Geplant: KI-Audio (Spuren trennen, Entrauschen), eigene Stimme, KI-Assistent beim Songschreiben.</span><span class="en">As of 3 Dec 2026: base version and second release installed. Planned: AI audio (stem splitting, denoising), own voice, AI songwriting assistant.</span></p></div>
       </div>
       <a class="nextp up" href="#crm"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCRM →</a>
     </section>
@@ -985,7 +1086,7 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>#2043 · <span class="de">Fassade Yılmaz</span><span class="en">Facade Yılmaz</span></span><span class="pill g"><span class="de">abgerechnet</span><span class="en">invoiced</span></span></div>
           </div>
         </div>
-      </div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Eigene Projekte als Referenz</span><span class="en">Own projects as reference</span></div><div class="refs"><a href="#crm" class="ref"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref"><b>agraHUNT</b><small><span class="de">Job- und Wohnungssuche automatisiert</span><span class="en">Automated job and flat search</span></small></a><a href="#chat" class="ref"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#browse" class="ref"><b>agraBROWSE</b><small><span class="de">Safari-Erweiterung</span><span class="en">Safari extension</span></small></a></div></div></div>
+      </div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Eigene Projekte als Referenz</span><span class="en">Own projects as reference</span></div><div class="refs"><a href="#crm" class="ref"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref"><b>agraHUNT</b><small><span class="de">Job- und Wohnungssuche automatisiert</span><span class="en">Automated job and flat search</span></small></a><a href="#chat" class="ref"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#browse" class="ref"><b>agraBROWSE</b><small><span class="de">Safari-Erweiterung</span><span class="en">Safari extension</span></small></a><a href="#waves" class="ref"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></a></div></div></div>
       <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
       <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
       <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span><small><span class="de">klickbar</span><span class="en">clickable</span></small></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
@@ -1135,8 +1236,8 @@ a.ref small{color:var(--muted)}
 <script>
 (function(){
   var root=document.documentElement;
-  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","browse","web","agent","mail","phone","sms","software"];
-  var proj=["crm","trade","career","chat","browse"], svcs=["web","agent","mail","phone","sms","software"];
+  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","browse","waves","web","agent","mail","phone","sms","software"];
+  var proj=["crm","trade","career","chat","browse","waves"], svcs=["web","agent","mail","phone","sms","software"];
   var sec=document.getElementById("leistungen-sec");
   function nav(h){document.querySelectorAll("aside nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)})}
   function show(){
