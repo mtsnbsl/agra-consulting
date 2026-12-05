@@ -294,11 +294,21 @@ a.svc:hover .more{color:var(--ink)}
 .callbar{display:flex;gap:3px;justify-content:center;align-items:center;height:22px;margin-bottom:6px}
 .callbar i{width:3px;background:#8fbaf3;border-radius:2px;height:40%}
 .callbar i:nth-child(2n){height:90%}.callbar i:nth-child(3n){height:60%}
-.gal{position:relative;width:100%}
-.gal .gi{display:none}.gal .gi.on{display:block;animation:galin .35s ease}
+.swref{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start;margin-top:8px}
+.swside{position:sticky;top:24px}
+.swp{display:none}.swp.on{display:block;animation:galin .35s ease}
 @keyframes galin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.swref{align-items:start}
-.swref a.ref.on{border-color:var(--ink)}
+.swshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.swshots .win{grid-template-columns:1fr;min-height:0}.swshots .side{display:none}
+.swinfo{margin-top:28px;max-width:62ch}
+.swinfo h3{font-weight:400;font-size:20px;letter-spacing:.04em;margin:0 0 8px}
+.swtxt{color:var(--muted);line-height:1.7;margin:0 0 6px}
+.swinfo .more{display:inline-block;margin-top:10px;color:var(--muted)}
+button.ref{font:inherit;color:inherit;background:none;cursor:pointer;text-align:left;width:100%;display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+button.ref small{color:var(--muted)}
+button.ref:hover{border-color:var(--muted)}
+button.ref.on{border-color:var(--ink);background:var(--soft)}
+@media (max-width:860px){.swref{grid-template-columns:1fr}.swside{position:static;order:-1}.swside .refs{display:flex;flex-wrap:wrap;gap:8px}.swside button.ref{width:auto}.swside button.ref small{display:none}.swshots{grid-template-columns:1fr}}
 .refs{display:grid;gap:10px}
 a.ref{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 a.ref:hover{opacity:1;border-color:var(--muted)}
@@ -927,7 +937,7 @@ a.ref small{color:var(--muted)}
       </div>
       <p class="dlead"><span class="de">Software, die genau Ihren Ablauf abbildet statt umgekehrt: Aufträge, Kunden, Angebote, Auswertungen – als App für Mac, iPhone oder im Browser.</span><span class="en">Software that fits your process instead of the other way round: jobs, customers, quotes, reports – as an app for Mac, iPhone or the browser.</span></p>
       <p class="up dplat">macOS · iOS · Windows · Web</p>
-      <div class="shots ph2 swref"><div class="shot"><div class="gal" aria-live="polite"><div class="gi on" data-p="crm"><div class="win" role="img" aria-label="agraCRM, Ansicht Akquise">
+      <div class="swref"><div class="swmain"><div class="swp on" id="swp-crm" role="tabpanel" aria-label="agraCRM"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraCRM, Ansicht Akquise">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="h">Bereiche</div>
@@ -968,7 +978,29 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Malerbetrieb Krämer · 14:31</span><span class="pill g">Termin</span></div>
           </div>
         </div>
-      </div></div><div class="gi" data-p="trade"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraCRM, Anmeldung mit Muster">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Benutzer</div><div class="it on">Demo</div><div class="it">Team Vertrieb</div><div class="it">+ Benutzer</div></div>
+        <div class="body">
+          <div class="title">Anmelden</div>
+          <div class="cards">
+            <div class="c" style="display:grid;place-items:center;padding:18px">
+              <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><g fill="none" stroke="#3987e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20 L20 60 L20 100 L60 100 L100 100"/></g><g fill="#fff"><circle cx="20" cy="20" r="6" opacity="1"/><circle cx="60" cy="20" r="6" opacity="0.35"/><circle cx="100" cy="20" r="6" opacity="0.35"/><circle cx="20" cy="60" r="6" opacity="1"/><circle cx="60" cy="60" r="6" opacity="0.35"/><circle cx="100" cy="60" r="6" opacity="0.35"/><circle cx="20" cy="100" r="6" opacity="1"/><circle cx="60" cy="100" r="6" opacity="1"/><circle cx="100" cy="100" r="6" opacity="1"/></g></svg>
+              <div style="color:rgba(255,255,255,.62);margin-top:8px">Muster zeichnen oder PIN eingeben</div>
+            </div>
+            <div class="c"><div class="t">Sicherheit</div>
+              <div class="row"><span>PIN</span><span>4–10 Ziffern</span></div>
+              <div class="row"><span>3×3-Muster</span><span>aktiv</span></div>
+              <div class="row"><span>Passwort</span><span>Rückfallebene</span></div>
+              <div class="row"><span>Datenbank</span><span>je Benutzer</span></div>
+            </div>
+          </div>
+          <div class="c"><div class="t">Import</div>
+            <div class="row"><span>kunden-2026.xlsx</span><span class="pill g">412 Kontakte</span></div>
+            <div class="row"><span>Dubletten erkannt</span><span class="pill o">17</span></div>
+            <div class="row"><span>Anrufliste „Hausverwaltungen“</span><span class="pill b">48 offen</span></div>
+          </div></div>
+      </div></div></div><div class="swinfo"><h3>agraCRM</h3><p class="swtxt"><span class="de">Native App für den Versicherungs- und Energievertrieb. Akquise läuft über große Buttons statt Formulare, jeder Anruf landet sofort in der Statistik. Mehrere Benutzer arbeiten mit getrennten, lokalen Datenbanken.</span><span class="en">Native app for insurance and energy sales. Prospecting runs on big buttons instead of forms, every call lands in the statistics instantly. Several users work with separate local databases.</span></p><p class="up dplat">macOS · iOS <span class="de">folgt</span><span class="en">coming</span></p><a class="more up" href="#crm"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-trade" role="tabpanel" aria-label="agraTRADE"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="it">Übersicht</div>
@@ -1002,7 +1034,24 @@ a.ref small{color:var(--muted)}
             </table>
           </div>
         </div>
-      </div></div><div class="gi" data-p="career"><div class="win" role="img" aria-label="agraHUNT, Ansicht Heute">
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraTRADE, Übersicht aller Bots">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="it on">Übersicht</div><div class="h">Bots</div><div class="it">Wal Klassik</div><div class="it">Orderbuch</div><div class="it">On-Chain</div><div class="it">Trend EMA</div></div>
+        <div class="body">
+          <div class="title">Übersicht · Paper-Trading</div>
+          <div class="c"><div class="t">10 Strategien im Vergleich · 7 Tage</div>
+            <div class="row"><span>Wal Klassik</span><span class="g">+1,8 %</span></div>
+            <div class="row"><span>Orderbuch</span><span class="g">+0,9 %</span></div>
+            <div class="row"><span>RSI Rebound</span><span class="g">+0,6 %</span></div>
+            <div class="row"><span>Buy &amp; Hold</span><span class="g">+0,5 %</span></div>
+            <div class="row"><span>On-Chain</span><span>0,0 %</span></div>
+            <div class="row"><span>Trend EMA</span><span class="r">−0,4 %</span></div>
+          </div>
+          <div class="cards">
+            <div class="c"><div class="t">Gefolgte Wale</div><div class="row"><span>Adressen</span><span>10</span></div><div class="row"><span>Bewegung 24 h</span><span>3</span></div></div>
+            <div class="c"><div class="t">Risiko je Bot</div><div class="row"><span>Stop-Loss</span><span>3 %</span></div><div class="row"><span>Take-Profit</span><span>6 %</span></div></div>
+          </div></div>
+      </div></div></div><div class="swinfo"><h3>agraTRADE</h3><p class="swtxt"><span class="de">Bots folgen großen Marktteilnehmern („Walen“): Große Überweisungen auf der Blockchain sind die Vorwarnung, große Aufträge im Orderbuch die Bestätigung. Alles läuft als Paper-Trading mit Spielgeld, damit sich jede Strategie erst beweisen muss.</span><span class="en">Bots follow large market players (“whales”): large on-chain transfers are the early warning, large order-book walls the confirmation. Everything runs as paper trading with play money, so every strategy has to prove itself first.</span></p><p class="up dplat">macOS · <span class="de">Krypto-Trading</span><span class="en">Crypto trading</span></p><a class="more up" href="#trade"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-career" role="tabpanel" aria-label="agraHUNT"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraHUNT, Ansicht Heute">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="it on">Heute</div>
@@ -1036,7 +1085,22 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Produktmanager KI · Vergleichsportal</span><span class="pill b">Passung 4</span></div>
           </div>
         </div>
-      </div></div><div class="gi" data-p="chat"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraHUNT, Wohnung mit Anfrage">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Job</div><div class="it">Heute</div><div class="it">Alle Bewerbungen</div><div class="h">Wohnung</div><div class="it on">Wohnungen <small>3</small></div><div class="h">Nachrichten</div><div class="it">Posteingang <small>2</small></div></div>
+        <div class="body">
+          <div class="title">Wohnung · 2 Zimmer, Bockenheim</div>
+          <div class="c"><div class="t">Anfrage</div>
+            <div class="row"><span>Betreff</span><span>Anfrage 2-Zimmer-Wohnung</span></div>
+            <p style="margin:8px 0 10px;opacity:.85">Guten Tag Frau Muster, ich interessiere mich sehr für die Wohnung und würde sie gern besichtigen …</p>
+            <div class="row"><span></span><span class="pill b">Anfrage kopieren ⌘⇧C</span></div>
+          </div>
+          <div class="c"><div class="t">Details</div>
+            <div class="row"><span>Warmmiete</span><span>890 €</span></div>
+            <div class="row"><span>Fläche</span><span>54 m²</span></div>
+            <div class="row"><span>Status</span><span class="pill g">neu</span></div>
+          </div></div>
+      </div></div></div><div class="swinfo"><h3>agraHUNT</h3><p class="swtxt"><span class="de">Ein KI-Agent sucht zweimal täglich Stellen, bewertet sie gegen das eigene Profil und legt Anschreiben, Lebenslauf und Mail-Entwurf an. Dazu kommen Wohnungsangebote mit fertiger Anfrage und die Nachrichten aus Job- und Wohnungsportalen. Die App zeigt alles an einem Ort und öffnet mit einem Klick die Bewerbungsseite samt fertigem Upload-Ordner. Früher agraCAREER.</span><span class="en">An AI agent searches for jobs twice a day, scores them against the profile and prepares cover letter, CV and e-mail draft. Flat listings with a ready enquiry and the messages from job and flat portals come on top. The app shows everything in one place and opens the application page with a ready upload folder in one click. Formerly agraCAREER.</span></p><p class="up dplat">macOS</p><a class="more up" href="#career"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-chat" role="tabpanel" aria-label="agraCHAT"><div class="swshots"><div class="shot"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="it on">Chat</div><div class="it">Quellen</div><div class="it">Index</div><div class="h">Modell</div><div class="it">qwen3 · lokal</div></div>
         <div class="body">
@@ -1046,7 +1110,17 @@ a.ref small{color:var(--muted)}
             <div class="src"><span>trading.md · Build</span><span>CLAUDE.md</span><span>mac-installieren.sh</span></div></div>
           <div class="msg me">Und wo liegt die Adressliste?</div>
           <div class="input">Frage stellen …</div></div>
-      </div></div><div class="gi" data-p="waves"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraCHAT, Index">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="it">Chat</div><div class="it">Quellen</div><div class="it on">Index</div></div>
+        <div class="body">
+          <div class="title">Index · Agent-Ordner</div>
+          <div class="cards">
+            <div class="c"><div class="t">Eingelesen</div><div class="row"><span>Textdateien</span><span>251</span></div><div class="row"><span>PDFs</span><span>129</span></div><div class="row"><span>Abschnitte</span><span>2.513</span></div></div>
+            <div class="c"><div class="t">Einstellungen</div><div class="row"><span>Abschnitt</span><span>~1.000</span></div><div class="row"><span>Treffer</span><span>6</span></div><div class="row"><span>Kontext</span><span>8.192 Tokens</span></div></div>
+          </div>
+          <div class="c"><div class="t">Suche</div><div class="row"><span>Vektorsuche + Wortbonus</span><span class="pill b">nomic-embed</span></div><div class="row"><span>Nur geänderte Dateien neu</span><span class="pill g">aktiv</span></div></div></div>
+      </div></div></div><div class="swinfo"><h3>agraCHAT</h3><p class="swtxt"><span class="de">agraCHAT liest einen ganzen Ordner ein, zerlegt die Dateien in Abschnitte und findet per Vektorsuche die passenden Stellen. Ein lokales Sprachmodell antwortet daraus und nennt die Quellen. Grundlage für Kundenprojekte mit vertraulichen Unterlagen.</span><span class="en">agraCHAT reads a whole folder, splits the files into chunks and finds the right passages by vector search. A local language model answers from them and cites its sources. The basis for client projects with confidential documents.</span></p><p class="up dplat">macOS · <span class="de">offline</span><span class="en">offline</span></p><a class="more up" href="#chat"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-waves" role="tabpanel" aria-label="agraWAVES"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
         <div class="body">
@@ -1066,7 +1140,16 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Fade in / out</span><span>0.2 s / 1.5 s</span></div>
           </div>
         </div>
-      </div></div></div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Projekte als Referenz</span><span class="en">Projects as reference</span></div><div class="refs"><a href="#crm" class="ref" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></a><a href="#chat" class="ref" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#waves" class="ref" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></a></div></div></div>
+      </div></div><div class="shot"><div class="win " role="img" aria-label="agraWAVES, Drum-Raster und Piano-Roll">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
+        <div class="body">
+          <div class="tbar"><b>Drums</b><span>Kit: Room</span><span>Swing 18 %</span></div>
+          <div class="seq"><b>Kick</b><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><b>Snare</b><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><b>Hi-Hat</b><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><b>Clap</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i></div>
+          <div class="tbar"><b>Piano Roll</b><span>Electric Piano</span><span>Scale: A minor</span><span>Quantize 1/8</span></div>
+          <div class="roll"><i style="left:0%;top:60px;width:12%"></i><i style="left:12.5%;top:48px;width:12%"></i><i style="left:25%;top:36px;width:12%"></i><i style="left:37.5%;top:48px;width:24%"></i><i style="left:62.5%;top:24px;width:12%"></i><i style="left:75%;top:36px;width:12%"></i><i style="left:87.5%;top:48px;width:12%"></i></div>
+        </div>
+      </div></div></div><div class="swinfo"><h3>agraWAVES</h3><p class="swtxt"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p><p class="up dplat">macOS</p><a class="more up" href="#waves"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div></div><div class="swside"><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Projekte als Referenz</span><span class="en">Projects as reference</span></div><div class="refs" role="tablist"><button type="button" class="ref on" role="tab" aria-selected="true" aria-controls="swp-crm" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-trade" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-career" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-chat" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-waves" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></button></div></div></div>
       <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
       <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
       <div class="ctacol" style="margin-top:48px"><p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
@@ -1239,12 +1322,10 @@ a.ref small{color:var(--muted)}
 })();
 </script>
 <script>
-(function(){var g=document.querySelector("#v-software .gal");if(!g)return;var items=g.querySelectorAll(".gi"),refs=document.querySelectorAll("#v-software a.ref[data-p]"),i=0,t;
-function show(k){items.forEach(function(x,n){var on=x.dataset.p===k;x.classList.toggle("on",on);if(on)i=n});refs.forEach(function(r){r.classList.toggle("on",r.dataset.p===k)})}
-function next(){i=(i+1)%items.length;show(items[i].dataset.p)}
-function start(){clearInterval(t);t=setInterval(next,4000)}
-refs.forEach(function(r){r.addEventListener("mouseenter",function(){show(r.dataset.p);clearInterval(t)});r.addEventListener("focus",function(){show(r.dataset.p);clearInterval(t)});r.addEventListener("mouseleave",start)});
-show(items[0].dataset.p);start();})();
+(function(){var bs=document.querySelectorAll("#v-software button.ref[data-p]");
+bs.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.p;
+bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
+document.querySelectorAll("#v-software .swp").forEach(function(p){p.classList.toggle("on",p.id==="swp-"+k)})})});})();
 </script>
 </body>
 </html>
