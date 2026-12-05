@@ -296,14 +296,17 @@ a.svc:hover .more{color:var(--ink)}
 .callbar i:nth-child(2n){height:90%}.callbar i:nth-child(3n){height:60%}
 .swref{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;align-items:start;margin-top:8px}
 .swside{position:sticky;top:24px}
-.swp{display:none}.swp.on{display:block;animation:galin .35s ease}
+.swmain{display:grid}
+.swp{grid-area:1/1;visibility:hidden;opacity:0;display:flex;flex-direction:column}.swp.on{visibility:visible;opacity:1;transition:opacity .3s ease}
 @keyframes galin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .swshots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .swshots .win{grid-template-columns:1fr;min-height:0}.swshots .side{display:none}
-.swinfo{margin-top:28px;max-width:62ch}
+.swinfo{margin-top:28px;max-width:62ch;display:flex;flex-direction:column;align-items:flex-start}
+.swinfo .more{margin-top:auto!important;padding-top:10px}
+.swline{border:0;border-top:1px solid var(--line);margin:40px 0 0}
 .swinfo h3{font-weight:400;font-size:20px;letter-spacing:.04em;margin:0 0 8px}
 .swtxt{color:var(--muted);line-height:1.7;margin:0 0 6px}
-.swinfo .more{display:inline-block;margin-top:10px;color:var(--muted)}
+.swinfo .more{display:inline-block;color:var(--muted)}
 button.ref{font:inherit;color:inherit;background:none;cursor:pointer;text-align:left;width:100%;display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 button.ref small{color:var(--muted)}
 button.ref:hover{border-color:var(--muted)}
@@ -1150,6 +1153,7 @@ a.ref small{color:var(--muted)}
           <div class="roll"><i style="left:0%;top:60px;width:12%"></i><i style="left:12.5%;top:48px;width:12%"></i><i style="left:25%;top:36px;width:12%"></i><i style="left:37.5%;top:48px;width:24%"></i><i style="left:62.5%;top:24px;width:12%"></i><i style="left:75%;top:36px;width:12%"></i><i style="left:87.5%;top:48px;width:12%"></i></div>
         </div>
       </div></div></div><div class="swinfo"><h3>agraWAVES</h3><p class="swtxt"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p><p class="up dplat">macOS</p><a class="more up" href="#waves"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div></div><div class="swside"><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Projekte als Referenz</span><span class="en">Projects as reference</span></div><div class="refs" role="tablist"><button type="button" class="ref on" role="tab" aria-selected="true" aria-controls="swp-crm" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-trade" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-career" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-chat" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-waves" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></button></div></div></div>
+      <hr class="swline">
       <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
       <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
       <div class="ctacol" style="margin-top:48px"><p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
@@ -1325,7 +1329,10 @@ a.ref small{color:var(--muted)}
 (function(){var bs=document.querySelectorAll("#v-software button.ref[data-p]");
 bs.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.p;
 bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});
-document.querySelectorAll("#v-software .swp").forEach(function(p){p.classList.toggle("on",p.id==="swp-"+k)})})});})();
+document.querySelectorAll("#v-software .swp").forEach(function(p){p.classList.toggle("on",p.id==="swp-"+k)})})});
+function eq(){["swshots","swinfo"].forEach(function(c){var els=document.querySelectorAll("#v-software ."+c),m=0;els.forEach(function(e){e.style.minHeight="";});els.forEach(function(e){m=Math.max(m,e.offsetHeight)});els.forEach(function(e){e.style.minHeight=m+"px"})})}
+window.addEventListener("resize",eq);window.addEventListener("hashchange",function(){setTimeout(eq,0)});window.addEventListener("load",eq);
+document.querySelectorAll("button[data-lang],button[data-theme]").forEach(function(b){b.addEventListener("click",function(){setTimeout(eq,0)})});eq();})();
 </script>
 </body>
 </html>
