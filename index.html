@@ -294,6 +294,11 @@ a.svc:hover .more{color:var(--ink)}
 .callbar{display:flex;gap:3px;justify-content:center;align-items:center;height:22px;margin-bottom:6px}
 .callbar i{width:3px;background:#8fbaf3;border-radius:2px;height:40%}
 .callbar i:nth-child(2n){height:90%}.callbar i:nth-child(3n){height:60%}
+.gal{position:relative;width:100%}
+.gal .gi{display:none}.gal .gi.on{display:block;animation:galin .35s ease}
+@keyframes galin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.swref{align-items:start}
+.swref a.ref.on{border-color:var(--ink)}
 .refs{display:grid;gap:10px}
 a.ref{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 a.ref:hover{opacity:1;border-color:var(--muted)}
@@ -920,41 +925,151 @@ a.ref small{color:var(--muted)}
         <h2><span class="de">Individuelle Software</span><span class="en">Custom software</span></h2>
         <span class="pillst up"><span class="de">Leistung</span><span class="en">Service</span></span>
       </div>
-      <p class="dlead"><span class="de">Software, die genau Ihren Ablauf abbildet statt umgekehrt: Aufträge, Kunden, Angebote, Auswertungen – als App für Mac, iPhone oder im Browser. Wiederkehrende Schritte übernimmt die KI.</span><span class="en">Software that fits your process instead of the other way round: jobs, customers, quotes, reports – as an app for Mac, iPhone or the browser. AI takes over repetitive steps.</span></p>
-      <p class="up dplat"><span class="de">macOS · iOS · Web</span><span class="en">macOS · iOS · web</span></p>
-      <div class="shots ph2"><div class="shot"><div class="win" role="img" aria-label="Beispiel einer individuellen Software">
-        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
-          <div class="h"><span class="de">Bereiche</span><span class="en">Areas</span></div>
+      <p class="dlead"><span class="de">Software, die genau Ihren Ablauf abbildet statt umgekehrt: Aufträge, Kunden, Angebote, Auswertungen – als App für Mac, iPhone oder im Browser.</span><span class="en">Software that fits your process instead of the other way round: jobs, customers, quotes, reports – as an app for Mac, iPhone or the browser.</span></p>
+      <p class="up dplat">macOS · iOS · Windows · Web</p>
+      <div class="shots ph2 swref"><div class="shot"><div class="gal" aria-live="polite"><div class="gi on" data-p="crm"><div class="win" role="img" aria-label="agraCRM, Ansicht Akquise">
+        <div class="side">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Bereiche</div>
           <div class="it">Start</div>
-          <div class="it on"><span class="de">Aufträge</span><span class="en">Jobs</span></div>
-          <div class="it"><span class="de">Kunden</span><span class="en">Customers</span></div>
-          <div class="it"><span class="de">Angebote</span><span class="en">Quotes</span></div>
-          <div class="it"><span class="de">Rechnungen</span><span class="en">Invoices</span></div>
-          <div class="it"><span class="de">Auswertung</span><span class="en">Reports</span></div>
+          <div class="it on">Akquise</div>
+          <div class="it">Tagesziele</div>
+          <div class="it">Pipeline</div>
+          <div class="it">Kontakte</div>
+          <div class="it">Übersicht</div>
+          <div class="it">Rechner</div>
+          <div class="h">Heute</div>
+          <div class="it">Calls <small>18 / 30</small></div>
+          <div class="it">Entscheider <small>5 / 8</small></div>
+          <div class="it">Termine <small>2 / 2</small></div>
         </div>
         <div class="body">
-          <div class="title"><span class="de">Aufträge · Dezember</span><span class="en">Jobs · December</span></div>
+          <div class="title">Akquise</div>
           <div class="cards">
-            <div class="c"><div class="t"><span class="de">Offen</span><span class="en">Open</span></div><div class="row"><span><span class="de">Neu</span><span class="en">New</span></span><span>6</span></div><div class="row"><span><span class="de">In Arbeit</span><span class="en">In progress</span></span><span>11</span></div><div class="row"><span><span class="de">Wartet auf Kunde</span><span class="en">Waiting for customer</span></span><span>3</span></div></div>
-            <div class="c"><div class="t"><span class="de">Diese Woche</span><span class="en">This week</span></div><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i class="hi" style="height:90%"></i><i style="height:55%"></i><i style="height:30%"></i></div><div class="axis"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span></div></div>
+            <div class="c">
+              <div class="t">Beste Zeit für Entscheider</div>
+              <div class="bars"><i style="height:20%"></i><i style="height:28%"></i><i style="height:35%"></i><i style="height:42%"></i><i style="height:18%"></i><i style="height:24%"></i><i style="height:38%"></i><i class="hi" style="height:88%"></i><i style="height:46%"></i><i style="height:30%"></i></div>
+              <div class="axis"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span></div>
+            </div>
+            <div class="c">
+              <div class="t">Ergebnisse · 90 Tage</div>
+              <div class="row"><span>Nicht erreicht</span><span>212 · 52 %</span></div>
+              <div class="row"><span>Vorzimmer</span><span>71 · 17 %</span></div>
+              <div class="row"><span>Rückruf</span><span>38 · 9 %</span></div>
+              <div class="row"><span>Entscheider</span><span>56 · 14 %</span></div>
+              <div class="row"><span>Termin vereinbart</span><span>31 · 8 %</span></div>
+            </div>
           </div>
           <div class="c">
-            <div class="row"><span>#2041 · <span class="de">Badsanierung Krämer</span><span class="en">Bathroom Krämer</span></span><span class="pill b"><span class="de">In Arbeit</span><span class="en">In progress</span></span></div>
-            <div class="row"><span>#2042 · <span class="de">Wartung Hausverwaltung Becker</span><span class="en">Maintenance Becker</span></span><span class="pill o"><span class="de">Angebot offen</span><span class="en">quote open</span></span></div>
-            <div class="row"><span>#2043 · <span class="de">Fassade Yılmaz</span><span class="en">Facade Yılmaz</span></span><span class="pill g"><span class="de">abgerechnet</span><span class="en">invoiced</span></span></div>
+            <div class="t">Letzte Calls</div>
+            <div class="row"><span>Hausverwaltung Becker · 15:42</span><span class="pill g">Termin</span></div>
+            <div class="row"><span>Steuerkanzlei Yılmaz · 15:20</span><span class="pill b">Folgegespräch</span></div>
+            <div class="row"><span>Pflegedienst Sonnenhof · 14:58</span><span class="pill o">Rückruf</span></div>
+            <div class="row"><span>Malerbetrieb Krämer · 14:31</span><span class="pill g">Termin</span></div>
           </div>
         </div>
-      </div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Eigene Projekte als Referenz</span><span class="en">Own projects as reference</span></div><div class="refs"><a href="#crm" class="ref"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref"><b>agraHUNT</b><small><span class="de">Job- und Wohnungssuche automatisiert</span><span class="en">Automated job and flat search</span></small></a><a href="#chat" class="ref"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#waves" class="ref"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></a></div></div></div>
-      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten.</span><span class="en">Sample views with made-up data.</span></p>
+      </div></div><div class="gi" data-p="trade"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
+        <div class="side">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="it">Übersicht</div>
+          <div class="h">Bots</div>
+          <div class="it on">Wal Klassik <small class="g">+1,8 %</small></div>
+          <div class="it">Orderbuch <small class="g">+0,9 %</small></div>
+          <div class="it">On-Chain <small>0,0 %</small></div>
+          <div class="it">Trend EMA <small class="r">−0,4 %</small></div>
+          <div class="it">RSI Rebound <small class="g">+0,6 %</small></div>
+          <div class="it">Buy &amp; Hold <small class="g">+0,5 %</small></div>
+        </div>
+        <div class="body">
+          <div class="title">Wal Klassik · BTC/EUR</div>
+          <div class="c">
+            <div class="t">Kapitalverlauf</div>
+            <svg class="chart" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3987e5" stop-opacity=".45"/><stop offset="1" stop-color="#3987e5" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 80 L40 76 L80 82 L120 70 L160 72 L200 60 L240 64 L280 50 L320 54 L360 40 L400 34 L400 110 L0 110Z" fill="url(#fa)"/>
+              <path d="M0 80 L40 76 L80 82 L120 70 L160 72 L200 60 L240 64 L280 50 L320 54 L360 40 L400 34" fill="none" stroke="#3987e5" stroke-width="2"/>
+              <circle cx="398" cy="34" r="4" fill="#3987e5"/>
+            </svg>
+          </div>
+          <div class="c">
+            <div class="t">Trades</div>
+            <table class="t">
+              <tr><th>Zeit</th><th>Seite</th><th>Preis</th><th>G/V</th><th>Grund</th></tr>
+              <tr><td>19:10</td><td class="g">Verkauf</td><td>54.912 €</td><td class="g">+1,62 €</td><td>Verkaufswand 36 BTC</td></tr>
+              <tr><td>18:40</td><td class="g">Kauf</td><td>54.652 €</td><td>–</td><td>Kaufwand 37 BTC</td></tr>
+              <tr><td>17:39</td><td class="r">Verkauf</td><td>54.135 €</td><td class="r">−1,14 €</td><td>Stop-Loss</td></tr>
+              <tr><td>17:08</td><td class="g">Kauf</td><td>54.323 €</td><td>–</td><td>Wal-Zufluss 120 BTC</td></tr>
+            </table>
+          </div>
+        </div>
+      </div></div><div class="gi" data-p="career"><div class="win" role="img" aria-label="agraHUNT, Ansicht Heute">
+        <div class="side">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="it on">Heute</div>
+          <div class="it">Kalender</div>
+          <div class="it">Alle Bewerbungen</div>
+          <div class="h">Unterlagen</div>
+          <div class="it">Lebensläufe</div>
+          <div class="it">Anschreiben</div>
+          <div class="it">Mail-Entwürfe <small>4</small></div>
+          <div class="it">Profil &amp; Skills</div>
+        </div>
+        <div class="body">
+          <div class="title">Heute · 12 neue Stellen</div>
+          <div class="cards">
+            <div class="c"><div class="t">Suchlauf 12:13</div>
+              <div class="row"><span>Gesichtet</span><span>148</span></div>
+              <div class="row"><span>Passend</span><span>12</span></div>
+              <div class="row"><span>Anschreiben erstellt</span><span>5</span></div>
+            </div>
+            <div class="c"><div class="t">Status</div>
+              <div class="row"><span>Beworben</span><span>23</span></div>
+              <div class="row"><span>Gespräch</span><span>3</span></div>
+              <div class="row"><span>Offen</span><span>18</span></div>
+            </div>
+          </div>
+          <div class="c">
+            <div class="t">Beste Funde</div>
+            <div class="row"><span>KI-Entwickler LLM · Bank, Frankfurt</span><span class="pill g">Passung 5</span></div>
+            <div class="row"><span>AI Engineer · Beratung, Eschborn</span><span class="pill g">Passung 5</span></div>
+            <div class="row"><span>Data Scientist · Versicherung, Wiesbaden</span><span class="pill b">Passung 4</span></div>
+            <div class="row"><span>Produktmanager KI · Vergleichsportal</span><span class="pill b">Passung 4</span></div>
+          </div>
+        </div>
+      </div></div><div class="gi" data-p="chat"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="it on">Chat</div><div class="it">Quellen</div><div class="it">Index</div><div class="h">Modell</div><div class="it">qwen3 · lokal</div></div>
+        <div class="body">
+          <div class="title">agraCHAT</div>
+          <div class="msg me">Wie baue ich agraTRADE?</div>
+          <div class="msg ai">Im Ordner <b>trading/agraTRADE</b> den Build mit xcodebuild starten, dann mit dem Installationsskript in den Programme-Ordner kopieren. Deine Daten bleiben erhalten.
+            <div class="src"><span>trading.md · Build</span><span>CLAUDE.md</span><span>mac-installieren.sh</span></div></div>
+          <div class="msg me">Und wo liegt die Adressliste?</div>
+          <div class="input">Frage stellen …</div></div>
+      </div></div><div class="gi" data-p="waves"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
+        <div class="body">
+          <div class="tbar"><b>▶ Night Drive</b><span>92 BPM</span><span>A minor</span><span style="margin-left:auto">Master</span><span class="meter"><i></i></span></div>
+          <div class="tl">
+            <div class="rul"><span></span><span><span>1</span><span>5</span><span>9</span><span>13</span><span>17</span></span></div>
+            <div class="trk" style="--cc:#3987e5"><b>Drums</b><div class="lane"><i class="clip" style="left:0%;width:48%"></i><i class="clip" style="left:50%;width:50%"></i></div></div>
+            <div class="trk" style="--cc:#2fbf4a"><b>Bass</b><div class="lane"><i class="clip" style="left:12%;width:36%"></i><i class="clip" style="left:50%;width:38%"></i></div></div>
+            <div class="trk" style="--cc:#eda100"><b>Piano</b><div class="lane"><i class="clip" style="left:0%;width:24%"></i><i class="clip" style="left:25%;width:24%"></i><i class="clip" style="left:62%;width:30%"></i></div></div>
+            <div class="trk" style="--cc:#e5484d"><b>Vocals</b><div class="lane"><i class="clip" style="left:25%;width:20%"></i><i class="clip" style="left:56%;width:28%"></i></div></div>
+            <div class="trk" style="--cc:#a46bd9"><b>Pad Loop</b><div class="lane"><i class="clip" style="left:0%;width:100%"></i></div></div>
+            <i class="phd"></i>
+          </div>
+          <div class="c"><div class="t">Clip · Vocals 2</div>
+            <div class="row"><span>Fit to Song Tempo</span><span class="pill g">on</span></div>
+            <div class="row"><span>Pitch</span><span>−2</span></div>
+            <div class="row"><span>Fade in / out</span><span>0.2 s / 1.5 s</span></div>
+          </div>
+        </div>
+      </div></div></div></div><div><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Projekte als Referenz</span><span class="en">Projects as reference</span></div><div class="refs"><a href="#crm" class="ref" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></a><a href="#trade" class="ref" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></a><a href="#career" class="ref" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></a><a href="#chat" class="ref" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></a><a href="#waves" class="ref" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></a></div></div></div>
       <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
-      <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span><small><span class="de">klickbar</span><span class="en">clickable</span></small></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
-      <div class="dgrid">
-        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul><li><span class="de">Genau auf Ihre Abläufe zugeschnitten</span><span class="en">Tailored to your processes</span></li><li><span class="de">Import aus Excel und bestehenden Listen</span><span class="en">Import from Excel and existing lists</span></li><li><span class="de">KI-Funktionen: Texte, Auswertungen, Vorschläge</span><span class="en">AI features: texts, reports, suggestions</span></li><li><span class="de">Mehrere Benutzer mit Anmeldung</span><span class="en">Multiple users with login</span></li><li><span class="de">Daten bleiben bei Ihnen</span><span class="en">Your data stays with you</span></li></ul></div>
-        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>Swift / SwiftUI</span><span>Python</span><span>JavaScript</span><span>SQLite</span><span><span class="de">lokale KI</span><span class="en">local AI</span></span></div>
-          <div class="label up" style="margin-top:28px"><span class="de">Preis</span><span class="en">Price</span></div><p class="muted"><span class="de">Einrichtung zum Festpreis, danach monatliche Betreuung. Erstgespräch kostenlos.</span><span class="en">One-off setup at a fixed price, then monthly support. First call free.</span></p>
-          <p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
-      </div>
-      <a class="nextp up" href="#web"><span class="de">Nächste Leistung</span><span class="en">Next service</span>: <span class="de">Webdesign</span><span class="en">Web design</span> →</a>
+      <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
+      <div class="ctacol" style="margin-top:48px"><p><a class="cta up" href="#kontakt"><span class="de">Anfragen</span><span class="en">Get in touch</span></a></p></div>
     </section>
   </div>
   <div class="view" id="v-web">
@@ -1122,6 +1237,14 @@ a.ref small{color:var(--muted)}
   document.querySelectorAll("button[data-theme]").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.theme);store("agra-theme",b.dataset.theme)})});
   window.addEventListener("hashchange",show); show();
 })();
+</script>
+<script>
+(function(){var g=document.querySelector("#v-software .gal");if(!g)return;var items=g.querySelectorAll(".gi"),refs=document.querySelectorAll("#v-software a.ref[data-p]"),i=0,t;
+function show(k){items.forEach(function(x,n){var on=x.dataset.p===k;x.classList.toggle("on",on);if(on)i=n});refs.forEach(function(r){r.classList.toggle("on",r.dataset.p===k)})}
+function next(){i=(i+1)%items.length;show(items[i].dataset.p)}
+function start(){clearInterval(t);t=setInterval(next,4000)}
+refs.forEach(function(r){r.addEventListener("mouseenter",function(){show(r.dataset.p);clearInterval(t)});r.addEventListener("focus",function(){show(r.dataset.p);clearInterval(t)});r.addEventListener("mouseleave",start)});
+show(items[0].dataset.p);start();})();
 </script>
 </body>
 </html>
