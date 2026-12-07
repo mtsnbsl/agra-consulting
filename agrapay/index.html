@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>agraPAY</title>
+<meta name="description" content="Kassensystem-Demo im Agra-Design – nachts gebaut">
+<style>
+/* agraPAY – Kassensystem-Demo. Keine zertifizierte Kasse, TSE nur simuliert. */
+:root{
+  --blue1:#0d389e; --blue2:#001f6b; --bg:#ffffff; --soft:#f3f5f9; --ink:#111111; --muted:#6b7280; --line:#e6e8ee;
+  --card:#1c1c1e; --card2:#2a2a2d; --accent:#3987e5; --good:#2fbf4a; --warn:#eda100; --bad:#e66767;
+  --panel:#ffffff; --tile:#f3f5f9; --tileh:#e9edf5; --shadow:0 20px 60px rgba(13,30,80,.18);
+  --font:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --c-kaffee:#8a5a3b; --c-kalt:#3987e5; --c-gebaeck:#eda100; --c-snacks:#2fbf4a;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1c1c1e; --ink:#f2f2f4; --muted:#9a9aa3; --line:#2f2f34; --soft:#26262a; --panel:#1f1f22; --tile:#26262a; --tileh:#303035; --shadow:0 20px 60px rgba(0,0,0,.5); --c-kaffee:#c08a63; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1c1c1e; --ink:#f2f2f4; --muted:#9a9aa3; --line:#2f2f34; --soft:#26262a; --panel:#1f1f22; --tile:#26262a; --tileh:#303035; --shadow:0 20px 60px rgba(0,0,0,.5); --c-kaffee:#c08a63; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:13px/1.5 var(--font);letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.num{font-variant-numeric:tabular-nums}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.up{text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+.muted{color:var(--muted)}
+
+/* Layout */
+.app{display:grid;grid-template-columns:212px 1fr;height:100vh;height:100dvh}
+.side{background:linear-gradient(160deg,#123f9f,#05246e);color:#e8ecf5;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:baseline;gap:1px;padding:4px 10px 22px;color:#fff;white-space:nowrap}
+.logo .a{font-weight:300;font-size:15px;letter-spacing:.02em;opacity:.85}
+.logo .b{font-weight:700;font-size:19px;letter-spacing:.06em}
+.side .h{color:rgba(255,255,255,.55);margin:12px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#e8ecf5;text-align:left;width:100%;transition:background .15s}
+.nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;flex:none}
+.nav:hover{background:rgba(255,255,255,.08)}
+.nav.on{background:rgba(57,135,229,.38);color:#fff}
+.nav .cnt{margin-left:auto;font-size:11px;opacity:.7}
+.side .foot{margin-top:auto;display:grid;gap:8px;padding:10px}
+.demo-badge{font-size:10.5px;line-height:1.4;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:8px 10px}
+.theme-btn{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);font-size:12px;padding:6px 0}
+.theme-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5}
+.foot-row{display:flex;align-items:center;gap:8px}
+.lang-sw{display:inline-flex;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:2px}
+.lang-sw button{padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.72);transition:background .15s,color .15s}
+.lang-sw button:hover{color:#fff}
+.lang-sw button.on{background:rgba(255,255,255,.2);color:#fff}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+main{overflow:hidden;position:relative;background:var(--bg)}
+.view{display:none;height:100%;overflow:auto}
+.view.on{display:block;animation:vin .2s ease}
+@keyframes vin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pad{padding:28px 32px 40px;max-width:1180px}
+h1{font-weight:400;font-size:22px;letter-spacing:.01em;margin:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.head p{margin:4px 0 0;color:var(--muted)}
+
+/* Kasse */
+#v-kasse.on{display:grid;grid-template-columns:1fr 360px;overflow:hidden}
+.reg{overflow:auto;padding:24px 28px 40px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:all .15s;white-space:nowrap}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{margin-left:auto;min-width:170px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.tile{background:var(--tile);border-radius:14px;padding:14px 14px 12px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;transition:background .15s,transform .08s;position:relative}
+.tile:hover{background:var(--tileh)}
+.tile:active{transform:scale(.97)}
+.tile .n{font-size:13.5px;line-height:1.3;padding-right:12px}
+.tile .p{font-size:14px;font-weight:500}
+.tile .r{font-size:10.5px;color:var(--muted)}
+.tile .dot{position:absolute;top:14px;right:12px;width:7px;height:7px;border-radius:50%}
+.tile .q~.dot,.tile.has .dot{display:none}
+.tile.has .n{padding-right:22px}
+.tile .q{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:11.5px;padding:0 6px}
+.empty{color:var(--muted);text-align:center;padding:48px 16px}
+.empty svg{width:40px;height:40px;stroke:var(--muted);fill:none;stroke-width:1.1;display:block;margin:0 auto 10px}
+
+.cart{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.cart-h{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 12px}
+.cart-h h2{font-weight:400;font-size:16px;margin:0}
+.linkbtn{color:var(--muted);font-size:12px}
+.linkbtn:hover{color:var(--bad)}
+.lines{flex:1;overflow:auto;padding:0 22px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-size:13.5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.line .nm .ed{font-size:11px;color:var(--accent);opacity:0;transition:opacity .15s}
+.line:hover .nm .ed,.line .nm:focus-visible .ed{opacity:1}
+.line .nm .mods{font-size:11.5px;color:var(--accent)}
+.line .nm .note{color:var(--muted);font-style:italic}
+@media (hover:none){.line .nm .ed{opacity:.8}}
+.line .sum{text-align:right;font-weight:500}
+.line .meta{color:var(--muted);font-size:11.5px}
+.stepper{display:flex;align-items:center;gap:2px;justify-self:end}
+.stepper button{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px;line-height:1}
+.stepper button:hover{background:var(--tileh)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper span{min-width:24px;text-align:center}
+.cart-f{padding:14px 22px 22px;border-top:1px solid var(--line);display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row.total{font-size:22px;font-weight:400;margin-top:4px}
+.disc{display:flex;gap:4px}
+.disc button{padding:3px 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.disc button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pay{background:var(--blue1);color:#fff;border-radius:12px;padding:15px;font-size:15px;letter-spacing:.03em;transition:background .15s,opacity .15s;margin-top:6px}
+.pay:hover{background:#0b2f86}
+.pay:disabled{opacity:.35;cursor:default}
+:root[data-theme="dark"] .pay{background:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pay{background:var(--accent)}}
+
+/* Overlay / Sheets */
+.ov{position:fixed;inset:0;background:rgba(10,14,30,.42);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ov.on{display:flex;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(10px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-weight:400;font-size:18px;margin:0 0 4px}
+.x{float:right;color:var(--muted);font-size:20px;line-height:1;margin:-4px -4px 0 0;padding:4px 6px}
+.big{font-size:34px;font-weight:300;margin:6px 0 18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:16px}
+.seg button{padding:9px;border-radius:8px;color:var(--muted)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.lbl{color:var(--muted);margin:12px 0 6px;display:block}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{padding:8px 12px;border-radius:9px;border:1px solid var(--line);min-width:58px}
+.quick button.on{border-color:var(--accent);color:var(--accent)}
+.given{width:100%;font-size:18px;padding:10px 12px;margin-top:8px}
+.change{display:flex;justify-content:space-between;align-items:baseline;background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:14px}
+.change b{font-size:22px;font-weight:400}
+.change.ok b{color:var(--good)}
+.change.no b{color:var(--bad)}
+.terminal{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:4px}
+.spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.check{width:18px;height:18px;color:var(--good);flex:none}
+
+/* Bon */
+.receipt{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;background:#fff;color:#111;border-radius:6px;padding:20px 18px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.08);position:relative}
+.receipt .c{text-align:center}
+.receipt .r{display:flex;justify-content:space-between;gap:10px}
+.receipt hr{border:0;border-top:1px dashed #bbb;margin:8px 0}
+.receipt .t{font-size:14px;font-weight:700}
+.receipt .demo{border:1px solid #e66767;color:#b33;text-align:center;padding:5px;margin:8px 0;font-weight:700;letter-spacing:.04em}
+.receipt .small{font-size:10px;color:#555;word-break:break-all}
+.receipt.storno::after{content:"STORNO";position:absolute;top:40%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-size:46px;font-weight:700;color:rgba(230,103,103,.22);letter-spacing:.08em;pointer-events:none}
+.qr{display:block;margin:10px auto 4px;width:120px;height:120px}
+.acts{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);text-align:center}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--blue1);border-color:var(--blue1);color:#fff}
+.btn.pri:hover{background:#0b2f86}
+.btn.dan{color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* Bons */
+.list{border-top:1px solid var(--line)}
+.li{display:grid;grid-template-columns:70px 1fr auto auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.li:hover{background:var(--soft)}
+.li .nr{color:var(--muted)}
+.li .amt{text-align:right;min-width:80px;font-weight:500}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.k{color:var(--accent)}
+.tag.s{color:var(--bad)}
+.tag.z{color:var(--good)}
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+
+/* Tagesabschluss */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--soft);border-radius:14px;padding:16px 18px}
+.kpi .v{font-size:24px;font-weight:300;margin-top:4px}
+.kpi .s{color:var(--muted);font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h4{font-weight:400;margin:0 0 14px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl td,.tbl th{padding:7px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+.tbl th{color:var(--muted);font-size:11.5px}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl tr:last-child td{border-bottom:0}
+.chart svg{width:100%;height:190px;display:block}
+.chart .bar{fill:var(--accent)}
+.chart .ax{fill:var(--muted);font-size:10px}
+.chart .gl{stroke:var(--line)}
+.bars{display:grid;gap:8px}
+.hb{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12.5px}
+.hb i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;display:block}
+.hb i b{display:block;height:100%;background:var(--accent);border-radius:3px}
+.zbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:22px;padding:16px 20px;background:var(--soft);border-radius:14px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--card);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:all .25s;z-index:80;pointer-events:none;font-size:12.5px;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+:root[data-theme="dark"] .toast{background:#f2f2f4;color:#111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .toast{background:#f2f2f4;color:#111}}
+
+/* Mobil */
+.mbar,.tabbar{display:none}
+@media (max-width:860px){
+  #v-kasse.on{grid-template-columns:1fr 300px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}
+  .side{flex-direction:row;align-items:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+  .side .h,.side .nav,.side .demo-badge{display:none}
+  .logo{padding:0}
+  .side .foot{margin:0 0 0 auto;padding:0}
+  .theme-btn span{display:none}
+  .side .foot{display:flex;align-items:center;gap:10px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;color:var(--muted);font-size:10.5px}
+  .tabbar button.on{color:var(--accent)}
+  .tabbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+  #v-kasse.on{display:block;overflow:auto}
+  .reg{padding:16px 16px 96px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .search{margin-left:0;flex:1 1 100%;order:-1}
+  .cats{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
+  .cats .search{display:none}
+  .msearch{display:block!important;width:100%;margin-bottom:12px}
+  .cart{position:fixed;inset:0;z-index:40;border:0;transform:translateY(100%);transition:transform .25s ease;padding-top:env(safe-area-inset-top)}
+  .cart.open{transform:none}
+  .cart-close{display:inline-block!important}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;background:var(--blue1);color:#fff;border-radius:14px;padding:13px 16px;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(13,56,158,.35)}
+  .mbar.hide{display:none}
+  .pad{padding:18px 16px 40px}
+  .li{grid-template-columns:52px 1fr auto;gap:10px}
+  .li .tg{display:none}
+  .kpi .v{font-size:20px}
+  .sheet{padding:22px 18px}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+.msearch{display:none}
+/* Im Haus / Außer Haus */
+.mode{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:9px;padding:2px;margin:0 22px 6px;font-size:12px}
+.mode button{padding:6px 10px;border-radius:7px;color:var(--muted)}
+.mode button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.mode-note{margin:0 22px 8px;font-size:11.5px;color:var(--muted)}
+.tile .tg2{color:var(--accent)}
+.tile .lo{color:var(--warn);font-weight:500}
+.tile .so{color:var(--bad)}
+.tile.sold{opacity:.5;cursor:not-allowed}
+.tile.sold:active{transform:none}
+.stk{font-size:11.5px;text-align:right}
+.stk.low{color:var(--warn)}.stk.out{color:var(--bad)}
+/* Rechnung nach Artikeln teilen */
+.spl{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.spl .meta{color:var(--muted);font-size:11.5px}
+.spl.on .nm{color:var(--accent)}
+.splitsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.splitsum div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.splitsum b{display:block;font-size:19px;font-weight:400;margin-top:2px}
+.splitsum .sel{background:rgba(57,135,229,.12)}
+.splitsum .sel b{color:var(--accent)}
+.split-note{display:flex;align-items:center;gap:8px;margin:0 22px 8px;padding:8px 12px;border-radius:10px;background:rgba(57,135,229,.12);color:var(--accent);font-size:12px}
+.cart-split{color:var(--accent);font-size:12px;justify-self:start}
+.cart-split:hover{text-decoration:underline}
+.cart-split:disabled{color:var(--muted);text-decoration:none;cursor:default;opacity:.6}
+/* Zählprotokoll */
+.denoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin-top:8px}
+.denom{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;font-size:12px}
+.denom input{padding:6px 8px;width:100%;text-align:right}
+.denom span{color:var(--muted);text-align:right}
+details.zp{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.zp summary{cursor:pointer;color:var(--accent);font-size:12.5px}
+.li.zl{cursor:pointer}
+@media (max-width:700px){.denoms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Artikel */
+.artbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.artbar input{min-width:200px}
+.btn.inline{flex:none;padding:9px 16px}
+.al{display:grid;grid-template-columns:14px 1fr 110px 80px 80px 70px 84px 64px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.al:hover{background:var(--soft)}
+.al .dot{width:8px;height:8px;border-radius:50%}
+.al .pr{text-align:right;font-weight:500}
+.al.off{opacity:.45}
+.al .st{font-size:11px;text-align:right}
+.al-h{color:var(--muted);font-size:11.5px;border-bottom:1px solid var(--line);padding:0 4px 8px;display:grid;grid-template-columns:14px 1fr 110px 80px 80px 70px 84px 64px;gap:12px}
+.al-h .r{text-align:right}
+.frm{display:grid;gap:4px}
+.frm .lbl{margin:10px 0 2px}
+.frm input,.frm select{width:100%}
+.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.err{color:var(--bad);font-size:12px;min-height:16px;margin-top:6px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw:last-child{border-bottom:0}
+.tog{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.tog[aria-checked="true"]{background:var(--good)}
+.tog[aria-checked="true"]::after{transform:translateX(16px)}
+/* Einstellungen */
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px}
+.set .card p{margin:0 0 12px}
+.kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:11.5px;background:var(--soft)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
+@media (max-width:860px){.set{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .al,.al-h{grid-template-columns:10px 1fr auto auto 44px}
+  .al .cat,.al .rt,.al-h .cat,.al-h .rt{display:none}
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
+  .artbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .artbar input{order:-1}
+  .artbar input{min-width:0;width:100%}
+  .frm .two{grid-template-columns:1fr}
+  .kb-card{display:none}
+}
+.cart-close{display:none;color:var(--muted);font-size:13px;margin-right:12px}
+/* Tische */
+.ord{display:flex;align-items:center;gap:8px;margin:0 22px 10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ord .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.ord .pill.tb{background:rgba(57,135,229,.14);color:var(--accent)}
+.ord button.lk{color:var(--accent);font-size:12px}
+.ord button.lk:hover{text-decoration:underline}
+.area{margin:0 0 22px}
+.area h4{font-weight:400;font-size:13px;color:var(--muted);margin:0 0 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tbl-c{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:118px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s,background .15s,transform .08s;position:relative;background:var(--bg)}
+.tbl-c:hover{border-color:var(--accent)}
+.tbl-c:active{transform:scale(.98)}
+.tbl-c .tn{font-size:24px;font-weight:300;line-height:1}
+.quick button:disabled,.seg button:disabled{opacity:.38;cursor:default}
+.tbl-c .ts{font-size:11.5px;color:var(--muted)}
+.tbl-c .tv{font-size:15px;font-weight:500}
+.tbl-c.busy{background:rgba(57,135,229,.08);border-color:rgba(57,135,229,.45)}
+.tbl-c.cur{box-shadow:0 0 0 2px var(--accent) inset}
+.tbl-c .st{position:absolute;top:14px;right:14px;font-size:10.5px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tbl-c.busy .st{background:var(--accent);color:#fff}
+.tbl-c.long .st{background:var(--warn);color:#fff}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* Split */
+.parts{margin-top:12px;border-top:1px solid var(--line)}
+.parts .r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.splitrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:8px}
+.splitrow .btn{padding:10px 14px}
+/* Kassenbestand */
+.cash{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.mv:last-child{border-bottom:0}
+.diff.ok{color:var(--good)}.diff.no{color:var(--bad)}
+@media (max-width:700px){.cash{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabbar{grid-template-columns:repeat(6,1fr)!important}.tabbar button{font-size:10px}}
+/* E-Bon */
+.ebon{background:var(--soft);border-radius:16px;padding:18px 18px 14px;text-align:center}
+.ebon .shop{font-size:13px;color:var(--muted)}
+.ebon .amt{font-size:28px;font-weight:300;margin:2px 0 6px}
+.qr-big{display:block;width:208px;height:208px;margin:6px auto 8px;border-radius:10px;background:#fff;padding:6px}
+.ebon .cap{font-size:11.5px;color:var(--muted)}
+.law{font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.law b{color:var(--ink);font-weight:500}
+/* Bestand im Tagesabschluss */
+.stk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stk3 div{background:var(--soft);border-radius:12px;padding:10px 14px}
+.stk3 b{display:block;font-size:18px;font-weight:400;margin-top:2px}
+.rb{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.rb:last-child{border-bottom:0}
+.rb .lk,.lkb{color:var(--accent);font-size:12px}
+.rb .lk:hover,.lkb:hover{text-decoration:underline}
+/* Erste Schritte */
+.tour{border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin:0 0 18px;background:var(--panel)}
+.receipt .qrcap{font-size:10px;color:#555}
+.lkb{text-align:left}
+@media (max-width:700px){.acts .btn{padding:11px 4px;min-width:0;font-size:12.5px}}
+.tour-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tour-h b{font-weight:500}
+.tour-h .x{margin:0 0 0 auto;float:none}
+.tour-bar{height:3px;border-radius:2px;background:var(--soft);overflow:hidden;margin-bottom:12px}
+.tour-bar i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tour li{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;align-items:start;font-size:12.5px}
+.tour li .ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);grid-row:span 2}
+.tour li.done .ck{background:var(--good);border-color:var(--good);color:#fff}
+.tour li.done .tt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.tour li .sub{color:var(--muted);font-size:11.5px}
+.tour li.next .ck{border-color:var(--accent);color:var(--accent)}
+.tour .fin{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+@media (max-width:700px){.tour ol{grid-template-columns:1fr}.stk3{grid-template-columns:1fr 1fr}.stk3 div:first-child{grid-column:1/-1}.qr-big{width:190px;height:190px}}
+/* Tablet hochkant (701–1024 px): schmalere Seitenleiste, zwei Kachelspalten */
+@media (min-width:701px) and (max-width:1024px){.app{grid-template-columns:176px 1fr}.reg{padding:20px 20px 40px}.tiles{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}.tile{min-height:88px}.tour ol{grid-template-columns:1fr;gap:8px}.search{margin-left:0;flex:1 1 100%}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body *{visibility:hidden}
+  #bonPrint,#bonPrint *{visibility:visible}
+  #bonPrint{position:absolute;left:0;top:0;width:80mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="a">agra</span><span class="b">PAY</span></div>
+    <div class="h up">Agra Café</div>
+    <button class="nav on" data-view="kasse"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>Kasse</button>
+    <button class="nav" data-view="tische"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="5" rx="1.5"/><path d="M7 12v7M17 12v7M2 9h2M20 9h2"/></svg>Tische<span class="cnt num" id="tblCnt"></span></button>
+    <button class="nav" data-view="bons"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bons<span class="cnt num" id="bonCnt"></span></button>
+    <button class="nav" data-view="z"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tagesabschluss</button>
+    <div class="h up">Verwaltung</div>
+    <button class="nav" data-view="artikel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Artikel<span class="cnt num" id="artCnt"></span></button>
+    <button class="nav" data-view="einst"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Einstellungen</button>
+    <div class="foot">
+      <div class="demo-badge">Demo · keine zertifizierte Kasse. TSE und Signaturen sind simuliert.</div>
+      <div class="foot-row"><div class="lang-sw" role="group" aria-label="Sprache"><button data-lang="de" lang="de" title="Deutsch">DE</button><button data-lang="en" lang="en" title="English">EN</button></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="Hell/Dunkel umschalten"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="themeLbl">Design: System</span></button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Kasse -->
+    <section class="view on" id="v-kasse">
+      <div class="reg">
+        <div class="head"><div><h1>Kasse</h1><p id="regSub">Artikel antippen, um sie in den Warenkorb zu legen.</p></div></div>
+        <div id="tour"></div>
+        <input class="msearch" type="search" placeholder="Artikel suchen" aria-label="Artikel suchen" data-search>
+        <div class="cats" id="cats"></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <aside class="cart" id="cart">
+        <div class="cart-h"><div><button class="cart-close" id="cartClose">‹ Zurück</button><h2 style="display:inline" id="cartTitle">Warenkorb</h2></div><button class="linkbtn" id="clearCart">Leeren</button></div>
+        <div class="ord" id="ord"></div>
+        <div id="modeWrap"><div class="mode" id="mode" role="group" aria-label="Verzehrort"><button data-mode="haus">Im Haus</button><button data-mode="togo">Außer Haus</button></div></div>
+        <div class="mode-note" id="modeNote" hidden></div>
+        <div class="lines" id="lines"></div>
+        <div class="cart-f">
+          <div class="row muted"><span>Zwischensumme</span><span class="num" id="sub">0,00 €</span></div>
+          <div class="row muted"><span>Rabatt</span><span class="disc" id="disc"></span></div>
+          <div class="row muted" id="discRow" hidden><span>Rabatt-Betrag</span><span class="num" id="discAmt"></span></div>
+          <div class="row muted" style="font-size:11.5px"><span>enth. MwSt</span><span class="num" id="taxInfo">–</span></div>
+          <div class="row total"><span>Gesamt</span><span class="num" id="total">0,00 €</span></div>
+          <button class="pay" id="payBtn" disabled>Bezahlen</button>
+          <button class="cart-split" id="splitBtn" hidden>Rechnung nach Artikeln teilen</button>
+        </div>
+      </aside>
+      <button class="mbar hide" id="mbar"><span id="mbarCnt">0 Artikel</span><span class="num" id="mbarTot">0,00 €</span></button>
+    </section>
+
+    <!-- Tische -->
+    <section class="view" id="v-tische"><div class="pad" id="tblPad"></div></section>
+
+    <!-- Bons -->
+    <section class="view" id="v-bons">
+      <div class="pad">
+        <div class="head"><div><h1>Bons</h1><p>Alle Belege. Storno erzeugt eine Gegenbuchung – nichts wird gelöscht.</p></div></div>
+        <div class="filters" id="bonFilters"></div>
+        <div class="list" id="bonList"></div>
+      </div>
+    </section>
+
+    <!-- Artikel -->
+    <section class="view" id="v-artikel"><div class="pad" id="artPad"></div></section>
+    <!-- Einstellungen -->
+    <section class="view" id="v-einst"><div class="pad" id="setPad"></div></section>
+
+    <!-- Tagesabschluss -->
+    <section class="view" id="v-z">
+      <div class="pad" id="zPad"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="on" data-view="kasse"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>Kasse</button>
+    <button data-view="tische"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="5" rx="1.5"/><path d="M7 12v7M17 12v7M2 9h2M20 9h2"/></svg>Tische</button>
+    <button data-view="bons"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Bons</button>
+    <button data-view="z"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Abschluss</button>
+    <button data-view="artikel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Artikel</button>
+    <button data-view="einst"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
+  </nav>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="srLive" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+/* QR Code Generator for JavaScript – Copyright (c) 2009 Kazuhiko Arase – MIT-Lizenz (qrcode-generator 1.4.4, gekürzt). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(t,r){var e=n("友");if(2!=e.length||38726!=(e[0]<<8|e[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)};
+</script>
+<script>
+(function(){
+"use strict";
+/* ---------- Daten ---------- */
+const DEFAULT_SHOP={name:"Agra Café",street:"Musterstraße 12",city:"60311 Frankfurt am Main",tax:"St.-Nr. 000/000/00000 (Demo)",kasse:"AK-DEMO-01",tse:"TSE-DEMO-7F3A2C"};
+const CATS=[{id:"kaffee",n:"Kaffee"},{id:"kalt",n:"Kaltgetränke"},{id:"gebaeck",n:"Gebäck"},{id:"snacks",n:"Snacks"}];
+/* Milchgetränke mit mind. 75 % Milch: außer Haus 7 % (Demo-Annahme) */
+const MILK=["Latte Macchiato","Heiße Schokolade"];
+/* Bestand nur für Stückware (Gebäck, Snacks, Flaschen); Getränke aus der Maschine ohne Bestand */
+const STOCK={"Croissant":14,"Pain au Chocolat":9,"Zimtschnecke":6,"Bananenbrot":4,"Käsekuchen":8,"Bagel Frischkäse":7,"Quiche Lorraine":3,"Panini Caprese":10,"Hauslimonade":12,"Eistee Pfirsich":2};
+const MINS={"Croissant":6,"Käsekuchen":3,"Quiche Lorraine":3,"Eistee Pfirsich":4};
+/* Einkaufspreis netto je Einheit in Cent (erfundene Demo-Kalkulation: Kaffee ~15–20 %, Kaltgetränke ~25–30 %, Gebäck/Snacks ~30–40 % Wareneinsatz) */
+const COST={"Espresso":32,"Doppio":48,"Cappuccino":52,"Latte Macchiato":62,"Flat White":60,"Filterkaffee":34,"Chai Latte":78,"Heiße Schokolade":70,
+ "Wasser still":45,"Apfelschorle":70,"Hauslimonade":95,"Eistee Pfirsich":85,"Cold Brew":80,
+ "Croissant":62,"Pain au Chocolat":78,"Zimtschnecke":92,"Bananenbrot":98,"Käsekuchen":135,"Bagel Frischkäse":150,"Avocado-Toast":265,"Porridge":160,"Panini Caprese":215,"Quiche Lorraine":205};
+const ARTICLES=[
+ ["Espresso",240,19,"kaffee"],["Doppio",320,19,"kaffee"],["Cappuccino",360,19,"kaffee"],["Latte Macchiato",390,19,"kaffee"],
+ ["Flat White",390,19,"kaffee"],["Filterkaffee",280,19,"kaffee"],["Chai Latte",420,19,"kaffee"],["Heiße Schokolade",380,19,"kaffee"],
+ ["Wasser still",250,19,"kalt"],["Apfelschorle",320,19,"kalt"],["Hauslimonade",390,19,"kalt"],["Eistee Pfirsich",350,19,"kalt"],["Cold Brew",420,19,"kalt"],
+ ["Croissant",220,7,"gebaeck"],["Pain au Chocolat",260,7,"gebaeck"],["Zimtschnecke",320,7,"gebaeck"],["Bananenbrot",340,7,"gebaeck"],["Käsekuchen",420,7,"gebaeck"],
+ ["Bagel Frischkäse",480,7,"snacks"],["Avocado-Toast",790,7,"snacks"],["Porridge",590,7,"snacks"],["Panini Caprese",690,7,"snacks"],["Quiche Lorraine",650,7,"snacks"]
+].map((a,i)=>({id:"a"+(i+1),name:a[0],price:a[1],rate:a[2],cat:a[3],active:true,toGo:MILK.includes(a[0])?7:null,cost:COST[a[0]]!=null?COST[a[0]]:null,stock:STOCK[a[0]]!=null?STOCK[a[0]]:null,min:STOCK[a[0]]!=null?MINS[a[0]]||5:null}));
+
+const KEY="agrakasse.v1";
+const fresh=()=>({articles:ARTICLES.map(a=>({...a})),shop:{...DEFAULT_SHOP},mode:"haus",cart:[],discountPct:0,receipts:[],zReports:[],counters:{tx:0,sig:0,bon:0,z:0},theme:"system",orders:{},order:"theke",orderOpened:null,cashMoves:[],splitRest:null,tour:{s:[0,0,0],off:false},receiptOut:"papier"});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.articles))S=Object.assign(fresh(),d);}}catch(e){}
+S.articles.forEach(a=>{const d=ARTICLES.find(x=>x.id===a.id);if(a.toGo===undefined)a.toGo=d?d.toGo:null;if(a.stock===undefined){a.stock=d?d.stock:null;a.min=d?d.min:null;}if(a.cost===undefined)a.cost=d&&d.name===a.name?d.cost:null;});
+if(!Array.isArray(S.splitRest))S.splitRest=null;
+if(S.receiptOut!=="ebon")S.receiptOut="papier";
+if(!S.tour||!Array.isArray(S.tour.s))S.tour={s:[0,0,0],off:false};
+S.shop=Object.assign({...DEFAULT_SHOP},S.shop||{});
+if(!S.orders||typeof S.orders!=="object")S.orders={};if(!S.order)S.order="theke";if(!Array.isArray(S.cashMoves))S.cashMoves=[];
+/* Tische (fiktiver Raumplan) */
+const TABLES=[["t1",2,"Innen"],["t2",2,"Innen"],["t3",4,"Innen"],["t4",4,"Innen"],["t5",6,"Innen"],["t6",2,"Fenster"],["t7",2,"Fenster"],["t8",8,"Lounge"]]
+ .map(t=>({id:t[0],nr:t[0].slice(1),seats:t[1],area:t[2]}));
+const tName=k=>k==="theke"?"Theke":"Tisch "+((TABLES.find(t=>t.id===k)||{nr:"?"}).nr);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+const eur=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"});
+const money=c=>eur.format((c||0)/100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=(n,l)=>String(n).padStart(l,"0");
+const dt=ts=>{const d=new Date(ts);return pad(d.getDate(),2)+"."+pad(d.getMonth()+1,2)+"."+d.getFullYear()};
+const tm=(ts,sec)=>{const d=new Date(ts);return pad(d.getHours(),2)+":"+pad(d.getMinutes(),2)+(sec?":"+pad(d.getSeconds(),2):"")};
+const iso=ts=>new Date(ts).toISOString().replace(/\.\d+Z$/,"Z");
+const art=id=>S.articles.find(a=>a.id===id);
+const catColor=c=>"var(--c-"+c+")";
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),2000);}
+
+/* Summen in Cent: Rabatt anteilig je Steuersatz, MwSt aus Brutto */
+function calc(lines,pct){
+  const by={};let sub=0;
+  lines.forEach(l=>{const g=l.price*l.qty;sub+=g;by[l.rate]=(by[l.rate]||0)+g;});
+  const rates=Object.keys(by).map(Number).sort((a,b)=>a-b);
+  const discTotal=Math.round(sub*pct/100);
+  let left=discTotal;
+  const groups=rates.map((r,i)=>{
+    let d=i===rates.length-1?left:Math.round(by[r]*pct/100);left-=d;
+    const gross=by[r]-d;const net=Math.round(gross/(1+r/100));
+    return{rate:r,gross,net,tax:gross-net};
+  });
+  return{sub,disc:discTotal,total:sub-discTotal,groups};
+}
+const rateOf=(a,mode)=>mode==="togo"&&a.toGo?a.toGo:a.rate;
+/* Modifikatoren für Kaffee: Pflanzendrink macht ein Milchgetränk zu 19 % (auch außer Haus) */
+const MODS=[{id:"hafer",n:"Hafermilch",p:50,k:14},{id:"shot",n:"Extra-Shot",p:60,k:16},{id:"vanille",n:"Sirup Vanille",p:40,k:7},{id:"decaf",n:"Entkoffeiniert",p:0,k:4}];
+const modsOf=c=>(c.mods||[]).map(id=>MODS.find(m=>m.id===id)).filter(Boolean);
+const unitPrice=(a,c)=>a.price+modsOf(c).reduce((s,m)=>s+m.p,0);
+const unitCost=(a,c)=>a.cost==null?null:a.cost+modsOf(c).reduce((s,m)=>s+(m.k||0),0);
+const lineRate=(a,c,mode)=>(c.mods||[]).includes("hafer")?a.rate:rateOf(a,mode);
+function cartLines(){return S.cart.map((c,ix)=>{const a=art(c.id);return a?{ix,id:a.id,name:a.name,price:unitPrice(a,c),cost:unitCost(a,c),rate:lineRate(a,c,S.mode),cat:a.cat,qty:c.qty,toGo:!!a.toGo&&!(c.mods||[]).includes("hafer"),mods:modsOf(c).map(m=>m.n),note:c.note||""}:null}).filter(Boolean);}
+
+/* Demo-Prüfwert (kein echter Kryptowert) */
+function demoSig(str){let h1=0x811c9dc5,h2=0x1234567;for(let i=0;i<str.length;i++){h1=Math.imul(h1^str.charCodeAt(i),16777619);h2=Math.imul(h2+str.charCodeAt(i),2654435761)>>>0;}
+  const b="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";let out="",x=(h1>>>0),y=h2;for(let i=0;i<32;i++){const v=(i%2?x:y);out+=b[(v>>>((i*5)%27))&63];x=Math.imul(x^y,2246822519)>>>0;y=(y+x+i)>>>0;}return out+"==";}
+
+/* ---------- Navigation ---------- */
+let view="kasse";
+function go(v){view=v;
+  document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on",el.id==="v-"+v));
+  document.querySelectorAll("[data-view]").forEach(el=>el.classList.toggle("on",el.dataset.view===v));
+  if(v==="tische")renderTische();if(v==="bons")renderBons();if(v==="z"){renderZ();if(S.tour.s[0]&&S.tour.s[1])tourDone(2);}if(v==="artikel")renderArt();if(v==="einst")renderSet();
+  const m=document.querySelector("#v-"+v);if(m)m.scrollTop=0;
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+
+/* ---------- Theme ---------- */
+function applyTheme(){const r=document.documentElement;if(S.theme==="system")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);
+  $("#themeLbl").textContent="Design: "+({system:"System",light:"Hell",dark:"Dunkel"}[S.theme]);}
+$("#themeBtn").addEventListener("click",()=>{S.theme={system:"light",light:"dark",dark:"system"}[S.theme];applyTheme();save();});
+
+/* ---------- Kasse ---------- */
+let cat="alle",query="";
+function renderCats(){
+  const el=$("#cats");
+  el.innerHTML=[{id:"alle",n:"Alle"}].concat(CATS).map(c=>`<button class="chip${cat===c.id?" on":""}" data-cat="${c.id}">${esc(c.n)}</button>`).join("")
+   +`<input class="search" type="search" placeholder="Artikel suchen" aria-label="Artikel suchen" data-search value="${esc(query)}">`;
+  el.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;renderCats();renderTiles();}));
+  bindSearch();
+}
+function bindSearch(){document.querySelectorAll("[data-search]").forEach(i=>{i.oninput=()=>{query=i.value.trim().toLowerCase();document.querySelectorAll("[data-search]").forEach(o=>{if(o!==i)o.value=i.value;});renderTiles();};});}
+function renderTiles(){
+  const list=S.articles.filter(a=>a.active&&(cat==="alle"||a.cat===cat)&&(!query||a.name.toLowerCase().includes(query)||(window.agraI18n&&agraI18n.trAny(a.name).toLowerCase().includes(query))));
+  const qty={};S.cart.forEach(c=>qty[c.id]=(qty[c.id]||0)+c.qty);
+  $("#tiles").innerHTML=list.length?list.map(a=>{const st=stockState(a);return `<button class="tile${qty[a.id]?" has":""}${st==="out"?" sold":""}" data-add="${a.id}" aria-label="${esc(a.name)} hinzufügen"${st==="out"?' aria-disabled="true"':""}>
+     <span class="dot" style="background:${catColor(a.cat)}"></span>
+     <span class="n">${esc(a.name)}</span>
+     <span><span class="p num">${money(a.price)}</span><br><span class="r">${st==="out"?`<span class="so">ausverkauft</span>`:st==="low"?`<span class="lo">noch ${a.stock}</span> · `:""}${st==="out"?"":a.rate+" % MwSt"}${a.toGo&&st!=="out"?` · <span class="tg2">to go ${a.toGo} %</span>`:""}</span></span>
+     ${qty[a.id]?`<span class="q num">${qty[a.id]}</span>`:""}</button>`}).join("")
+   :`<div class="empty" style="grid-column:1/-1"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Keine Artikel gefunden.</div>`;
+  $("#tiles").querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>add(b.dataset.add)));
+}
+/* Bestand: null = nicht geführt */
+const stockState=a=>a.stock==null?null:a.stock<=0?"out":a.stock<=(a.min||0)?"low":"ok";
+const inCart=id=>S.cart.reduce((s,c)=>s+(c.id===id?c.qty:0),0);
+function stockOk(id,more){const a=art(id);if(!a||a.stock==null)return true;if(inCart(id)+more>a.stock){toast(a.stock<=0?a.name+" ist ausverkauft":"Nur noch "+a.stock+" × "+a.name+" vorrätig");return false;}return true;}
+function add(id){if(!stockOk(id,1))return;tourDone(0);const c=S.cart.find(x=>x.id===id&&!(x.mods||[]).length&&!x.note);if(c)c.qty++;else S.cart.push({id,qty:1,mods:[],note:""});if(!S.orderOpened)S.orderOpened=Date.now();save();renderCart();renderTiles();}
+function setQty(ix,d){const c=S.cart[ix];if(!c)return;if(d>0&&!stockOk(c.id,d))return;c.qty+=d;if(c.qty<=0)S.cart=S.cart.filter(x=>x!==c);save();renderCart();renderTiles();}
+function editLine(ix){
+  const c=S.cart[ix];const a=c&&art(c.id);if(!a)return;
+  const sel=new Set(c.mods||[]);const isK=a.cat==="kaffee";
+  const draw=()=>{const tmp={mods:[...sel]};
+    openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+    <h3>${esc(a.name)}</h3><div class="muted num" id="leP">${money(unitPrice(a,tmp))} je Stück · ${lineRate(a,tmp,S.mode)} % MwSt${S.mode==="togo"&&a.toGo&&sel.has("hafer")?" (Pflanzendrink: kein 7 % außer Haus)":""}</div>
+    ${isK?`<span class="lbl">Extras</span><div class="quick" id="leM">${MODS.map(m=>`<button data-mod="${m.id}" class="${sel.has(m.id)?"on":""}" aria-pressed="${sel.has(m.id)}">${m.n}${m.p?` <span class="num muted">+${money(m.p)}</span>`:""}</button>`).join("")}</div>`:""}
+    <div class="frm"><label class="lbl" for="leN">Notiz für Küche/Theke</label><input id="leN" maxlength="40" placeholder="z. B. ohne Zucker, extra heiß" value="${esc(c.note||"")}"></div>
+    <p class="hint">${c.qty>1?"Gilt für alle "+c.qty+" Stück dieser Position. ":""}Extras ändern den Stückpreis; Hafermilch zählt als Pflanzendrink immer 19 %.</p>
+    <div class="acts"><button class="btn dan" id="leDel">Entfernen</button><button class="btn pri" id="leOk">Übernehmen</button></div>`);
+    const sh=$("#sheet");sh.querySelector("[data-close]").onclick=closeSheet;
+    sh.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>{const n=$("#leN").value;sel.has(b.dataset.mod)?sel.delete(b.dataset.mod):sel.add(b.dataset.mod);draw();$("#leN").value=n;});
+    $("#leDel").onclick=()=>{S.cart.splice(ix,1);save();closeSheet();renderCart();renderTiles();};
+    const ok=()=>{c.mods=MODS.map(m=>m.id).filter(id=>sel.has(id));c.note=$("#leN").value.trim();save();closeSheet();renderCart();renderTiles();};
+    $("#leOk").onclick=ok;$("#leN").onkeydown=e=>{if(e.key==="Enter")ok();};
+  };
+  draw();
+}
+/* Bestellungen: aktive Bestellung liegt in S.cart, geparkte in S.orders[key] */
+function stash(){if(S.cart.length)S.orders[S.order]={cart:S.cart,discountPct:S.discountPct,mode:S.mode,opened:S.orderOpened||Date.now()};else delete S.orders[S.order];}
+function load(key){const o=S.orders[key];delete S.orders[key];S.order=key;S.cart=o?o.cart:[];S.discountPct=o?o.discountPct:0;S.mode=key==="theke"&&o?o.mode:"haus";S.orderOpened=o?o.opened:null;}
+function switchOrder(key){if(key===S.order)return;stash();load(key);save();renderCart();renderTiles();}
+function orderInfo(key){
+  const o=key===S.order?{cart:S.cart,discountPct:S.discountPct,opened:S.orderOpened}:S.orders[key];
+  if(!o||!o.cart.length)return null;
+  const lines=o.cart.map(c=>{const a=art(c.id);return a?{price:unitPrice(a,c),qty:c.qty,rate:a.rate}:null}).filter(Boolean);
+  return{n:lines.reduce((s,l)=>s+l.qty,0),total:calc(lines,o.discountPct).total,opened:o.opened};
+}
+const busyTables=()=>TABLES.filter(t=>orderInfo(t.id));
+const mins=ts=>Math.max(0,Math.round((Date.now()-ts)/60000));
+function renderOrd(){
+  const isT=S.order!=="theke";
+  $("#cartTitle").textContent=isT?tName(S.order):"Warenkorb";
+  const parked=S.orders.theke&&isT?`<span>Theke geparkt</span>`:"";
+  $("#ord").innerHTML=isT
+    ?`<span class="pill tb">${tName(S.order)} · ${(TABLES.find(t=>t.id===S.order)||{}).area||""}${S.orderOpened?" · seit "+tm(S.orderOpened):""}</span>
+       <button class="lk" id="ordPark">Parken</button><button class="lk" id="ordMove">Umsetzen</button>${parked}`
+    :`<span class="pill">Theke · Direktverkauf</span><button class="lk" id="ordTbl">Auf Tisch buchen</button>`;
+  const pk=$("#ordPark");if(pk)pk.onclick=()=>{const n=tName(S.order);switchOrder("theke");toast(n+" geparkt");};
+  const mv=$("#ordMove");if(mv)mv.onclick=moveTable;
+  const ot=$("#ordTbl");if(ot)ot.onclick=pickTable;
+  $("#modeWrap").hidden=isT;
+  $("#tblCnt").textContent=busyTables().length||"";
+}
+function tableChooser(title,filter,cb){
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button><h3>${title}</h3><p class="muted" style="margin:0 0 14px">Tische im Haus werden mit Verzehr „Im Haus“ gebucht.</p>
+    <div class="tgrid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${TABLES.map(t=>{const ok=filter(t);const i=orderInfo(t.id);
+      return `<button class="tbl-c${i?" busy":""}" style="min-height:74px;padding:10px 12px${ok?"":";opacity:.35;cursor:default"}" ${ok?`data-pick="${t.id}"`:"disabled"}><span class="tn" style="font-size:20px">${t.nr}</span><span class="ts">${i?money(i.total):t.seats+" Pl."}</span></button>`}).join("")}</div>`);
+  $("#sheet").querySelector("[data-close]").onclick=closeSheet;
+  $("#sheet").querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{closeSheet();cb(b.dataset.pick);});
+}
+function pickTable(){
+  tableChooser("Auf Tisch buchen",t=>true,k=>{
+    if(S.cart.length&&!orderInfo(k)){ /* Thekenbestellung auf freien Tisch übernehmen */
+      S.order=k;S.mode="haus";save();renderCart();renderTiles();toast("Auf "+tName(k)+" gebucht");
+    }else{switchOrder(k);toast(tName(k)+" geöffnet");}
+  });
+}
+function moveTable(){
+  const from=S.order;
+  tableChooser(tName(from)+" umsetzen",t=>t.id!==from&&!orderInfo(t.id),k=>{S.order=k;save();renderCart();toast(tName(from)+" → "+tName(k));});
+}
+
+function renderCart(){
+  renderOrd();
+  const lines=cartLines();const t=calc(lines,S.discountPct);
+  $("#lines").innerHTML=lines.length?lines.map(l=>`<div class="line">
+      <button class="nm" data-ed="${l.ix}" aria-label="${esc(l.name)} bearbeiten">${esc(l.name)}${l.mods.length||l.note?"":`<span class="ed">${l.cat==="kaffee"?"+ Extras":"+ Notiz"}</span>`}${l.mods.length?`<span class="mods">${esc(l.mods.join(", "))}</span>`:""}${l.note?`<span class="mods note">„${esc(l.note)}“</span>`:""}</button><span class="sum num">${money(l.price*l.qty)}</span>
+      <span class="meta num">${money(l.price)} · ${l.rate} %</span>
+      <span class="stepper"><button data-q="${l.ix}" data-d="-1" aria-label="weniger">−</button><span class="num">${l.qty}</span><button data-q="${l.ix}" data-d="1" aria-label="mehr">+</button></span>
+    </div>`).join("")
+   :`<div class="empty"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Noch leer.<br>Tippe links auf einen Artikel.</div>`;
+  $("#lines").querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>setQty(+b.dataset.q,+b.dataset.d)));
+  $("#lines").querySelectorAll("[data-ed]").forEach(b=>b.addEventListener("click",()=>editLine(+b.dataset.ed)));
+  document.querySelectorAll("#mode [data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===S.mode));
+  const tg=lines.filter(l=>l.toGo);
+  $("#modeNote").hidden=!(S.mode==="togo"&&tg.length);
+  $("#modeNote").textContent=tg.length?"Außer Haus: "+tg.map(l=>l.name).join(", ")+" mit 7 % (Milchgetränk ≥ 75 % Milch).":"";
+  $("#sub").textContent=money(t.sub);
+  $("#disc").innerHTML=[0,5,10,20].map(p=>`<button class="${S.discountPct===p?"on":""}" data-p="${p}">${p?p+" %":"kein"}</button>`).join("");
+  $("#disc").querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{S.discountPct=+b.dataset.p;save();renderCart();}));
+  $("#discRow").hidden=!t.disc;$("#discAmt").textContent="− "+money(t.disc);
+  $("#taxInfo").textContent=t.groups.length?t.groups.map(g=>g.rate+" %: "+money(g.tax)).join(" · "):"–";
+  $("#total").textContent=money(t.total);
+  $("#payBtn").disabled=!lines.length;
+  $("#splitBtn").hidden=lines.reduce((s,l)=>s+l.qty,0)<2;
+  $("#payBtn").textContent=lines.length?"Bezahlen · "+money(t.total):"Bezahlen";
+  const n=lines.reduce((s,l)=>s+l.qty,0);
+  $("#mbar").classList.toggle("hide",!n);$("#mbarCnt").textContent=n+(n===1?" Artikel":" Artikel")+" · Warenkorb";$("#mbarTot").textContent=money(t.total);
+  $("#bonCnt").textContent=S.receipts.filter(r=>r.z==null).length||"";
+  /* Screenreader: Summe ruhig ansagen (aria-live polite, entprellt) */
+  const live=n?"Warenkorb: "+n+" Artikel, Gesamt "+money(t.total):"Warenkorb leer";
+  clearTimeout(renderCart.lt);renderCart.lt=setTimeout(()=>{const el=$("#srLive");if(el&&el.dataset.v!==live){el.dataset.v=live;el.textContent=live;}},300);
+}
+document.querySelectorAll("#mode [data-mode]").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.mode;save();renderCart();}));
+$("#clearCart").addEventListener("click",()=>{if(!S.cart.length)return;S.cart=[];S.discountPct=0;S.mode="haus";S.orderOpened=null;save();renderCart();renderTiles();toast("Warenkorb geleert");});
+$("#mbar").addEventListener("click",()=>$("#cart").classList.add("open"));
+$("#cartClose").addEventListener("click",()=>$("#cart").classList.remove("open"));
+$("#payBtn").addEventListener("click",openPay);
+$("#splitBtn").addEventListener("click",openItemSplit);
+
+/* ---------- Overlay ---------- */
+let onClose=null,sheetLocked=false;
+let opener=null;
+function openSheet(html,cb){if(!html.includes('id="due"'))sheetLocked=false;
+  {const ae=document.activeElement;const c=ae&&ae!==document.body&&!$("#ov").contains(ae)?ae:null;if(c||!$("#ov").classList.contains("on")&&!opener)opener=c;}
+  const sh=$("#sheet");sh.innerHTML=html;sh.tabIndex=-1;const h=sh.querySelector("h3");if(h){h.id="sheetT";$("#ov").setAttribute("aria-labelledby","sheetT");}else $("#ov").removeAttribute("aria-labelledby");
+  $("#ov").classList.add("on");document.querySelector(".app").setAttribute("aria-hidden","true");onClose=cb||null;
+  const f=sh.querySelector("[autofocus]");setTimeout(()=>{if(!sh.contains(document.activeElement))(f||sh).focus({preventScroll:true});},30);}
+function closeSheet(){$("#ov").classList.remove("on");document.querySelector(".app").removeAttribute("aria-hidden");const cb=onClose;onClose=null;if(cb)cb();
+  if(!$("#ov").classList.contains("on")){const o=opener;opener=null;if(o&&document.contains(o)&&o.offsetParent!==null)o.focus({preventScroll:true});}}
+/* Fokusfalle: Tab bleibt im offenen Blatt */
+document.addEventListener("keydown",e=>{if(e.key!=="Tab"||!$("#ov").classList.contains("on"))return;
+  const f=[...$("#sheet").querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,a[href],summary,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+  if(!f.length){e.preventDefault();$("#sheet").focus();return;}
+  const a=f[0],z=f[f.length-1],cur=document.activeElement;
+  if(e.shiftKey&&(cur===a||cur===$("#sheet")||!$("#sheet").contains(cur))){e.preventDefault();z.focus();}
+  else if(!e.shiftKey&&(cur===z||!$("#sheet").contains(cur))){e.preventDefault();a.focus();}});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov"&&!sheetLocked)closeSheet();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#ov").classList.contains("on")&&!sheetLocked)closeSheet();});
+
+/* ---------- Rechnung nach Artikeln teilen ---------- */
+/* Auswahl wird als eigener Bon kassiert, der Rest bleibt als offene Bestellung (Tisch/Theke) stehen */
+function openItemSplit(){
+  const src=S.cart.map(c=>({...c,mods:[...(c.mods||[])]}));if(src.reduce((s,c)=>s+c.qty,0)<2)return;
+  const pick=src.map(()=>0);
+  const draw=()=>{
+    const ln=cartLines();
+    const selL=ln.map((l,i)=>({...l,qty:pick[i]})).filter(l=>l.qty>0);
+    const restL=ln.map((l,i)=>({...l,qty:l.qty-pick[i]})).filter(l=>l.qty>0);
+    const a=calc(selL,S.discountPct).total,b=calc(restL,S.discountPct).total;
+    const nSel=pick.reduce((s,q)=>s+q,0),nAll=src.reduce((s,c)=>s+c.qty,0);
+    openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+      <h3>Nach Artikeln teilen${S.order!=="theke"?" · "+tName(S.order):""}</h3>
+      <p class="muted" style="margin:0 0 6px">Wähle, was jetzt bezahlt wird. Der Rest bleibt offen und wird danach getrennt kassiert.</p>
+      <div id="splList">${ln.map((l,i)=>`<div class="spl${pick[i]?" on":""}"><span><span class="nm">${esc(l.name)}${l.mods.length?` <span class="muted" style="font-size:11.5px">+ ${esc(l.mods.join(", "))}</span>`:""}</span><br><span class="meta num">${money(l.price)} · ${l.qty} bestellt</span></span>
+        <span class="stepper"><button data-sp="${i}" data-d="-1" aria-label="weniger"${pick[i]?"":" disabled"}>−</button><span class="num" data-pq="${i}">${pick[i]}</span><button data-sp="${i}" data-d="1" aria-label="mehr"${pick[i]<l.qty?"":" disabled"}>+</button></span></div>`).join("")}</div>
+      <div class="splitsum num"><div class="sel"><span class="up muted">Jetzt bezahlen</span><b id="spA">${money(a)}</b><span class="muted">${nSel} Artikel</span></div><div><span class="up muted">Bleibt offen</span><b id="spB">${money(b)}</b><span class="muted">${nAll-nSel} Artikel</span></div></div>
+      <div class="acts"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="spGo"${nSel&&nSel<nAll?"":" disabled"}>Auswahl kassieren</button></div>
+      ${nSel===nAll?`<p class="hint">Alles ausgewählt – dafür einfach normal „Bezahlen“.</p>`:""}`);
+    const sh=$("#sheet");sh.querySelectorAll("[data-close]").forEach(x=>x.onclick=closeSheet);
+    sh.querySelectorAll("[data-sp]").forEach(x=>x.onclick=()=>{const i=+x.dataset.sp;pick[i]=Math.max(0,Math.min(src[i].qty,pick[i]+ +x.dataset.d));draw();});
+    $("#spGo").onclick=()=>{
+      const sel=[],rest=[];src.forEach((c,i)=>{if(pick[i])sel.push({...c,qty:pick[i]});if(c.qty-pick[i]>0)rest.push({...c,qty:c.qty-pick[i]});});
+      S.cart=sel;S.splitRest=rest;save();renderCart();openPay();};
+  };
+  draw();
+}
+const sameLine=(x,y)=>x.id===y.id&&(x.note||"")===(y.note||"")&&(x.mods||[]).join()===(y.mods||[]).join();
+function mergeSplit(){if(!S.splitRest)return;
+  S.splitRest.forEach(r=>{const c=S.cart.find(x=>sameLine(x,r));if(c)c.qty+=r.qty;else S.cart.push(r);});
+  S.splitRest=null;save();renderCart();renderTiles();}
+
+/* ---------- Bezahlen ---------- */
+let pay={method:"bar",tipPct:0,given:null,payStart:0,parts:[],persons:2};
+function openPay(){
+  const lines=cartLines();if(!lines.length)return;
+  pay={method:"bar",tipPct:0,given:null,payStart:Date.now(),parts:[],persons:2};
+  drawPay();
+}
+const parseAmt=v=>{v=String(v||"").replace(/\s|€/g,"");if(!v)return null;const n=parseFloat(v.replace(/\./g,"").replace(",","."));return isNaN(n)||n<0?null:Math.round(n*100);};
+const mName=m=>m==="bar"?"Bar":m==="karte"?"Karte (Demo)":"Geteilt";
+function drawPay(){
+  const t=calc(cartLines(),S.discountPct);
+  const tip=Math.round(t.total*pay.tipPct/100);const due=t.total+tip;
+  const quick=[due,...[500,1000,2000,5000].filter(v=>v>due)].slice(0,5);
+  const given=pay.given==null?null:pay.given;
+  const ch=given==null?null:given-due;
+  const paid=pay.parts.reduce((s,p)=>s+p.a,0),rest=due-paid;
+  const locked=pay.parts.length>0;
+  const leftP=Math.max(1,pay.persons-pay.parts.length);
+  const share=Math.ceil(rest/leftP);
+  sheetLocked=locked;
+  openSheet(`${locked?"":`<button class="x" data-close aria-label="Schließen">×</button>`}
+    ${S.splitRest?`<div class="split-note" style="margin:0 0 10px">Teilrechnung · ${S.splitRest.reduce((s,c)=>s+c.qty,0)} Artikel bleiben offen</div>`:""}
+    <h3>Bezahlen${S.order!=="theke"?" · "+tName(S.order):""}</h3><div class="muted">${pay.method==="split"&&paid?"Noch offen":"Zu zahlen"}</div>
+    <div class="big num" id="due">${money(pay.method==="split"?rest:due)}</div>
+    <div class="seg" style="grid-template-columns:repeat(3,1fr)">${[["bar","Bar"],["karte","Karte"],["split","Geteilt"]].map(m=>`<button data-m="${m[0]}" class="${pay.method===m[0]?"on":""}"${locked&&m[0]!=="split"?" disabled":""}>${m[1]}</button>`).join("")}</div>
+    <span class="lbl">Trinkgeld <span style="font-size:11px">(fürs Personal)</span></span>
+    <div class="quick">${[0,5,10,15].map(p=>`<button data-tip="${p}" class="${pay.tipPct===p?"on":""}"${locked?" disabled":""}>${p?p+" %":"keins"}</button>`).join("")}</div>
+    ${pay.method==="bar"?`
+      <span class="lbl">Gegeben</span>
+      <div class="quick">${quick.map((v,i)=>`<button data-g="${v}" class="num${given===v?" on":""}">${i===0?"passend":money(v).replace(",00","")}</button>`).join("")}</div>
+      <input class="given num" id="givenIn" inputmode="decimal" placeholder="Betrag eingeben, z. B. 20" value="${given!=null&&!quick.includes(given)?(given/100).toFixed(2).replace(".",","):""}">
+      <div class="change ${ch==null?"":ch>=0?"ok":"no"}" id="chg"><span>${ch!=null&&ch<0?"Fehlt noch":"Rückgeld"}</span><b class="num">${ch==null?"–":money(Math.abs(ch))}</b></div>
+      <div class="acts"><button class="btn pri" id="doPay" ${ch==null||ch<0?"disabled":""}>Bar kassieren</button></div>`
+    :pay.method==="karte"?`<div class="terminal" style="margin-top:16px" id="term"><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><span>Karte am Terminal vorhalten (simuliert)</span></div>
+      <div class="acts"><button class="btn pri" id="doPay">Kartenzahlung starten</button></div>`
+    :`<span class="lbl">Aufteilen auf</span>
+      <div class="quick">${[2,3,4,5,6].map(n=>`<button data-pp="${n}" class="${pay.persons===n?"on":""}"${n<=pay.parts.length?" disabled":""}>${n} Pers.</button>`).join("")}</div>
+      <span class="lbl">Teilbetrag ${pay.parts.length+1}${leftP>1?` <span class="num">(je ${money(share)})</span>`:" (Rest)"}</span>
+      <div class="splitrow"><input class="given num" style="margin:0" id="partIn" inputmode="decimal" value="${(share/100).toFixed(2).replace(".",",")}" aria-label="Teilbetrag">
+        <button class="btn" id="partBar">Bar</button><button class="btn pri" id="partCard">Karte</button></div>
+      <div class="err" id="partErr"></div>
+      ${pay.parts.length?`<div class="parts">${pay.parts.map((p,i)=>`<div class="r"><span>${i+1}. ${mName(p.m)}${p.change?` · gegeben ${money(p.given)}, zurück ${money(p.change)}`:""}</span><b class="num">${money(p.a)}</b></div>`).join("")}</div>
+        <div class="acts"><button class="btn" id="partUndo">Teilzahlungen zurücknehmen</button></div>`:`<p class="hint">Jeder Teil wird einzeln bar oder mit Karte kassiert. Ein gemeinsamer Bon zeigt alle Zahlungen.</p>`}`}
+  `,S.splitRest?mergeSplit:null);
+  const sh=$("#sheet");
+  const xb=sh.querySelector("[data-close]");if(xb)xb.onclick=closeSheet;
+  sh.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{pay.method=b.dataset.m;drawPay();});
+  sh.querySelectorAll("[data-tip]").forEach(b=>b.onclick=()=>{pay.tipPct=+b.dataset.tip;pay.given=null;drawPay();});
+  sh.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{pay.given=+b.dataset.g;drawPay();});
+  sh.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>{pay.persons=+b.dataset.pp;drawPay();});
+  const gi=$("#givenIn");
+  if(gi)gi.oninput=()=>{pay.given=parseAmt(gi.value);
+    const c=pay.given==null?null:pay.given-due;const el=$("#chg");el.className="change "+(c==null?"":c>=0?"ok":"no");
+    el.innerHTML=`<span>${c!=null&&c<0?"Fehlt noch":"Rückgeld"}</span><b class="num">${c==null?"–":money(Math.abs(c))}</b>`;
+    $("#doPay").disabled=c==null||c<0;sh.querySelectorAll("[data-g]").forEach(b=>b.classList.remove("on"));};
+  if(pay.method==="split"){
+    const part=m=>{const v=parseAmt($("#partIn").value);
+      if(!v){$("#partErr").textContent="Bitte einen Teilbetrag eingeben.";return;}
+      if(m==="karte"&&v>rest){$("#partErr").textContent="Karte: höchstens der offene Betrag ("+money(rest)+").";return;}
+      const a=Math.min(v,rest);pay.parts.push(m==="bar"&&v>rest?{m,a,given:v,change:v-rest}:{m,a});
+      if(rest-a<=0){sheetLocked=false;const ch=pay.parts.reduce((s,p)=>s+(p.change||0),0);finish(due,tip,pay.parts,null,ch);}else drawPay();};
+    $("#partBar").onclick=()=>part("bar");$("#partCard").onclick=()=>part("karte");
+    $("#partIn").onkeydown=e=>{if(e.key==="Enter")part("karte");};
+    const u=$("#partUndo");if(u)u.onclick=()=>{pay.parts=[];drawPay();toast("Teilzahlungen zurückgenommen (Demo)");};
+    return;
+  }
+  $("#doPay").onclick=()=>{
+    if(pay.method==="karte"){
+      const btn=$("#doPay");btn.disabled=true;btn.textContent="Bitte warten …";sheetLocked=true;const xb2=$("#sheet").querySelector("[data-close]");if(xb2)xb2.remove();
+      $("#term").innerHTML=`<span class="spin"></span><span>Verbindung zum Terminal (Demo) …</span>`;
+      setTimeout(()=>{$("#term").innerHTML=`<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Zahlung genehmigt (simuliert)</span>`;
+        setTimeout(()=>finish(due,tip,[{m:"karte",a:due}],due,0),450);},900);
+    }else finish(due,tip,[{m:"bar",a:due}],pay.given,pay.given-due);
+  };
+}
+function moveStock(lines,sign){lines.forEach(l=>{const a=l.id?art(l.id):S.articles.find(x=>x.name===l.name);if(a&&a.stock!=null)a.stock=Math.max(-999,a.stock+sign*l.qty);});}
+function nextTse(start,end,payload){
+  S.counters.tx++;S.counters.sig+=2;
+  return{tx:S.counters.tx,sig:S.counters.sig,serial:S.shop.kasse,tseSerial:S.shop.tse,start,end,check:demoSig(payload+S.counters.sig)};
+}
+const payList=r=>r.payments||[{m:r.method,a:r.total+(r.tip||0)}];
+function finish(due,tip,payments,given,change){
+  const lines=cartLines().map(l=>({id:l.id,name:l.name,price:l.price,cost:l.cost,qty:l.qty,rate:l.rate,cat:l.cat,mods:l.mods,note:l.note}));
+  moveStock(lines,-1);
+  const t=calc(lines,S.discountPct);const end=Date.now();
+  S.counters.bon++;
+  const method=payments.length>1?"split":payments[0].m;
+  const table=S.order!=="theke"?tName(S.order):null;
+  const r={nr:S.counters.bon,type:"sale",mode:S.mode,table,start:Math.min(pay.payStart,S.orderOpened||pay.payStart),end,lines,discountPct:S.discountPct,sub:t.sub,disc:t.disc,groups:t.groups,total:t.total,tip,method,payments,given,change,stornoed:false,z:null};
+  r.tse=nextTse(r.start,end,JSON.stringify([r.nr,r.total,r.method]));
+  const rest=S.splitRest;S.splitRest=null;
+  if(rest&&rest.length){r.part=true;S.receipts.push(r);S.cart=rest; /* Restbestellung bleibt offen */}
+  else{S.receipts.push(r);S.cart=[];S.discountPct=0;S.mode="haus";S.orderOpened=null;
+  if(table)load("theke");}
+  save();tourDone(1);
+  if(!r.part)$("#cart").classList.remove("open");
+  renderCart();renderTiles();
+  if(S.receiptOut==="ebon")showEBon(r,true);else showBon(r,true);
+}
+
+/* ---------- Bon ---------- */
+/* Echter QR-Code (qrcode-generator, MIT). Inhalt: Demo-Werte, nicht prüfbar */
+try{qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];}catch(e){}
+function qrSvg(text,cls,label){
+  try{let q;try{q=qrcode(0,"M");q.addData(text);q.make();}catch(e){q=qrcode(0,"L");q.addData(text);q.make();}
+    const n=q.getModuleCount(),m=2;let d="";
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m} ${r+m}h1v1h-1z`;
+    return `<svg class="${cls||"qr"}" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges" role="img" aria-label="${esc(label||"QR-Code")}" data-qr="${n}"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#111"/></svg>`;
+  }catch(e){return "";}
+}
+/* TSE-QR nach dem Muster der DSFinV-K (12 Felder, „;“-getrennt) – alle Werte simuliert */
+function tseQrText(r){
+  const a=c=>((c||0)/100).toFixed(2);const g=k=>(r.groups.find(x=>x.rate===k)||{gross:0}).gross;
+  const pm={bar:0,karte:0};payList(r).forEach(p=>pm[p.m]=(pm[p.m]||0)+p.a);
+  const pay=[pm.bar?a(pm.bar)+":Bar":"",pm.karte?a(pm.karte)+":Unbar":""].filter(Boolean).join("_")||"0.00:Bar";
+  return ["V0",r.tse.serial,"Kassenbeleg-V1","Beleg^"+a(g(19))+"_"+a(g(7))+"_0.00_0.00_0.00^"+pay,r.tse.tx,r.tse.sig,iso(r.tse.start),iso(r.tse.end),"ecdsa-plain-SHA256","utcTime",r.tse.check,"DEMO-KEIN-SCHLUESSEL"].join(";");
+}
+/* Beleg als Klartext für den E-Bon-QR */
+function bonText(r){
+  const neg=r.type==="storno";const L=[];
+  L.push(S.shop.name,S.shop.street+", "+S.shop.city,"DEMO-BELEG – keine zertifizierte TSE","");
+  L.push((neg?"Storno-Bon":"Bon")+" Nr. "+r.nr+" · "+dt(r.end)+" "+tm(r.end));
+  if(r.table)L.push(r.table);
+  r.lines.forEach(l=>L.push(l.qty+" x "+l.name+(l.mods&&l.mods.length?" ("+l.mods.join(", ")+")":"")+"  "+money(l.price*l.qty)+" "+(l.rate===7?"B":"A")));
+  if(r.disc)L.push("Rabatt "+r.discountPct+" %  -"+money(Math.abs(r.disc)));
+  L.push("SUMME  "+money(r.total));
+  if(r.tip)L.push("Trinkgeld  "+money(r.tip));
+  r.groups.forEach(g=>L.push((g.rate===7?"B":"A")+" "+g.rate+" % MwSt  "+money(g.tax)+" (netto "+money(g.net)+")"));
+  L.push("Zahlung: "+payList(r).map(p=>(p.m==="bar"?"Bar ":"Karte ")+money(p.a)).join(", "));
+  L.push("","TSE (simuliert): Tx "+r.tse.tx+" · Sig "+r.tse.sig,"Prüfwert "+r.tse.check);
+  return L.join("\n");
+}
+function bonHtml(r){
+  const neg=r.type==="storno";
+  const L=r.lines.map(l=>`<div class="r"><span>${l.qty} × ${esc(l.name)}</span><span>${money(l.price*l.qty)} ${l.rate===7?"B":"A"}</span></div>${l.mods&&l.mods.length?`<div class="small">&nbsp;&nbsp;+ ${esc(l.mods.join(", "))}</div>`:""}${l.qty>1||l.qty<-1?`<div class="small">&nbsp;&nbsp;à ${money(l.price)}</div>`:""}`).join("");
+  return `<div class="receipt${neg?" storno":""}" id="bonPrint">
+    <div class="c t">${esc(S.shop.name)}</div>
+    <div class="c">${esc(S.shop.street)}<br>${esc(S.shop.city)}<br>${esc(S.shop.tax)}</div>
+    <div class="demo">DEMO-BELEG · KEINE ZERTIFIZIERTE TSE</div>
+    <div class="r"><span>${neg?"Storno-Bon":"Bon"} Nr. ${r.nr}</span><span>${dt(r.end)} ${tm(r.end)}</span></div>
+    <div>${r.table?esc(r.table)+" · ":""}${r.mode==="togo"?"Außer Haus":"Im Haus"}${r.part?" · Teilrechnung":""}</div>
+    ${neg?`<div>Storno zu Bon Nr. ${r.ref}</div>`:""}
+    <hr>${L}<hr>
+    ${r.disc?`<div class="r"><span>Zwischensumme</span><span>${money(r.sub)}</span></div><div class="r"><span>Rabatt ${r.discountPct} %</span><span>−${money(Math.abs(r.disc))}</span></div>`:""}
+    <div class="r t"><span>SUMME</span><span>${money(r.total)}</span></div>
+    ${r.tip?`<div class="r"><span>Trinkgeld Personal</span><span>${money(r.tip)}</span></div><div class="r"><span>Gesamt inkl. Trinkgeld</span><span>${money(r.total+r.tip)}</span></div>`:""}
+    <hr>
+    <div class="r"><span>MwSt</span><span>Netto</span><span>Steuer</span><span>Brutto</span></div>
+    ${r.groups.map(g=>`<div class="r"><span>${g.rate===7?"B":"A"} ${g.rate} %</span><span>${money(g.net)}</span><span>${money(g.tax)}</span><span>${money(g.gross)}</span></div>`).join("")}
+    <hr>
+    ${r.method==="split"?payList(r).map((p,i)=>`<div class="r"><span>Zahlung ${i+1}: ${p.m==="bar"?"Bar":"Karte (Demo)"}</span><span>${money(p.given||p.a)}</span></div>`).join("")+(r.change?`<div class="r"><span>Rückgeld</span><span>${money(r.change)}</span></div>`:"")
+    :`<div class="r"><span>${r.method==="bar"?"Bar":"Karte (Demo)"}</span><span>${money(r.method==="bar"&&!neg?r.given:r.total+r.tip)}</span></div>
+    ${r.method==="bar"&&!neg?`<div class="r"><span>Rückgeld</span><span>${money(r.change)}</span></div>`:""}`}
+    <hr>
+    <div class="small">TSE (SIMULIERT)<br>
+      Transaktion: ${r.tse.tx} · Signaturzähler: ${r.tse.sig}<br>
+      Start: ${iso(r.tse.start)}<br>Ende: ${iso(r.tse.end)}<br>
+      Kasse: ${r.tse.serial} · TSE-Seriennr.: ${r.tse.tseSerial}<br>
+      Prüfwert: ${r.tse.check}</div>
+    ${qrSvg(tseQrText(r),"qr","TSE-QR-Code (Demo)")}
+    <div class="c qrcap">TSE-QR nach DSFinV-K-Muster<br>Demo-Werte, nicht prüfbar</div>
+    <div class="c small" style="margin-top:6px">Vielen Dank für Ihren Besuch!</div>
+  </div>`;
+}
+function payInfo(r){return (r.method==="split"?"Geteilt bezahlt: "+payList(r).map(p=>(p.m==="bar"?"Bar ":"Karte ")+money(p.a)).join(" · ")+(r.change?" · Rückgeld <b class='num' style='color:var(--good)'>"+money(r.change)+"</b>":""):r.method==="bar"?"Rückgeld: <b class='num' style='color:var(--good)'>"+money(r.change)+"</b>":"Kartenzahlung genehmigt (Demo)");}
+function showBon(r,afterPay){
+  const canStorno=r.type==="sale"&&!r.stornoed&&r.z==null;
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+    <h3>${afterPay?"Bezahlt":"Bon Nr. "+r.nr}</h3>
+    <div class="muted" style="margin-bottom:14px">${afterPay?payInfo(r):(r.type==="storno"?"Gegenbuchung zu Bon "+r.ref:r.stornoed?"Storniert":"")}</div>
+    ${bonHtml(r)}
+    <div class="acts">
+      ${!afterPay&&canStorno?`<button class="btn dan" id="stBtn">Stornieren</button>`:""}
+      <button class="btn" id="prBtn">Drucken</button>
+      <button class="btn" id="ebBtn">E-Bon</button>
+      <button class="btn pri" data-close>${afterPay?(r.part?"Zur Restrechnung":"Neuer Verkauf"):"Fertig"}</button>
+    </div>`);
+  $("#sheet").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+  $("#prBtn").onclick=()=>window.print();
+  const st=$("#stBtn");if(st)st.onclick=()=>confirmStorno(r);
+  $("#ebBtn").onclick=()=>showEBon(r,afterPay);
+}
+/* E-Bon: Kundendisplay mit QR-Code – der Code enthält den Beleg als Text (Demo, keine Übertragung) */
+function showEBon(r,afterPay){
+  const txt=bonText(r);
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+    <h3>${afterPay?"Bezahlt · E-Bon":"E-Bon · Bon Nr. "+r.nr}</h3>
+    ${afterPay?`<div class="muted" style="margin-bottom:6px" id="ebPay">${payInfo(r)}</div>`:""}
+    <div class="muted" style="margin-bottom:14px">So sieht es auf dem Kundendisplay aus: Code scannen – der Beleg ist auf dem Handy, ohne App und ohne Papier.</div>
+    <div class="ebon" id="ebon"><div class="shop">${esc(S.shop.name)} · ${dt(r.end)} ${tm(r.end)}</div>
+      <div class="amt num">${money(r.total+(r.tip||0))}</div>
+      ${qrSvg(txt,"qr-big","E-Bon als QR-Code (Demo)")}
+      <div class="cap">Demo: Der Code enthält den Bon als Text. Eine echte Kasse würde auf einen Beleg-Link verweisen.</div></div>
+    <p class="law"><b>Hintergrund:</b> Laut einem Gesetzentwurf des Bundesfinanzministeriums (Juli 2026) soll die Pflicht zum Papierbon am 1.&nbsp;1.&nbsp;2028 entfallen; digitale Belege per QR-Code am Kundendisplay gelten als bevorzugter Weg. Noch nicht beschlossen – Papier auf Wunsch bleibt möglich.</p>
+    <div class="acts">${afterPay&&S.receiptOut==="ebon"?`<button class="btn" id="ebCopy">Text kopieren</button><button class="btn" id="ebBack">Papier-Bon</button><button class="btn pri" data-close>${r.part?"Zur Restrechnung":"Neuer Verkauf"}</button>`:`<button class="btn" id="ebCopy">Text kopieren</button><button class="btn pri" id="ebBack">Zurück zum Bon</button>`}</div>`);
+  $("#sheet").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+  $("#ebBack").onclick=()=>showBon(r,afterPay);
+  $("#ebCopy").onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>toast("Bon-Text kopiert"),()=>toast("Kopieren nicht möglich"));}catch(e){toast("Kopieren nicht möglich");}};
+}
+function confirmStorno(r){
+  openSheet(`<h3>Bon Nr. ${r.nr} stornieren?</h3>
+    <p class="muted">Es entsteht ein Storno-Bon über ${money(-r.total)} als Gegenbuchung. Der Original-Bon bleibt erhalten (GoBD: nichts löschen).</p>
+    <div class="acts"><button class="btn" id="no">Abbrechen</button><button class="btn pri" id="yes" style="background:var(--bad);border-color:var(--bad)">Stornieren</button></div>`);
+  $("#no").onclick=()=>showBon(r);
+  $("#yes").onclick=()=>{
+    const now=Date.now();S.counters.bon++;
+    const s={nr:S.counters.bon,type:"storno",mode:r.mode||"haus",table:r.table||null,payments:r.payments?r.payments.map(p=>({m:p.m,a:-p.a})):undefined,ref:r.nr,start:now,end:now+400,lines:r.lines.map(l=>({...l,qty:-l.qty})),discountPct:r.discountPct,sub:-r.sub,disc:-r.disc,
+      groups:r.groups.map(g=>({rate:g.rate,gross:-g.gross,net:-g.net,tax:-g.tax})),total:-r.total,tip:-r.tip,method:r.method,given:null,change:0,stornoed:false,z:null};
+    s.tse=nextTse(s.start,s.end,JSON.stringify([s.nr,s.total,"storno"]));
+    r.stornoed=true;S.receipts.push(s);moveStock(r.lines,1);save();renderCart();renderTiles();renderBons();
+    showBon(s);toast("Bon "+r.nr+" storniert");
+  };
+}
+
+/* ---------- Tische ---------- */
+function renderTische(){
+  const busy=busyTables();const open=busy.reduce((s,t)=>s+orderInfo(t.id).total,0);
+  const areas=[...new Set(TABLES.map(t=>t.area))];
+  const card=t=>{const i=orderInfo(t.id);const long=i&&mins(i.opened)>=45;const cur=S.order===t.id;
+    return `<button class="tbl-c${i?" busy":""}${long?" long":""}${cur?" cur":""}" data-t="${t.id}" aria-label="${tName(t.id)} ${i?"besetzt":"frei"}">
+      <span class="st">${cur?"an der Kasse":i?(long?mins(i.opened)+" Min":"besetzt"):"frei"}</span>
+      <span class="tn num">${t.nr}</span>
+      ${i?`<span><span class="tv num">${money(i.total)}</span><br><span class="ts num">${i.n} Pos. · seit ${tm(i.opened)}</span></span>`:`<span class="ts">${t.seats} Plätze</span>`}</button>`;};
+  const th=orderInfo("theke");
+  $("#tblPad").innerHTML=`<div class="head"><div><h1>Tische</h1><p>${busy.length} von ${TABLES.length} besetzt${busy.length?" · offen "+money(open):""}. Tisch antippen, um die Bestellung an der Kasse zu öffnen.</p></div>
+      <div class="legend"><span><i style="background:var(--line)"></i>frei</span><span><i style="background:var(--accent)"></i>besetzt</span><span><i style="background:var(--warn)"></i>über 45 Min</span></div></div>
+    ${areas.map(a=>`<div class="area"><h4>${a}</h4><div class="tgrid">${TABLES.filter(t=>t.area===a).map(card).join("")}</div></div>`).join("")}
+    <div class="area"><h4>Theke</h4><div class="tgrid"><button class="tbl-c${S.order==="theke"?" cur":""}${th?" busy":""}" data-t="theke"><span class="st">${S.order==="theke"?"aktiv":th?"geparkt":"frei"}</span><span class="tn" style="font-size:17px;font-weight:400">Theke</span>${th?`<span class="tv num">${money(th.total)}</span>`:`<span class="ts">Direktverkauf, auch außer Haus</span>`}</button></div></div>
+    ${busy.length?"":`<div class="zbar" style="margin-top:6px"><span class="muted">Alle Tische frei. Für die Demo ein paar Tische mit Bestellungen belegen?</span><button class="btn" id="tSeed" style="flex:none;padding:10px 18px">Beispielbelegung</button></div>`}`;
+  $("#tblPad").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const k=b.dataset.t;switchOrder(k);go("kasse");if(window.innerWidth<=700&&S.cart.length)$("#cart").classList.add("open");});
+  const sd=$("#tSeed");if(sd)sd.onclick=seedTables;
+  $("#tblCnt").textContent=busy.length||"";
+}
+function seedTables(){
+  const pick=n=>S.articles.find(a=>a.name===n&&a.active);
+  const plan={t3:[["Cappuccino",2],["Käsekuchen",1],["Croissant",1]],t5:[["Latte Macchiato",3],["Avocado-Toast",2],["Hauslimonade",1],["Bananenbrot",2]],t6:[["Flat White",1],["Pain au Chocolat",1]]};
+  const ago={t3:18,t5:52,t6:6};
+  Object.entries(plan).forEach(([k,items])=>{if(k===S.order||S.orders[k])return;
+    const cart=items.map(([n,q])=>{const a=pick(n);return a?{id:a.id,qty:q}:null}).filter(Boolean);
+    if(cart.length)S.orders[k]={cart,discountPct:0,mode:"haus",opened:Date.now()-ago[k]*60000};});
+  save();renderTische();renderCart();toast("3 Tische belegt");
+}
+
+/* ---------- Bons-Liste ---------- */
+let bonFilter="offen";
+function renderBons(){
+  const f=[["offen","Aktueller Tag"],["alle","Alle"],["storno","Stornos"]];
+  $("#bonFilters").innerHTML=f.map(x=>`<button class="chip${bonFilter===x[0]?" on":""}" data-f="${x[0]}">${x[1]}</button>`).join("");
+  $("#bonFilters").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{bonFilter=b.dataset.f;renderBons();});
+  let list=S.receipts.slice().reverse();
+  if(bonFilter==="offen")list=list.filter(r=>r.z==null);
+  if(bonFilter==="storno")list=list.filter(r=>r.type==="storno"||r.stornoed);
+  $("#bonList").innerHTML=list.length?list.map(r=>`<button class="li" data-nr="${r.nr}">
+      <span class="nr num">Nr. ${r.nr}</span>
+      <span><span>${r.type==="storno"?"Storno zu Nr. "+r.ref:esc(r.lines.map(l=>l.qty+"× "+l.name).join(", ")).slice(0,80)}</span><br><span class="muted num" style="font-size:11.5px">${dt(r.end)} · ${tm(r.end)} · ${r.method==="bar"?"Bar":r.method==="karte"?"Karte":"Geteilt"}${r.table?" · "+esc(r.table):""}</span></span>
+      <span class="tg">${r.type==="storno"?'<span class="tag s">Storno</span>':r.stornoed?'<span class="tag s">storniert</span>':r.z!=null?'<span class="tag z">Z '+r.z+'</span>':'<span class="tag k">offen</span>'}</span>
+      <span class="amt num" style="${r.total<0?"color:var(--bad)":""}">${money(r.total)}</span></button>`).join("")
+    :`<div class="empty"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>${!S.receipts.length?"Noch keine Bons. Verkäufe erscheinen hier.":bonFilter==="storno"?"Keine Stornos – alles sauber.":"Seit dem letzten Z-Abschluss noch keine Bons."}${S.receipts.length&&bonFilter!=="alle"?'<br><button class="lkb" data-f2="alle" style="margin-top:8px">Alle Bons zeigen</button>':""}</div>`;
+  const a2=$("#bonList").querySelector("[data-f2]");if(a2)a2.onclick=()=>{bonFilter="alle";renderBons();};
+  $("#bonList").querySelectorAll("[data-nr]").forEach(b=>b.onclick=()=>showBon(S.receipts.find(r=>r.nr===+b.dataset.nr)));
+}
+
+/* ---------- Tagesabschluss ---------- */
+function zData(rs){
+  const d={count:0,togo:0,gross:0,tip:0,bar:0,karte:0,stornoN:0,stornoSum:0,rates:{},hours:{},items:{},cogs:0,noCost:0,cat:{}};
+  rs.forEach(r=>{
+    d.gross+=r.total;d.tip+=r.tip||0;if(r.type==="sale"&&r.mode==="togo")d.togo++;payList(r).forEach(p=>d[p.m]+=p.a);
+    if(r.type==="storno"){d.stornoN++;d.stornoSum+=r.total;}else d.count++;
+    r.groups.forEach(g=>{const x=d.rates[g.rate]||(d.rates[g.rate]={gross:0,net:0,tax:0});x.gross+=g.gross;x.net+=g.net;x.tax+=g.tax;});
+    const h=new Date(r.end).getHours();d.hours[h]=(d.hours[h]||0)+r.total;
+    r.lines.forEach(l=>{d.items[l.name]=(d.items[l.name]||0)+l.qty;
+      const f=r.sub?(r.sub-r.disc)/r.sub:1;const net=Math.round(l.price*l.qty*f/(1+l.rate/100));
+      const c=d.cat[l.cat||"?"]||(d.cat[l.cat||"?"]={net:0,cogs:0});c.net+=net;
+      if(l.cost!=null){d.cogs+=l.cost*l.qty;c.cogs+=l.cost*l.qty;}else if(r.type==="sale")d.noCost+=l.qty;});
+  });
+  return d;
+}
+function hourChart(hours){
+  const H=[];for(let h=6;h<=21;h++)H.push(h);
+  const max=Math.max(1,...H.map(h=>hours[h]||0));
+  const W=560,Ht=190,pl=34,pb=22,bw=(W-pl)/H.length;
+  const nice=Math.ceil(max/1000)*1000||1000;
+  let g="";[0,.5,1].forEach(f=>{const y=Ht-pb-(Ht-pb-10)*f;g+=`<line class="gl" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text class="ax" x="${pl-6}" y="${y+3}" text-anchor="end">${Math.round(nice*f/100)} €</text>`;});
+  H.forEach((h,i)=>{const v=Math.max(0,hours[h]||0);const bh=(Ht-pb-10)*v/nice;const x=pl+i*bw+bw*.18;
+    g+=`<rect class="bar" x="${x}" y="${Ht-pb-bh}" width="${bw*.64}" height="${bh}" rx="3"><title>${h}–${h+1} Uhr: ${money(v)}</title></rect>`;
+    if(h%2===0)g+=`<text class="ax" x="${x+bw*.32}" y="${Ht-6}" text-anchor="middle">${h}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${Ht}" preserveAspectRatio="none" role="img" aria-label="Umsatz pro Stunde">${g}</svg>`;
+}
+function renderZ(){
+  const open=S.receipts.filter(r=>r.z==null);
+  const d=zData(open);
+  const last=S.zReports[S.zReports.length-1];
+  const moves=S.cashMoves.filter(m=>m.z==null);
+  const ein=moves.filter(m=>m.type==="einlage").reduce((s,m)=>s+m.amount,0),aus=moves.filter(m=>m.type==="entnahme").reduce((s,m)=>s+m.amount,0);
+  const soll=ein+d.bar-aus;
+  if(!open.length&&!moves.length){
+    $("#zPad").innerHTML=`<div class="head"><div><h1>Tagesabschluss</h1><p>Kennzahlen des laufenden Tages, MwSt und Z-Abschluss.</p></div></div>
+      <div class="empty" style="border:1px dashed var(--line);border-radius:14px"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      Noch keine Umsätze seit ${last?"Z-Abschluss Nr. "+last.z:"Start"}.<br><br>
+      <button class="btn pri" id="seed" style="display:inline-block;flex:none;padding:10px 18px">Beispieltag laden</button>
+      <button class="btn" id="cmIn" style="display:inline-block;flex:none;padding:10px 18px;margin-left:6px">Wechselgeld einlegen</button></div>
+      ${stockCard(false)}${last?zArchive():""}`;
+    bindStockCard();$("#seed").onclick=seedDay;$("#cmIn").onclick=()=>cashMove("einlage");return;
+  }
+  const top=Object.entries(d.items).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);const tmax=top.length?top[0][1]:1;
+  const net=Object.values(d.rates).reduce((s,x)=>s+x.net,0),tax=Object.values(d.rates).reduce((s,x)=>s+x.tax,0);
+  $("#zPad").innerHTML=`<div class="head"><div><h1>Tagesabschluss</h1><p>${dt(open.length?open[0].end:moves[0].ts)} · ${open.length} Belege seit ${last?"Z-Abschluss Nr. "+last.z:"Start"} · Z-Nr. ${S.counters.z+1} (Vorschau)</p></div></div>
+   <div class="kpis">
+     <div class="kpi"><div class="up muted">Umsatz brutto</div><div class="v num" id="kGross">${money(d.gross)}</div><div class="s num">netto ${money(net)}</div></div>
+     <div class="kpi"><div class="up muted">Bons</div><div class="v num" id="kCount">${d.count}</div><div class="s num">Ø ${money(d.count?Math.round(d.gross/d.count):0)} · ${d.togo} außer Haus</div></div>
+     <div class="kpi"><div class="up muted">Trinkgeld</div><div class="v num">${money(d.tip)}</div><div class="s">nicht im Umsatz</div></div>
+     <div class="kpi"><div class="up muted">Stornos</div><div class="v num" style="${d.stornoN?"color:var(--bad)":""}">${d.stornoN}</div><div class="s num">${money(d.stornoSum)}</div></div>
+   </div>
+   <div class="grid2">
+     <div class="card chart"><h4>Umsatz pro Stunde</h4>${hourChart(d.hours)}</div>
+     <div class="card"><h4>Top-Artikel</h4><div class="bars">${top.map(e=>`<div class="hb"><span>${esc(e[0])}</span><span class="num muted">${e[1]}×</span><i><b style="width:${Math.round(e[1]/tmax*100)}%"></b></i></div>`).join("")||'<span class="muted">–</span>'}</div></div>
+     <div class="card"><h4>Mehrwertsteuer</h4><table class="tbl num" id="zTax"><tr><th>Satz</th><th>Netto</th><th>Steuer</th><th>Brutto</th></tr>
+       ${Object.keys(d.rates).sort().map(k=>{const x=d.rates[k];return `<tr><td>${k} %</td><td>${money(x.net)}</td><td>${money(x.tax)}</td><td>${money(x.gross)}</td></tr>`}).join("")}
+       <tr><td><b>Summe</b></td><td>${money(net)}</td><td>${money(tax)}</td><td><b>${money(d.gross)}</b></td></tr></table></div>
+     <div class="card"><h4>Zahlungsarten <span class="muted" style="font-size:11.5px">inkl. Trinkgeld</span></h4><table class="tbl num"><tr><th>Art</th><th>Betrag</th></tr>
+       <tr><td>Bar</td><td id="zBar">${money(d.bar)}</td></tr><tr><td>Karte (Demo)</td><td id="zKarte">${money(d.karte)}</td></tr>
+       <tr><td><b>Summe</b></td><td><b>${money(d.bar+d.karte)}</b></td></tr></table>
+       <p class="muted" style="font-size:11.5px;margin:12px 0 0">Geteilte Zahlungen sind auf Bar und Karte verteilt.</p></div>
+     <div class="card" style="grid-column:1/-1"><h4>Kassenbestand Bar</h4><div class="cash">
+       <table class="tbl num"><tr><td>Einlagen (z. B. Wechselgeld)</td><td id="zEin">${money(ein)}</td></tr><tr><td>+ Bar-Einnahmen inkl. Trinkgeld</td><td>${money(d.bar)}</td></tr>
+         <tr><td>− Entnahmen</td><td id="zAus">${money(aus)}</td></tr><tr><td><b>Soll-Bestand in der Schublade</b></td><td><b id="zSoll">${money(soll)}</b></td></tr></table>
+       <div><div class="up muted" style="margin-bottom:6px">Bewegungen</div>${moves.length?moves.map(m=>`<div class="mv"><span>${tm(m.ts)} · ${esc(m.reason)}</span><span class="num" style="color:${m.type==="entnahme"?"var(--bad)":"var(--good)"}">${m.type==="entnahme"?"−":"+"} ${money(m.amount)}</span></div>`).join(""):`<p class="muted" style="margin:0">Noch keine Einlagen oder Entnahmen.</p>`}
+         <div class="acts"><button class="btn" id="cmIn">+ Einlage</button><button class="btn" id="cmOut">− Entnahme</button></div></div></div></div>
+     ${marginCard(d,net)}
+     ${stockCard(true)}
+   </div>
+   <div class="zbar"><span class="muted">Z-Abschluss schließt den Tag ab und nummeriert ihn fortlaufend. Bons danach nicht mehr stornierbar.</span><button class="btn pri" id="zBtn" style="flex:none;padding:11px 20px">Z-Abschluss Nr. ${S.counters.z+1} durchführen</button></div>
+   ${last?zArchive():""}`;
+  $("#zBtn").onclick=()=>doZ(open,d,net,tax,{moves,ein,aus,soll});
+  $("#cmIn").onclick=()=>cashMove("einlage");$("#cmOut").onclick=()=>cashMove("entnahme");
+  bindStockCard();
+}
+function marginCard(d,net){
+  const rg=net-d.cogs,q=net?Math.round(d.cogs/net*1000)/10:0;
+  const cats=CATS.map(c=>({n:c.n,x:d.cat[c.id]})).filter(c=>c.x&&c.x.net>0);
+  return `<div class="card" id="zMargin" style="grid-column:1/-1"><h4>Rohertrag <span class="muted" style="font-size:11.5px">Netto-Umsatz minus Wareneinsatz zum Einkaufspreis</span></h4>
+    <div class="cash"><table class="tbl num"><tr><td>Netto-Umsatz</td><td>${money(net)}</td></tr><tr><td>− Wareneinsatz (EK netto)</td><td id="zCogs">${money(d.cogs)}</td></tr>
+      <tr><td><b>Rohertrag</b></td><td><b id="zRoh" style="color:${rg>=0?"var(--good)":"var(--bad)"}">${money(rg)}</b></td></tr><tr><td>Wareneinsatzquote</td><td id="zWeq">${String(q).replace(".",",")} %</td></tr></table>
+      <div><div class="up muted" style="margin-bottom:8px">Wareneinsatz je Kategorie</div><div class="bars">${cats.map(c=>{const p=Math.round(c.x.cogs/c.x.net*100);return `<div class="hb"><span>${esc(c.n)}</span><span class="num muted">${p} % · Rohertrag ${money(c.x.net-c.x.cogs)}</span><i><b style="width:${Math.min(100,p)}%;background:${p>35?"var(--warn)":"var(--good)"}"></b></i></div>`}).join("")||'<span class="muted">–</span>'}</div>
+      ${d.noCost?`<p class="hint">${d.noCost} verkaufte Einheiten ohne Einkaufspreis – im Wareneinsatz nicht enthalten.</p>`:""}<p class="hint">Demo-Kalkulation mit erfundenen Einkaufspreisen. Nicht Teil des Z-Bons.</p></div></div></div>`;
+}
+function stockCard(full){
+  const tr=S.articles.filter(a=>a.stock!=null);if(!tr.length)return "";
+  const val=tr.reduce((s,a)=>s+Math.max(0,a.stock)*a.price,0);
+  const ek=tr.reduce((s,a)=>s+Math.max(0,a.stock)*(a.cost||0),0),noEk=tr.filter(a=>a.cost==null).length;
+  const low=tr.filter(a=>stockState(a)!=="ok").sort((a,b)=>a.stock-b.stock);
+  return `<div class="card" id="zStock" style="${full?"grid-column:1/-1":"margin-top:16px"}"><h4>Bestand <span class="muted" style="font-size:11.5px">Stückware · ${tr.length} Artikel geführt</span></h4>
+    <div class="stk3"><div><span class="up muted">Wert zum EK</span><b class="num" id="zStockEk">${money(ek)}</b>${noEk?`<span class="muted" style="font-size:11px">${noEk} ohne EK</span>`:""}</div><div><span class="up muted">Wert zum VK</span><b class="num" id="zStockVal">${money(val)}</b></div><div><span class="up muted">Nachbestellen</span><b class="num" id="zLowN" style="${low.length?"color:var(--warn)":""}">${low.length}</b></div></div>
+    ${low.length?low.map(a=>`<div class="rb"><span>${esc(a.name)}</span><span class="stk num ${stockState(a)==="out"?"out":"low"}">${a.stock<=0?"ausverkauft":"noch "+a.stock} · min ${a.min||0}</span><button class="lk" data-in="${a.id}" aria-label="${esc(a.name)}: Wareneingang plus 10">+ 10 Eingang</button></div>`).join("")
+      :`<p class="muted" style="margin:0">Alles ausreichend vorrätig.</p>`}
+    <div style="margin-top:10px"><button class="lkb" id="zToArt">Bestand in den Artikeln bearbeiten →</button></div></div>`;
+}
+function bindStockCard(){
+  document.querySelectorAll("#zStock [data-in]").forEach(b=>b.onclick=()=>{const a=art(b.dataset.in);if(!a)return;a.stock=Math.max(0,a.stock)+10;save();renderZ();renderTiles();toast("Wareneingang: "+a.name+" +10 → "+a.stock);});
+  const t=$("#zToArt");if(t)t.onclick=()=>{artCat=S.articles.some(a=>a.stock!=null&&stockState(a)!=="ok")?"nach":"alle";go("artikel");};
+}
+function zArchive(){
+  return `<h4 style="font-weight:400;margin:32px 0 10px">Frühere Z-Abschlüsse</h4><div class="list">${S.zReports.slice().reverse().map(z=>`<button class="li zl" data-z="${z.z}" aria-label="Z-Bon ${z.z} ansehen"><span class="nr num">Z ${z.z}</span><span>${dt(z.date)} · ${tm(z.date)} · ${z.count} Bons${z.from?" · Bon "+z.from+"–"+z.to:""}${z.diff?` · <span class="diff no">Differenz ${money(z.diff)}</span>`:""}</span><span class="tg"><span class="tag">${z.stornoN} Storno</span></span><span class="amt num">${money(z.gross)}</span></button>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-z]");if(b)showZ(+b.dataset.z);});
+function doZ(open,d,net,tax,c){
+  const busy=busyTables().length;
+  openSheet(`<h3>Z-Abschluss Nr. ${S.counters.z+1}</h3>
+    <p class="muted">Umsatz ${money(d.gross)} aus ${d.count} Bons wird abgeschlossen. Danach beginnt ein neuer Tag.</p>
+    ${busy?`<p style="color:var(--warn);margin:0 0 8px">${busy} Tisch${busy>1?"e":""} noch offen – die Bestellungen bleiben für den nächsten Tag stehen.</p>`:""}
+    <span class="lbl">Kassensturz: gezählter Barbestand</span>
+    <input class="given num" style="margin:0" id="zCount" inputmode="decimal" placeholder="Soll ${money(c.soll)}">
+    <details class="zp" id="zpBox"><summary>Zählprotokoll nach Scheinen und Münzen</summary>
+      <div class="denoms">${DENOMS.map(v=>`<label class="denom"><span class="num">${dName(v)}</span><input class="num" type="number" min="0" step="1" inputmode="numeric" data-dn="${v}" placeholder="0" aria-label="Anzahl ${dName(v)}"></label>`).join("")}</div>
+      <p class="hint">Anzahl je Nennwert eintragen – die Summe wird oben übernommen und im Z-Bon gespeichert.</p></details>
+    <div class="change" id="zDiff"><span>Differenz</span><b class="num">–</b></div>
+    <p class="hint">Optional. Ohne Eingabe wird der Soll-Bestand übernommen.</p>
+    <div class="acts"><button class="btn" id="no">Abbrechen</button><button class="btn pri" id="yes">Abschließen</button></div>`);
+  const ci=$("#zCount");let protocol=null;
+  $("#sheet").querySelectorAll("[data-dn]").forEach(i=>i.oninput=()=>{
+    protocol={};let sum=0;$("#sheet").querySelectorAll("[data-dn]").forEach(x=>{const n=Math.max(0,Math.floor(+x.value||0));if(n){protocol[x.dataset.dn]=n;sum+=n*+x.dataset.dn;}});
+    if(!Object.keys(protocol).length)protocol=null;ci.value=protocol?(sum/100).toFixed(2).replace(".",","):"";ci.oninput(true);});
+  ci.oninput=(fromP)=>{if(fromP!==true)protocol=null;const v=parseAmt(ci.value);const el=$("#zDiff");if(v==null){el.className="change";el.querySelector("b").textContent="–";return;}
+    const df=v-c.soll;el.className="change "+(df===0?"ok":"no");el.querySelector("b").textContent=(df>0?"+ ":df<0?"− ":"")+money(Math.abs(df));};
+  $("#no").onclick=closeSheet;
+  $("#yes").onclick=()=>{
+    const counted=parseAmt(ci.value);
+    S.counters.z++;const z=S.counters.z;
+    open.forEach(r=>r.z=z);c.moves.forEach(m=>m.z=z);
+    S.zReports.push({z,date:Date.now(),from:open.length?open[0].nr:null,to:open.length?open[open.length-1].nr:null,count:d.count,gross:d.gross,net,tax,tip:d.tip,bar:d.bar,karte:d.karte,stornoN:d.stornoN,stornoSum:d.stornoSum,rates:d.rates,
+      ein:c.ein,aus:c.aus,soll:c.soll,counted:counted==null?c.soll:counted,diff:counted==null?0:counted-c.soll,togo:d.togo,protocol,moves:c.moves.map(m=>({type:m.type,reason:m.reason,amount:m.amount,ts:m.ts}))});
+    const zr=S.zReports[S.zReports.length-1];zr.tse=nextTse(zr.date,zr.date+300,JSON.stringify(["Z",z,d.gross]));
+    save();renderZ();renderCart();showZ(z);toast("Z-Abschluss Nr. "+z+" gespeichert");
+  };
+}
+const DENOMS=[50000,20000,10000,5000,2000,1000,500,200,100,50,20,10,5,2,1];
+const dName=v=>v>=100?(v/100)+" €":v+" ct";
+/* Z-Bon: Tagesabschluss als druckbarer Beleg */
+function zBonHtml(z){
+  const R=z.rates||{};const ks=Object.keys(R).sort();
+  return `<div class="receipt" id="bonPrint">
+    <div class="c t">${esc(S.shop.name)}</div>
+    <div class="c">${esc(S.shop.street)}<br>${esc(S.shop.city)}</div>
+    <div class="demo">DEMO · Z-BON / TAGESABSCHLUSS</div>
+    <div class="r"><span>Z-Abschluss Nr. ${z.z}</span><span>${dt(z.date)} ${tm(z.date)}</span></div>
+    <div>Kasse ${esc(S.shop.kasse)}${z.from?` · Bon ${z.from}–${z.to}`:""}</div>
+    <hr>
+    <div class="r"><span>Verkaufsbons</span><span>${z.count}</span></div>
+    ${z.togo!=null?`<div class="r"><span>davon außer Haus</span><span>${z.togo}</span></div>`:""}
+    <div class="r"><span>Stornos (${z.stornoN})</span><span>${money(z.stornoSum)}</span></div>
+    <hr>
+    <div class="r"><span>MwSt</span><span>Netto</span><span>Steuer</span><span>Brutto</span></div>
+    ${ks.map(k=>`<div class="r"><span>${k==="7"?"B":"A"} ${k} %</span><span>${money(R[k].net)}</span><span>${money(R[k].tax)}</span><span>${money(R[k].gross)}</span></div>`).join("")}
+    <div class="r t"><span>UMSATZ</span><span>${money(z.gross)}</span></div>
+    <div class="r"><span>Netto · Steuer</span><span>${money(z.net)} · ${money(z.tax)}</span></div>
+    <hr>
+    <div class="r"><span>Bar inkl. Trinkgeld</span><span>${money(z.bar)}</span></div>
+    <div class="r"><span>Karte (Demo)</span><span>${money(z.karte)}</span></div>
+    <div class="r"><span>Trinkgeld Personal</span><span>${money(z.tip)}</span></div>
+    <hr>
+    <div class="r"><span>Einlagen</span><span>${money(z.ein||0)}</span></div>
+    ${(z.moves||[]).map(m=>`<div class="small">&nbsp;&nbsp;${tm(m.ts)} ${esc(m.reason)} ${m.type==="entnahme"?"−":"+"}${money(m.amount)}</div>`).join("")}
+    <div class="r"><span>Entnahmen</span><span>${z.aus?"−":""}${money(z.aus||0)}</span></div>
+    <div class="r"><span>Soll-Bestand</span><span>${money(z.soll||0)}</span></div>
+    <div class="r"><span>Gezählt</span><span>${money(z.counted!=null?z.counted:z.soll||0)}</span></div>
+    <div class="r t"><span>DIFFERENZ</span><span>${(z.diff||0)>0?"+":""}${money(z.diff||0)}</span></div>
+    ${z.protocol?`<hr><div>Zählprotokoll</div>${DENOMS.filter(v=>z.protocol[v]).map(v=>`<div class="r"><span>${z.protocol[v]} × ${dName(v)}</span><span>${money(z.protocol[v]*v)}</span></div>`).join("")}`:""}
+    <hr>
+    <div class="small">${z.tse?`TSE (SIMULIERT) · Transaktion ${z.tse.tx} · Signaturzähler ${z.tse.sig}<br>Prüfwert: ${z.tse.check}`:"Kein TSE-Eintrag (älterer Demo-Abschluss)"}</div>
+    <div class="c small" style="margin-top:8px">Fortlaufend nummeriert · nicht änderbar</div>
+  </div>`;
+}
+function showZ(n){
+  const z=S.zReports.find(x=>x.z===n);if(!z)return;
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button><h3>Z-Bon Nr. ${z.z}</h3>
+    <div class="muted" style="margin-bottom:14px">${dt(z.date)} · ${z.count} Bons · Umsatz ${money(z.gross)}</div>${zBonHtml(z)}
+    <div class="acts"><button class="btn" id="prBtn">Drucken</button><button class="btn pri" data-close>Fertig</button></div>`);
+  $("#sheet").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);$("#prBtn").onclick=()=>window.print();
+}
+function cashMove(type){
+  const R=type==="einlage"?["Wechselgeld (Anfangsbestand)","Privateinlage","Geldtransit von der Bank"]:["Geldtransit zur Bank","Privatentnahme","Ausgabe mit Beleg (z. B. Milch)"];
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+    <h3>${type==="einlage"?"Einlage":"Entnahme"}</h3><p class="muted" style="margin:0 0 6px">Bargeld ${type==="einlage"?"in die":"aus der"} Schublade – wird als eigener Vorgang aufgezeichnet (Demo-TSE).</p>
+    <div class="frm"><label class="lbl" for="cmR">Grund</label><select id="cmR">${R.map(r=>`<option>${r}</option>`).join("")}</select>
+    <label class="lbl" for="cmA">Betrag (€)</label><input id="cmA" class="num" inputmode="decimal" placeholder="z. B. 150" autofocus>
+    <div class="err" id="cmE"></div></div>
+    <div class="acts"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="cmS">Buchen</button></div>`);
+  $("#sheet").querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+  const ok=()=>{const v=parseAmt($("#cmA").value);
+    if(!v){$("#cmE").textContent="Bitte einen Betrag eingeben.";return;}
+    if(v>500000){$("#cmE").textContent="Für die Demo höchstens 5.000 €.";return;}
+    const now=Date.now();const m={type,reason:$("#cmR").value,amount:v,ts:now,z:null};
+    m.tse=nextTse(now,now,JSON.stringify([type,v]));S.cashMoves.push(m);save();closeSheet();renderZ();toast((type==="einlage"?"Einlage ":"Entnahme ")+money(v)+" gebucht");};
+  $("#cmS").onclick=ok;$("#cmA").onkeydown=e=>{if(e.key==="Enter")ok();};
+}
+
+/* Beispieltag: erfundene Verkäufe von 7 bis 18 Uhr */
+function seedDay(){
+  let x=20261205;const rnd=()=>{x=(Math.imul(x,1103515245)+12345)>>>0;return (x>>>8)/16777216;};
+  const day=new Date();day.setHours(7,0,0,0);
+  const weights={7:3,8:6,9:5,10:4,11:3,12:6,13:5,14:3,15:4,16:3,17:2};
+  const act=S.articles.filter(a=>a.active);const gen=[];
+  Object.entries(weights).forEach(([h,w])=>{for(let k=0;k<w;k++){
+    const start=day.getTime()+(h-7)*3600e3+Math.floor(rnd()*3500e3);
+    const mode=rnd()<.3?"togo":"haus";const n=1+Math.floor(rnd()*3);const lines=[];
+    for(let i=0;i<n;i++){const a=act[Math.floor(rnd()*act.length)];const ex=lines.find(l=>l.name===a.name);if(ex)ex.qty++;else lines.push({id:a.id,name:a.name,price:a.price,cost:a.cost,qty:1,rate:rateOf(a,mode),cat:a.cat});}
+    const pct=rnd()<.08?10:0;const t=calc(lines,pct);const method=rnd()<.62?"karte":"bar";
+    const tip=method==="karte"&&rnd()<.35?Math.round(t.total*.1/10)*10:0;
+    const given=method==="bar"?[500,1000,2000,5000].find(v=>v>=t.total)||t.total:t.total;
+    gen.push({type:"sale",mode,start,end:start+40e3,lines,discountPct:pct,sub:t.sub,disc:t.disc,groups:t.groups,total:t.total,tip,method,given,change:given-t.total,stornoed:false,z:null});
+  }});
+  gen.sort((a,b)=>a.start-b.start).forEach(r=>{S.counters.bon++;r.nr=S.counters.bon;r.tse=nextTse(r.start,r.end,JSON.stringify([r.nr,r.total,r.method]));S.receipts.push(r);});
+  save();renderZ();renderCart();toast("Beispieltag geladen");
+}
+
+
+/* ---------- Artikelverwaltung ---------- */
+let artCat="alle",artQ="";
+const catName=id=>(CATS.find(c=>c.id===id)||{n:id}).n;
+function renderArt(){
+  const low=S.articles.filter(a=>a.active&&(stockState(a)==="low"||stockState(a)==="out"));
+  if(artCat==="nach"&&!low.length)artCat="alle";
+  const list=S.articles.filter(a=>(artCat==="alle"||a.cat===artCat||(artCat==="nach"&&low.includes(a)))&&(!artQ||a.name.toLowerCase().includes(artQ)));
+  const act=S.articles.filter(a=>a.active).length;
+  $("#artPad").innerHTML=`<div class="head"><div><h1>Artikel</h1><p>${act} aktiv · ${S.articles.length-act} pausiert${low.length?` · <span style="color:var(--warn)">${low.length} nachbestellen</span>`:""}. Verkaufte Artikel bleiben in alten Bons unverändert.</p></div>
+      <button class="btn pri inline" id="artNew">+ Neuer Artikel</button></div>
+    <div class="artbar"><div class="toolbar">${[{id:"alle",n:"Alle"}].concat(CATS).concat(low.length?[{id:"nach",n:"Nachbestellen · "+low.length}]:[]).map(c=>`<button class="chip${artCat===c.id?" on":""}" data-ac="${c.id}">${esc(c.n)}</button>`).join("")}</div>
+      <input type="search" id="artSearch" placeholder="Artikel suchen" aria-label="Artikel suchen" value="${esc(artQ)}"></div>
+    <div class="al-h"><span></span><span>Name</span><span class="cat">Kategorie</span><span class="rt">MwSt</span><span class="r">Preis</span><span class="r rt">WE-Quote</span><span class="r">Bestand</span><span class="r">Status</span></div>
+    <div id="artList">${list.length?list.map(a=>`<button class="al${a.active?"":" off"}" data-edit="${a.id}">
+        <span class="dot" style="background:${catColor(a.cat)}"></span>
+        <span>${esc(a.name)}</span>
+        <span class="cat muted">${esc(catName(a.cat))}</span>
+        <span class="rt muted num">${a.rate} %${a.toGo?" / "+a.toGo+" %":""}</span>
+        <span class="pr num">${money(a.price)}</span>
+        <span class="rt num st">${weq(a)==null?'<span class="muted">–</span>':`<span style="color:${weq(a)>35?"var(--warn)":"var(--muted)"}">${weq(a)} %</span>`}</span>
+        <span class="stk num ${stockState(a)||""}">${a.stock==null?'<span class="muted">–</span>':stockState(a)==="out"?"0 · leer":a.stock+(stockState(a)==="low"?" · niedrig":"")}</span>
+        <span class="st" style="color:${a.active?"var(--good)":"var(--muted)"}">${a.active?"aktiv":"pausiert"}</span></button>`).join("")
+      :`<div class="empty"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Keine Artikel gefunden.</div>`}</div>`;
+  $("#artPad").querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{artCat=b.dataset.ac;renderArt();});
+  const si=$("#artSearch");si.oninput=()=>{artQ=si.value.trim().toLowerCase();const pos=si.selectionStart;renderArt();const n=$("#artSearch");n.focus();n.setSelectionRange(pos,pos);};
+  $("#artNew").onclick=()=>editArt(null);
+  $("#artPad").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editArt(b.dataset.edit));
+  $("#artCnt").textContent=act;
+}
+const netOf=a=>Math.round(a.price/(1+a.rate/100));
+const weq=a=>a.cost==null||!a.price?null:Math.round(a.cost/netOf(a)*100);
+function parseEuro(v){v=String(v).trim().replace(/\s|€/g,"");if(!v)return NaN;if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");const n=parseFloat(v);return isNaN(n)||!/^\d+(\.\d{1,2})?$/.test(v)?NaN:Math.round(n*100);}
+function editArt(id){
+  const a=id?art(id):{id:null,name:"",price:0,cost:null,rate:19,cat:artCat!=="alle"&&artCat!=="nach"?artCat:"kaffee",active:true,toGo:null,stock:null,min:null};
+  const sold=id?S.receipts.some(r=>r.lines.some(l=>l.name===a.name)):false;
+  openSheet(`<button class="x" data-close aria-label="Schließen">×</button>
+    <h3>${id?"Artikel bearbeiten":"Neuer Artikel"}</h3>
+    <div class="frm">
+      <label class="lbl" for="fName">Name</label><input id="fName" value="${esc(a.name)}" maxlength="40" autofocus>
+      <div class="two">
+        <div><label class="lbl" for="fPrice">Preis brutto (€)</label><input id="fPrice" class="num" inputmode="decimal" value="${id?(a.price/100).toFixed(2).replace(".",","):""}" placeholder="z. B. 3,60"></div>
+        <div><label class="lbl" for="fCat">Kategorie</label><select id="fCat">${CATS.map(c=>`<option value="${c.id}"${a.cat===c.id?" selected":""}>${esc(c.n)}</option>`).join("")}</select></div>
+      </div>
+      <div class="two">
+        <div><label class="lbl" for="fRate">MwSt im Haus</label><select id="fRate"><option value="19"${a.rate===19?" selected":""}>19 % (Getränke)</option><option value="7"${a.rate===7?" selected":""}>7 % (Speisen)</option></select></div>
+        <div><label class="lbl" for="fToGo">MwSt außer Haus</label><select id="fToGo"><option value=""${!a.toGo?" selected":""}>wie im Haus</option><option value="7"${a.toGo===7?" selected":""}>7 % (Milchgetränk ≥ 75 %)</option></select></div>
+      </div>
+      <div class="two">
+        <div><label class="lbl" for="fCost">Einkaufspreis netto (€)</label><input id="fCost" class="num" inputmode="decimal" value="${a.cost!=null?(a.cost/100).toFixed(2).replace(".",","):""}" placeholder="optional"></div>
+        <div><span class="lbl">Kalkulation je Stück</span><div id="fCalc" class="num" style="padding:4px 0 0;font-size:12.5px;line-height:1.55">–</div></div>
+      </div>
+      <p class="hint">Seit 1.1.2026: Speisen 7 %, Getränke 19 %. Milchmischgetränke mit mind. 75 % Milch außer Haus 7 %. Demo – keine Steuerberatung.</p>
+      <div class="sw" style="margin-top:8px"><span>Bestand führen <span class="muted" style="font-size:11.5px">(Stückware, z. B. Gebäck)</span></span><button class="tog" id="fStk" role="switch" aria-checked="${a.stock!=null}" aria-label="Bestand führen"></button></div>
+      <div class="two" id="fStkBox"${a.stock==null?" hidden":""}>
+        <div><label class="lbl" for="fStock">Bestand (Stück)</label><div class="splitrow" style="grid-template-columns:1fr auto;margin:0"><input id="fStock" class="num" type="number" min="0" step="1" value="${a.stock!=null?Math.max(0,a.stock):""}" placeholder="0"><button class="btn" id="fIn" style="padding:8px 12px" type="button">+ 10 Eingang</button></div></div>
+        <div><label class="lbl" for="fMin">Mindestbestand (Warnung)</label><input id="fMin" class="num" type="number" min="0" step="1" value="${a.min!=null?a.min:5}"></div>
+      </div>
+      <div class="sw"><span>Im Verkauf (auf der Kasse sichtbar)</span><button class="tog" id="fAct" role="switch" aria-checked="${a.active}" aria-label="Im Verkauf"></button></div>
+      ${sold?`<p class="hint">Bereits verkauft: Änderungen gelten nur für neue Bons.</p>`:""}
+      <div class="err" id="fErr"></div>
+    </div>
+    <div class="acts"><button class="btn" data-close>Abbrechen</button><button class="btn pri" id="fSave">${id?"Speichern":"Anlegen"}</button></div>`);
+  const sh=$("#sheet");sh.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+  const tg=$("#fAct");tg.onclick=()=>tg.setAttribute("aria-checked",tg.getAttribute("aria-checked")!=="true");
+  const ts=$("#fStk");ts.onclick=()=>{const on=ts.getAttribute("aria-checked")!=="true";ts.setAttribute("aria-checked",on);$("#fStkBox").hidden=!on;if(on&&!$("#fStock").value)$("#fStock").value=10;};
+  $("#fIn").onclick=()=>{$("#fStock").value=Math.max(0,Math.floor(+$("#fStock").value||0))+10;};
+  const fr=$("#fRate"),ft=$("#fToGo");const sync=()=>{ft.disabled=fr.value==="7";if(ft.disabled)ft.value="";};
+  const calcK=()=>{const pr=parseEuro($("#fPrice").value),co=$("#fCost").value.trim()?parseEuro($("#fCost").value):null,el=$("#fCalc");
+    if(isNaN(pr)||co==null||isNaN(co)){el.innerHTML='<span class="muted">Preis und EK eingeben</span>';return;}
+    const n=Math.round(pr/(1+(+fr.value)/100)),q=n?Math.round(co/n*100):0;
+    el.innerHTML=`<div>Rohertrag <b style="font-weight:500;color:${n-co>=0?"var(--good)":"var(--bad)"}">${money(n-co)}</b></div><div class="muted">Wareneinsatz <b style="font-weight:500">${q} %</b></div>`;};
+  fr.onchange=()=>{sync();calcK();};sync();calcK();$("#fPrice").oninput=$("#fCost").oninput=()=>{$("#fErr").textContent="";calcK();};
+  $("#fSave").onclick=()=>{
+    const name=$("#fName").value.trim().replace(/\s+/g," ");const price=parseEuro($("#fPrice").value);
+    const dup=S.articles.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.id!==a.id);
+    const err=!name?"Bitte einen Namen eingeben.":dup?"Es gibt schon einen Artikel mit diesem Namen.":isNaN(price)?"Bitte einen gültigen Preis eingeben, z. B. 3,60.":price>99999?"Preis zu hoch für die Demo (max. 999,99 €).":"";
+    const cRaw=$("#fCost").value.trim(),cost=cRaw?parseEuro(cRaw):null;
+    if(!err&&cRaw&&(isNaN(cost)||cost>99999)){$("#fErr").textContent="Bitte einen gültigen Einkaufspreis eingeben, z. B. 0,62 – oder leer lassen.";return;}
+    if(err){$("#fErr").textContent=err;return;}
+    const stkOn=ts.getAttribute("aria-checked")==="true";const stv=+$("#fStock").value,mnv=+$("#fMin").value;
+    if(stkOn&&(!Number.isInteger(stv)||stv<0||stv>9999||!Number.isInteger(mnv)||mnv<0||mnv>999)){$("#fErr").textContent="Bestand und Mindestbestand als ganze Zahl (0–9999) eingeben.";return;}
+    const v={name,price,cost,cat:$("#fCat").value,rate:+fr.value,toGo:ft.value?+ft.value:null,active:tg.getAttribute("aria-checked")==="true",stock:stkOn?stv:null,min:stkOn?mnv:null};
+    if(id)Object.assign(a,v);else S.articles.push(Object.assign({id:"a"+Date.now().toString(36)},v));
+    if(!v.active)S.cart=S.cart.filter(c=>c.id!==a.id);
+    save();closeSheet();renderArt();renderTiles();renderCart();toast(id?"Artikel gespeichert":"Artikel angelegt");
+  };
+  sh.querySelectorAll("#fName,#fPrice,#fCost").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")$("#fSave").click();});
+}
+
+/* ---------- Einstellungen ---------- */
+function renderSet(){
+  const sh=S.shop;
+  $("#setPad").innerHTML=`<div class="head"><div><h1>Einstellungen</h1><p>Firmendaten für den Bon, Belegausgabe, Design, Sprache und Demo-Daten.</p></div></div>
+   <div class="set">
+    <div class="card"><h4>Firmendaten auf dem Bon</h4>
+      <div class="frm">
+        <label class="lbl" for="sName">Name</label><input id="sName" value="${esc(sh.name)}" maxlength="40">
+        <label class="lbl" for="sStreet">Straße</label><input id="sStreet" value="${esc(sh.street)}" maxlength="50">
+        <label class="lbl" for="sCity">PLZ und Ort</label><input id="sCity" value="${esc(sh.city)}" maxlength="50">
+        <label class="lbl" for="sTax">Steuernummer</label><input id="sTax" value="${esc(sh.tax)}" maxlength="50">
+        <p class="hint">Kasse ${esc(sh.kasse)} · TSE ${esc(sh.tse)} (simuliert, nicht änderbar)</p>
+      </div>
+      <div class="acts"><button class="btn pri" id="sSave">Speichern</button></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card"><h4>Design</h4>
+        <div class="seg" style="grid-template-columns:repeat(3,1fr);margin:0">${[["system","System"],["light","Hell"],["dark","Dunkel"]].map(t=>`<button data-th="${t[0]}" class="${S.theme===t[0]?"on":""}">${t[1]}</button>`).join("")}</div></div>
+      <div class="card"><h4>Belegausgabe</h4>
+        <div class="seg" style="margin:0" role="group" aria-label="Belegausgabe">${[["papier","Papier-Bon"],["ebon","E-Bon (QR)"]].map(o=>`<button data-ro="${o[0]}" class="${S.receiptOut===o[0]?"on":""}">${o[1]}</button>`).join("")}</div>
+        <p class="hint" style="margin-top:10px">Nach dem Bezahlen zuerst zeigen – der andere Weg bleibt per Knopf möglich.</p></div>
+      <div class="card"><h4>Sprache</h4>
+        <div class="seg" style="margin:0" role="group" aria-label="Sprache">${[["de","Deutsch"],["en","English"]].map(l=>`<button data-lang="${l[0]}" lang="${l[0]}" class="${(window.agraI18n?agraI18n.lang():"de")===l[0]?"on":""}">${l[1]}</button>`).join("")}</div>
+        <p class="hint" style="margin-top:10px">Belege bleiben deutsch – Pflichtangaben auf dem Kassenbeleg.</p></div>
+      <div class="card"><h4>Demo-Daten</h4>
+        <p class="muted">Ein Beispieltag füllt Bons und Tagesabschluss mit erfundenen Verkäufen von 7 bis 18 Uhr.</p>
+        <div class="acts" style="margin-top:0"><button class="btn" id="sSeed">Beispieltag laden</button><button class="btn dan" id="sReset">Demo zurücksetzen</button></div>
+        <button class="lkb" id="sTour" style="margin-top:12px">Erste Schritte wieder einblenden</button></div>
+      <div class="card kb-card"><h4>Tastatur</h4><div class="keys">
+        <span class="kbd">/</span><span>Artikel suchen</span>
+        <span class="kbd">Enter</span><span>Bezahlen (bei vollem Warenkorb) · in der Suche: ersten Treffer hinzufügen</span>
+        <span class="kbd">1–4</span><span>Kategorie wählen, <span class="kbd">0</span> alle</span>
+        <span class="kbd">H</span><span>Im Haus / Außer Haus wechseln (Theke)</span>
+        <span class="kbd">T</span><span>Tischplan öffnen</span>
+        <span class="kbd">Esc</span><span>Fenster schließen</span></div></div>
+    </div>
+   </div>
+   <p class="muted" style="font-size:11.5px;margin-top:24px;max-width:640px">agraPAY ist eine Demo von Agra Consulting. Keine zertifizierte Kasse im Sinne der KassenSichV: TSE, Signaturen und QR-Codes sind simuliert. Alle Daten bleiben in diesem Browser (localStorage).</p>
+   <p style="font-size:11.5px;margin-top:6px"><a class="lkb no-i18n" href="https://mtsnbsl.github.io/agra-consulting/" target="_blank" rel="noopener" style="text-decoration:none">mtsnbsl.github.io/agra-consulting ↗</a></p>`;
+  $("#sSave").onclick=()=>{const v=k=>$("#s"+k).value.trim();
+    if(!v("Name")){toast("Name darf nicht leer sein");return;}
+    Object.assign(S.shop,{name:v("Name"),street:v("Street"),city:v("City"),tax:v("Tax")});save();toast("Firmendaten gespeichert");};
+  $("#setPad").querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;applyTheme();save();renderSet();});
+  $("#sSeed").onclick=()=>{seedDay();go("z");};
+  $("#setPad").querySelectorAll("[data-ro]").forEach(b=>b.onclick=()=>{S.receiptOut=b.dataset.ro;save();renderSet();toast(S.receiptOut==="ebon"?"Belegausgabe: E-Bon":"Belegausgabe: Papier-Bon");});
+  $("#sTour").onclick=()=>{S.tour={s:[0,0,0],off:false};save();renderTour();go("kasse");};
+  $("#sReset").onclick=()=>{
+    openSheet(`<h3>Demo zurücksetzen?</h3><p class="muted">Alle Bons, Z-Abschlüsse, Artikel-Änderungen und Firmendaten in diesem Browser werden auf den Ausgangszustand gesetzt. In einer echten Kasse wäre das nicht erlaubt (GoBD) – hier ist es nur eine Demo.</p>
+      <div class="acts"><button class="btn" id="no">Abbrechen</button><button class="btn pri" id="yes" style="background:var(--bad);border-color:var(--bad)">Zurücksetzen</button></div>`);
+    $("#no").onclick=closeSheet;$("#yes").onclick=()=>{closeSheet();window.agraKasse.reset();toast("Demo zurückgesetzt");};
+  };
+}
+
+/* ---------- Erste Schritte (Checkliste für Website-Besucher) ---------- */
+const TOUR=[["Artikel antippen","Kachel wählen, Menge im Warenkorb ändern"],["Bezahlen","Bar mit Rückgeld oder Karte (simuliert)"],["Tagesabschluss ansehen","Umsatz, MwSt 7/19 %, Z-Bon"]];
+function tourDone(i){if(S.tour.s[i])return;S.tour.s[i]=1;save();renderTour();}
+function renderTour(){
+  const el=$("#tour");if(!el)return;
+  if(S.tour.off){el.innerHTML="";return;}
+  const n=S.tour.s.filter(Boolean).length,nx=S.tour.s.findIndex(x=>!x);
+  el.innerHTML=`<div class="tour" role="region" aria-label="Erste Schritte"><div class="tour-h"><b>Erste Schritte</b><span class="muted num" id="tourN">${n} von 3</span><button class="x" id="tourX" aria-label="Erste Schritte ausblenden">×</button></div>
+    <div class="tour-bar"><i style="width:${Math.round(n/3*100)}%"></i></div>
+    <ol>${TOUR.map((t,i)=>`<li class="${S.tour.s[i]?"done":i===nx?"next":""}"><span class="ck">${S.tour.s[i]?"✓":i+1}</span><span class="tt">${t[0]}</span><span class="sub">${i===2&&!S.tour.s[2]?`<button class="lkb" id="tourZ">${t[1]} →</button>`:t[1]}</span></li>`).join("")}</ol>
+    ${n===3?`<p class="fin">Geschafft. Tische, Teilrechnung, Bestand und Kassensturz findest du im Menü.</p>`:""}</div>`;
+  $("#tourX").onclick=()=>{S.tour.off=true;save();renderTour();toast("Erste Schritte ausgeblendet – in den Einstellungen wieder einblendbar");};
+  const z=$("#tourZ");if(z)z.onclick=()=>go("z");
+}
+
+/* ---------- Tastatur ---------- */
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA");
+  if($("#ov").classList.contains("on")||view!=="kasse")return;
+  if(typing){
+    if(e.key==="Enter"&&t.matches("[data-search]")){const f=$("#tiles [data-add]");if(f){f.click();t.select();}e.preventDefault();}
+    if(e.key==="Escape"&&t.matches("[data-search]")){t.value="";t.dispatchEvent(new Event("input"));t.blur();}
+    return;
+  }
+  if(e.key==="/"){const i=[...document.querySelectorAll("[data-search]")].find(x=>x.offsetParent);if(i){i.focus();e.preventDefault();}}
+  else if(e.key==="Enter"&&S.cart.length&&!(t&&t.tagName==="BUTTON")){e.preventDefault();openPay();}
+  else if(/^[0-4]$/.test(e.key)){cat=e.key==="0"?"alle":CATS[+e.key-1].id;renderCats();renderTiles();}
+  else if(e.key==="t"||e.key==="T"){e.preventDefault();go("tische");}
+  else if(e.key==="h"||e.key==="H"){if(S.order!=="theke")return;S.mode=S.mode==="togo"?"haus":"togo";save();renderCart();toast(S.mode==="togo"?"Außer Haus":"Im Haus");}
+});
+
+/* ---------- Start ---------- */
+if(S.splitRest)mergeSplit(); /* abgebrochene Teilrechnung nach Neuladen zurückführen */
+applyTheme();renderTour();renderCats();renderTiles();renderCart();
+window.agraKasse={calc,state:()=>S,tseQrText:n=>{const r=S.receipts.find(x=>x.nr===n);return r?tseQrText(r):null;},bonText:n=>{const r=S.receipts.find(x=>x.nr===n);return r?bonText(r):null;},reset:()=>{S=fresh();save();applyTheme();cat="alle";query="";renderTour();renderCats();renderTiles();renderCart();renderArt();go("kasse");}};
+$("#artCnt").textContent=S.articles.filter(a=>a.active).length;
+})();
+</script>
+<script>
+/* ---------- Sprache DE/EN ----------
+   Die App rendert deutsch; im englischen Modus übersetzt diese Schicht die Oberfläche
+   (Textknoten + placeholder/aria-label/title) per Wörterbuch und Mustern.
+   Belege (.receipt) und Benutzerdaten in Eingabefeldern bleiben unverändert:
+   ein deutscher Kassenbeleg bleibt deutsch. */
+(function(){
+"use strict";
+const LKEY="agrakasse.lang";
+const D={
+/* Navigation & Grundbegriffe */
+"Kasse":"Register","Tische":"Tables","Bons":"Receipts","Tagesabschluss":"End of day","Abschluss":"Day end","Artikel":"Items","Einstellungen":"Settings","Mehr":"More","Verwaltung":"Manage",
+"Demo · keine zertifizierte Kasse. TSE und Signaturen sind simuliert.":"Demo · not a certified register. TSE and signatures are simulated.",
+"Design: System":"Theme: System","Design: Hell":"Theme: Light","Design: Dunkel":"Theme: Dark","Hell/Dunkel umschalten":"Toggle light/dark",
+"System":"System","Hell":"Light","Dunkel":"Dark","Design":"Appearance",
+/* Kasse */
+"Artikel antippen, um sie in den Warenkorb zu legen.":"Tap items to add them to the cart.","Artikel suchen":"Search items","Alle":"All","alle":"all",
+"Kaffee":"Coffee","Kaltgetränke":"Cold drinks","Gebäck":"Pastries","Snacks":"Snacks",
+"Warenkorb":"Cart","Leeren":"Clear","‹ Zurück":"‹ Back","Verzehrort":"Dining option","Im Haus":"Eat in","Außer Haus":"To go",
+"Zwischensumme":"Subtotal","Rabatt":"Discount","Rabatt-Betrag":"Discount amount","enth. MwSt":"incl. VAT","Gesamt":"Total","Bezahlen":"Pay","kein":"none",
+"Rechnung nach Artikeln teilen":"Split bill by item","Tippe links auf einen Artikel.":"Tap an item on the left.","Noch leer.":"Still empty.","Keine Stornos – alles sauber.":"No voids – all clean.","Seit dem letzten Z-Abschluss noch keine Bons.":"No receipts since the last Z report.","Alle Bons zeigen":"Show all receipts",
+"Keine Artikel gefunden.":"No items found.","ausverkauft":"sold out","mehr":"more","weniger":"less","Entfernen":"Remove","+ Extras":"+ Extras","+ Notiz":"+ Note",
+"Extras":"Extras","Extras ändern den Stückpreis; Hafermilch zählt als Pflanzendrink immer 19 %.":"Extras change the unit price; oat milk counts as a plant-based drink and is always 19 %.",
+"Notiz für Küche/Theke":"Note for kitchen/counter","z. B. ohne Zucker, extra heiß":"e.g. no sugar, extra hot","Übernehmen":"Apply","Abbrechen":"Cancel","Schließen":"Close",
+"Hafermilch":"Oat milk","Extra-Shot":"Extra shot","Sirup Vanille":"Vanilla syrup","Entkoffeiniert":"Decaf",
+"Theke":"Counter","Theke · Direktverkauf":"Counter · direct sale","Direktverkauf, auch außer Haus":"Direct sale, also to go","Parken":"Park","Auf Tisch buchen":"Move to table","Tischplan öffnen":"Open table plan","Umsetzen":"Move",
+/* Artikelnamen (Beispieldaten) */
+"Filterkaffee":"Filter coffee","Heiße Schokolade":"Hot chocolate","Wasser still":"Still water","Apfelschorle":"Apple spritzer","Hauslimonade":"House lemonade","Eistee Pfirsich":"Peach iced tea",
+"Zimtschnecke":"Cinnamon roll","Bananenbrot":"Banana bread","Käsekuchen":"Cheesecake","Bagel Frischkäse":"Cream cheese bagel","Avocado-Toast":"Avocado toast",
+/* Erste Schritte */
+"Erste Schritte":"Getting started","Erste Schritte ausblenden":"Hide getting started","Artikel antippen":"Tap an item","Kachel wählen, Menge im Warenkorb ändern":"Pick a tile, change the quantity in the cart",
+"Bar mit Rückgeld oder Karte (simuliert)":"Cash with change or card (simulated)","Tagesabschluss ansehen":"View end of day","Umsatz, MwSt 7/19 %, Z-Bon":"Sales, VAT 7/19 %, Z receipt","Umsatz, MwSt 7/19 %, Z-Bon →":"Sales, VAT 7/19 %, Z receipt →",
+"Geschafft. Tische, Teilrechnung, Bestand und Kassensturz findest du im Menü.":"Done. Tables, split bills, stock and cash count are in the menu.",
+"Erste Schritte ausgeblendet – in den Einstellungen wieder einblendbar":"Getting started hidden – you can show it again in Settings","Erste Schritte wieder einblenden":"Show getting started again",
+/* Bezahlen */
+"Zu zahlen":"Amount due","Bar":"Cash","Karte":"Card","Karte (Demo)":"Card (demo)","Gegeben":"Tendered","Rückgeld":"Change","Rückgeld:":"Change:","passend":"exact","Betrag eingeben, z. B. 20":"Enter amount, e.g. 20",
+"Trinkgeld":"Tip","keins":"none","Bar kassieren":"Take cash","Kartenzahlung starten":"Start card payment","Karte am Terminal vorhalten (simuliert)":"Hold card to the terminal (simulated)",
+"Verbindung zum Terminal (Demo) …":"Connecting to terminal (demo) …","Bitte warten …":"Please wait …","Zahlung genehmigt (simuliert)":"Payment approved (simulated)","Kartenzahlung genehmigt (Demo)":"Card payment approved (demo)",
+"Aufteilen auf":"Split between","Geteilt":"Split","Teilbetrag":"Partial amount","Noch offen":"Still open","Teilzahlungen zurücknehmen":"Undo partial payments",
+"Jeder Teil wird einzeln bar oder mit Karte kassiert. Ein gemeinsamer Bon zeigt alle Zahlungen.":"Each part is paid separately by cash or card. One shared receipt shows all payments.",
+"Bezahlt":"Paid","Neuer Verkauf":"New sale","Drucken":"Print","Stornieren":"Void","Fertig":"Done","E-Bon":"E-receipt","Zurück zum Bon":"Back to receipt","Text kopieren":"Copy text","Text kopiert":"Text copied",
+"E-Bon als QR-Code (Demo)":"E-receipt as QR code (demo)",
+"So sieht es auf dem Kundendisplay aus: Code scannen – der Beleg ist auf dem Handy, ohne App und ohne Papier.":"This is what the customer display shows: scan the code – the receipt is on the phone, no app and no paper.",
+"Demo: Der Code enthält den Bon als Text. Eine echte Kasse würde auf einen Beleg-Link verweisen.":"Demo: the code contains the receipt as text. A real register would link to a receipt URL.",
+"Laut einem Gesetzentwurf des Bundesfinanzministeriums (Juli 2026) soll die Pflicht zum Papierbon am 1. 1. 2028 entfallen; digitale Belege per QR-Code am Kundendisplay gelten als bevorzugter Weg. Noch nicht beschlossen – Papier auf Wunsch bleibt möglich.":"According to a draft bill by the German Federal Ministry of Finance (July 2026), the paper receipt obligation is to end on 1 Jan 2028; digital receipts via QR code on the customer display are the preferred route. Not yet passed – paper on request remains possible.",
+"Teilrechnung":"Partial bill","Zur Restrechnung":"To the remaining bill","Jetzt bezahlen":"Pay now","Bleibt offen":"Stays open","Auswahl kassieren":"Charge selection",
+"Wähle, was jetzt bezahlt wird. Der Rest bleibt offen und wird danach getrennt kassiert.":"Choose what is paid now. The rest stays open and is charged separately afterwards.",
+/* Bons */
+"Alle Belege. Storno erzeugt eine Gegenbuchung – nichts wird gelöscht.":"All receipts. A void creates a reversing entry – nothing is deleted.",
+"Storno":"Void","Stornos":"Voids","storniert":"voided","Z-Abschluss":"Z report",
+/* Tische */
+"Innen":"Inside","Fenster":"Window","Lounge":"Lounge","frei":"free","besetzt":"occupied","offen":"open","über 45 Min":"over 45 min","Beispielbelegung":"Sample seating",
+"Alle Tische frei. Für die Demo ein paar Tische mit Bestellungen belegen?":"All tables are free. Fill a few tables with orders for the demo?",
+"Tische im Haus werden mit Verzehr „Im Haus“ gebucht.":"Table orders are booked as “eat in”.","an der Kasse":"at the register",
+/* Tagesabschluss */
+"Kennzahlen des laufenden Tages, MwSt und Z-Abschluss.":"Key figures for the current day, VAT and Z report.","Aktueller Tag":"Current day","Umsatz brutto":"Gross sales","Umsatz pro Stunde":"Sales per hour",
+"Mehrwertsteuer":"VAT","Satz":"Rate","Netto":"Net","Steuer":"Tax","Brutto":"Gross","Summe":"Total","Zahlungsarten":"Payment methods","Top-Artikel":"Top items","inkl. Trinkgeld":"incl. tip",
+"Kassenbestand Bar":"Cash in drawer","Wechselgeld (Anfangsbestand)":"Float (opening balance)","+ Bar-Einnahmen inkl. Trinkgeld":"+ cash takings incl. tips","+ Einlage":"+ Pay-in","− Entnahme":"− Pay-out","− Entnahmen":"− Pay-outs",
+"Einlagen (z. B. Wechselgeld)":"Pay-ins (e.g. float)","Soll-Bestand in der Schublade":"Expected cash in drawer","Bewegungen":"Movements","Noch keine Einlagen oder Entnahmen.":"No pay-ins or pay-outs yet.",
+"Einlage":"Pay-in","Entnahme":"Pay-out","Wechselgeld einlegen":"Add float","Grund":"Reason","Betrag (€)":"Amount (€)","Betrag":"Amount","Buchen":"Book","z. B. 150":"e.g. 150",
+"Bargeld in die Schublade – wird als eigener Vorgang aufgezeichnet (Demo-TSE).":"Cash into the drawer – recorded as a separate transaction (demo TSE).",
+"Bargeld aus der Schublade – wird als eigener Vorgang aufgezeichnet (Demo-TSE).":"Cash out of the drawer – recorded as a separate transaction (demo TSE).",
+"Geldtransit von der Bank":"Cash transfer from bank","Geldtransit zur Bank":"Cash transfer to bank","Privateinlage":"Owner's pay-in","Privatentnahme":"Owner's drawing","Ausgabe mit Beleg (z. B. Milch)":"Expense with receipt (e.g. milk)",
+"Kassensturz: gezählter Barbestand":"Cash count: counted cash","Optional. Ohne Eingabe wird der Soll-Bestand übernommen.":"Optional. If left empty, the expected amount is used.","Differenz":"Difference",
+"Zählprotokoll nach Scheinen und Münzen":"Count sheet by notes and coins","Anzahl je Nennwert eintragen – die Summe wird oben übernommen und im Z-Bon gespeichert.":"Enter the count per denomination – the total is taken over above and saved on the Z receipt.",
+"Z-Abschluss schließt den Tag ab und nummeriert ihn fortlaufend. Bons danach nicht mehr stornierbar.":"The Z report closes the day and numbers it consecutively. Receipts can no longer be voided afterwards.",
+"Abschließen":"Close day","Frühere Z-Abschlüsse":"Previous Z reports","nicht im Umsatz":"not in sales","Geteilte Zahlungen sind auf Bar und Karte verteilt.":"Split payments are allocated to cash and card.",
+"Bestand":"Stock","Bestandswert":"Stock value","Stückware, bewertet zum Verkaufspreis":"Unit goods, valued at retail price","Geführt":"Tracked","Nachbestellen":"Reorder","+ 10 Eingang":"+ 10 received",
+"Bestand in den Artikeln bearbeiten →":"Edit stock in Items →","Beispieltag laden":"Load sample day","Beispieltag geladen":"Sample day loaded",
+/* Artikel */
+"+ Neuer Artikel":"+ New item","Neuer Artikel":"New item","Artikel bearbeiten":"Edit item","Name":"Name","Kategorie":"Category","Preis":"Price","Preis brutto (€)":"Gross price (€)","MwSt":"VAT","Status":"Status",
+"MwSt im Haus":"VAT eat in","MwSt außer Haus":"VAT to go","wie im Haus":"same as eat in","aktiv":"active","pausiert":"paused","Im Verkauf":"On sale","Im Verkauf (auf der Kasse sichtbar)":"On sale (visible on the register)",
+"Bestand führen":"Track stock","(Stückware, z. B. Gebäck)":"(unit goods, e.g. pastries)","Bestand (Stück)":"Stock (units)","Mindestbestand (Warnung)":"Minimum stock (warning)",
+"Anlegen":"Create","Speichern":"Save","Artikel angelegt":"Item created","Artikel gespeichert":"Item saved","Bitte einen gültigen Preis eingeben, z. B. 3,60.":"Please enter a valid price, e.g. 3.60.",
+"Bereits verkauft: Änderungen gelten nur für neue Bons.":"Already sold: changes only apply to new receipts.",". Verkaufte Artikel bleiben in alten Bons unverändert.":". Items already sold stay unchanged on old receipts.",
+"Seit 1.1.2026: Speisen 7 %, Getränke 19 %. Milchmischgetränke mit mind. 75 % Milch außer Haus 7 %. Demo – keine Steuerberatung.":"Since 1 Jan 2026: food 7 %, drinks 19 %. Milk drinks with at least 75 % milk to go 7 %. Demo – not tax advice.",
+"Getränke":"drinks","Speisen":"food","Milchgetränk ≥ 75 %":"milk drink ≥ 75 %","Art":"Type","niedrig":"low","leer":"empty","Name darf nicht leer sein":"Name must not be empty",
+/* Einstellungen */
+"Firmendaten für den Bon, Belegausgabe, Design, Sprache und Demo-Daten.":"Business details for the receipt, receipt output, appearance, language and demo data.","Firmendaten auf dem Bon":"Business details on the receipt","Straße":"Street","PLZ und Ort":"Postcode and city","Steuernummer":"Tax number",
+"Firmendaten gespeichert":"Business details saved","Demo-Daten":"Demo data","Ein Beispieltag füllt Bons und Tagesabschluss mit erfundenen Verkäufen von 7 bis 18 Uhr.":"A sample day fills receipts and end of day with made-up sales from 7 am to 6 pm.",
+"Demo zurücksetzen":"Reset demo","Tastatur":"Keyboard","Bezahlen (bei vollem Warenkorb) · in der Suche: ersten Treffer hinzufügen":"Pay (with items in cart) · in search: add first match",
+"Kategorie wählen,":"Choose category,","Im Haus / Außer Haus wechseln (Theke)":"Switch eat in / to go (counter)","Fenster schließen":"Close dialog",
+"agraPAY ist eine Demo von Agra Consulting. Keine zertifizierte Kasse im Sinne der KassenSichV: TSE, Signaturen und QR-Codes sind simuliert. Alle Daten bleiben in diesem Browser (localStorage).":"agraPAY is a demo by Agra Consulting. Not a certified register under the German KassenSichV: TSE, signatures and QR codes are simulated. All data stays in this browser (localStorage).",
+"Sprache":"Language","Deutsch":"Deutsch","Englisch":"English","Hintergrund:":"Background:",
+"Belege bleiben deutsch – Pflichtangaben auf dem Kassenbeleg.":"Receipts stay in German – they carry the mandatory receipt details.",
+"Warenkorb leer":"Cart empty","Belegausgabe":"Receipt output","Papier-Bon":"Paper receipt","E-Bon (QR)":"E-receipt (QR)","Papier-Bon zeigen":"Show paper receipt","Bezahlt · E-Bon":"Paid · e-receipt","Nach dem Bezahlen zuerst zeigen – der andere Weg bleibt per Knopf möglich.":"Shown first after payment – the other one stays a tap away.","Belegausgabe: E-Bon":"Receipt output: e-receipt","Belegausgabe: Papier-Bon":"Receipt output: paper receipt","Alle Bons, Z-Abschlüsse, Artikel-Änderungen und Firmendaten in diesem Browser werden auf den Ausgangszustand gesetzt. In einer echten Kasse wäre das nicht erlaubt (GoBD) – hier ist es nur eine Demo.":"All receipts, Z reports, item changes and business details in this browser are reset to the initial state. A real register would not allow this (GoBD) – this is only a demo.",
+"Bar inkl. Trinkgeld":"Cash incl. tip","Bargeld":"Cash","Bestand und Mindestbestand als ganze Zahl (0–9999) eingeben.":"Enter stock and minimum stock as whole numbers (0–9999).",
+"Bitte einen Betrag eingeben.":"Please enter an amount.","Bitte einen Namen eingeben.":"Please enter a name.","Bitte einen Teilbetrag eingeben.":"Please enter a partial amount.","Demo zurücksetzen?":"Reset demo?",
+"Einlagen":"Pay-ins","Entnahmen":"Pay-outs","Es gibt schon einen Artikel mit diesem Namen.":"An item with this name already exists.","Fehlt noch":"Still missing","Fortlaufend nummeriert · nicht änderbar":"Numbered consecutively · not editable",
+"Für die Demo höchstens 5.000 €.":"For the demo at most €5,000.","Gezählt":"Counted","Noch keine Bons. Verkäufe erscheinen hier.":"No receipts yet. Sales appear here.","Preis zu hoch für die Demo (max. 999,99 €).":"Price too high for the demo (max. €999.99).",
+"Rohertrag":"Gross profit","Netto-Umsatz minus Wareneinsatz zum Einkaufspreis":"Net sales minus cost of goods at purchase price","Netto-Umsatz":"Net sales","− Wareneinsatz (EK netto)":"− Cost of goods (net purchase price)",
+"Wareneinsatzquote":"Cost of goods ratio","Wareneinsatz je Kategorie":"Cost of goods by category","Demo-Kalkulation mit erfundenen Einkaufspreisen. Nicht Teil des Z-Bons.":"Demo costing with made-up purchase prices. Not part of the Z receipt.",
+"Wert zum EK":"Value at cost","Wert zum VK":"Value at retail","WE-Quote":"COGS %","Einkaufspreis netto (€)":"Purchase price net (€)","Kalkulation je Stück":"Costing per unit","optional":"optional",
+"Preis und EK eingeben":"Enter price and cost","Wareneinsatz":"Cost of goods","Bitte einen gültigen Einkaufspreis eingeben, z. B. 0,62 – oder leer lassen.":"Please enter a valid purchase price, e.g. 0.62 – or leave it empty.",
+"Soll-Bestand":"Expected","Trinkgeld Personal":"Staff tips","Umsatz":"Sales","Verkaufsbons":"Sales receipts","(fürs Personal)":"(for the staff)","z. B. 3,60":"e.g. 3.60","Bon-Text kopiert":"Receipt text copied","Kopieren nicht möglich":"Copying not possible","Teilzahlungen zurückgenommen (Demo)":"Partial payments undone (demo)","Theke geparkt":"Counter parked","Theke geöffnet":"Counter opened","Warenkorb geleert":"Cart cleared","Demo-Daten zurücksetzen?":"Reset demo data?","Zurücksetzen":"Reset","Demo zurückgesetzt":"Demo reset"
+};
+const NUM=/^[\s\d.,:;€%–\-+−×Ø→()\/·]*$/;
+const RX=[
+ [/^(\d+) verkaufte Einheiten ohne Einkaufspreis – im Wareneinsatz nicht enthalten\.$/,m=>m[1]+" units sold without a purchase price – not included in cost of goods."],
+ [/^(\d+) % · Rohertrag (.+)$/,m=>m[1]+" % · gross profit "+m[2]],
+ [/^Stückware · (\d+) Artikel geführt$/,m=>"Unit goods · "+m[1]+(m[1]==="1"?" item":" items")+" tracked"],
+ [/^(\d+) ohne EK$/,m=>m[1]+" without cost"],
+ [/^(\d+) Artikel$/,m=>m[1]+(m[1]==="1"?" item":" items")],
+ [/^(\d+) Artikel · Warenkorb$/,m=>m[1]+(m[1]==="1"?" item":" items")+" · Cart"],
+ [/^(\d+) von (\d+)$/,m=>m[1]+" of "+m[2]],
+ [/^(\d+) von (\d+) besetzt\. Tisch antippen, um die Bestellung an der Kasse zu öffnen\.$/,m=>m[1]+" of "+m[2]+" occupied. Tap a table to open its order at the register."],
+ [/^(\d+) von (\d+) besetzt$/,m=>m[1]+" of "+m[2]+" occupied"],
+ [/^offen (.+?)\. Tisch antippen, um die Bestellung an der Kasse zu öffnen\.$/,m=>"open "+m[1]+". Tap a table to open its order at the register."],
+ [/^(\d+) Storno$/,m=>m[1]+(m[1]==="1"?" void":" voids")],
+ [/^(\d+) Belege? seit Start$/,m=>m[1]+" receipts since start"],
+ [/^(\d+) Belege? seit Z-Abschluss Nr\. (\d+)$/,m=>m[1]+" receipts since Z report no. "+m[2]],
+ [/^Z-Nr\. (\d+) \(Vorschau\)$/,m=>"Z no. "+m[1]+" (preview)"],
+ [/^(\d+) Bons?$/,m=>m[1]+(m[1]==="1"?" receipt":" receipts")],
+ [/^Umsatz (.+)$/,m=>"Sales "+m[1]],
+ [/^Bon (\d+–\d+)$/,m=>"Receipts "+m[1]],
+ [/^Bon Nr\. (\d+)$/,m=>"Receipt no. "+m[1]],
+ [/^Bon (\d+) storniert$/,m=>"Receipt "+m[1]+" voided"],
+ [/^Bon Nr\. (\d+) stornieren\?$/,m=>"Void receipt no. "+m[1]+"?"],
+ [/^(\d+) Pos\.$/,m=>m[1]+(m[1]==="1"?" line":" lines")],
+ [/^seit (.+)$/,m=>"since "+m[1]],
+ [/^(\d+) nachbestellen$/,m=>m[1]+" to reorder"],
+ [/^(\d+)\. Karte \(Demo\)$/,m=>m[1]+". Card (demo)"],
+ [/^(\d+)\. Bar$/,m=>m[1]+". Cash"],
+ [/^(\d+)–(\d+) Uhr: (.+)$/,m=>m[1]+":00–"+m[2]+":00: "+m[3]],
+ [/^(\d+) % \((.+)\)$/,m=>m[1]+" % ("+(tr(m[2])||m[2])+")"],
+ [/^(\d+) % MwSt$/,m=>m[1]+" % VAT"],
+ [/^(\d+) % MwSt \(Pflanzendrink: kein 7 % außer Haus\)$/,m=>m[1]+" % VAT (plant-based drink: no 7 % to go)"],
+ [/^(\d+)× (.+)$/,m=>m[1]+"× "+(tr(m[2])||m[2])],
+ [/^(\d+) × (.+)$/,m=>m[1]+" × "+(tr(m[2])||m[2])],
+ [/^(\d+) Pers\.$/,m=>m[1]+" people"],
+ [/^(\d+) Pl\.$/,m=>m[1]+" seats"],
+ [/^(\d+) Plätze$/,m=>m[1]+" seats"],
+ [/^(\d+) Tische? noch offen – die Bestellungen bleiben für den nächsten Tag stehen\.$/,m=>m[1]+(m[1]==="1"?" table":" tables")+" still open – the orders stay for the next day."],
+ [/^(\d+) aktiv$/,m=>m[1]+" active"],[/^(\d+) pausiert$/,m=>m[1]+" paused"],
+ [/^(\d+) Tische? belegt$/,m=>m[1]+(m[1]==="1"?" table":" tables")+" occupied"],
+ [/^(\d+) bestellt$/,m=>m[1]+" ordered"],
+ [/^(.+) je Stück$/,m=>m[1]+" each"],
+ [/^(\d+) Min$/,m=>m[1]+" min"],
+ [/^Anzahl (.+)$/,m=>"Count "+m[1]],
+ [/^(.+) hinzufügen$/,m=>"Add "+(tr(m[1])||m[1])],
+ [/^(.+) bearbeiten$/,m=>"Edit "+(tr(m[1])||m[1])],
+ [/^(.+): Wareneingang plus 10$/,m=>(tr(m[1])||m[1])+": receive 10 more"],
+ [/^Soll (.+)$/,m=>"Expected "+m[1]],
+ [/^Tisch (\d+)$/,m=>"Table "+m[1]],
+ [/^Tisch (\d+) frei$/,m=>"Table "+m[1]+" free"],
+ [/^Tisch (\d+) besetzt$/,m=>"Table "+m[1]+" occupied"],
+ [/^Tisch (\d+) umsetzen$/,m=>"Move table "+m[1]],
+ [/^Tisch (\d+) geparkt$/,m=>"Table "+m[1]+" parked"],
+ [/^Tisch (\d+) geöffnet$/,m=>"Table "+m[1]+" opened"],
+ [/^Auf Tisch (\d+) gebucht$/,m=>"Moved to table "+m[1]],
+ [/^Bezahlen · (.+)$/,m=>"Pay · "+(tr(m[1])||m[1])],
+ [/^Z-Bon (\d+) ansehen$/,m=>"View Z receipt "+m[1]],
+ [/^Z-Abschluss Nr\. (\d+)$/,m=>"Z report no. "+m[1]],
+ [/^Z-Abschluss Nr\. (\d+) durchführen$/,m=>"Run Z report no. "+m[1]],
+ [/^Z-Abschluss Nr\. (\d+) gespeichert$/,m=>"Z report no. "+m[1]+" saved"],
+ [/^Z-Bon Nr\. (\d+)$/,m=>"Z receipt no. "+m[1]],
+ [/^Differenz (.+)$/,m=>"Difference "+m[1]],
+ [/^Einlage (.+) gebucht$/,m=>"Pay-in "+m[1]+" booked"],
+ [/^Entnahme (.+) gebucht$/,m=>"Pay-out "+m[1]+" booked"],
+ [/^Es entsteht ein Storno-Bon über (.+) als Gegenbuchung\. Der Original-Bon bleibt erhalten \(GoBD: nichts löschen\)\.$/,m=>"A void receipt of "+m[1]+" is created as a reversing entry. The original receipt is kept (GoBD: delete nothing)."],
+ [/^Gegenbuchung zu Bon (\d+)$/,m=>"Reversal of receipt "+m[1]],
+ [/^Storno zu Nr\. (\d+)$/,m=>"Void of no. "+m[1]],
+ [/^Geteilt bezahlt: (.+)$/,m=>"Split payment: "+(tr(m[1])||m[1])],
+ [/^(Karte|Bar) ([-−]?[\d.,]+ €)$/,m=>D[m[1]]+" "+m[2]],
+ [/^Noch keine Umsätze seit Z-Abschluss Nr\. (\d+)\.$/,m=>"No sales since Z report no. "+m[1]+" yet."],
+ [/^Noch keine Umsätze\.?$/,()=>"No sales yet."],
+ [/^Nr\. (\d+)$/,m=>"No. "+m[1]],
+ [/^Nur noch (\d+) × (.+) vorrätig$/,m=>"Only "+m[1]+" × "+(tr(m[2])||m[2])+" left in stock"],
+ [/^(.+) ist ausverkauft$/,m=>(tr(m[1])||m[1])+" is sold out"],
+ [/^Teilbetrag (\d+)$/,m=>"Part "+m[1]],
+ [/^Teilbetrag (\d+) \(Rest\)$/,m=>"Part "+m[1]+" (rest)"],
+ [/^(\d+) Artikel bleiben offen$/,m=>m[1]+(m[1]==="1"?" item stays":" items stay")+" open"],
+ [/^(\d+) Artikel bleibt offen$/,m=>m[1]+" item stays open"],
+ [/^Umsatz (.+) aus (\d+) Bons? wird abgeschlossen\. Danach beginnt ein neuer Tag\.$/,m=>"Sales of "+m[1]+" from "+m[2]+" receipts will be closed. A new day starts afterwards."],
+ [/^Wareneingang: (.+) \+(\d+) → (\d+)$/,m=>"Goods received: "+(tr(m[1])||m[1])+" +"+m[2]+" → "+m[3]],
+ [/^netto (.+)$/,m=>"net "+m[1]],
+ [/^noch (\d+)$/,m=>m[1]+" left"],
+ [/^min (\d+)$/,m=>"min "+m[1]],
+ [/^(\d+) außer Haus$/,m=>m[1]+" to go"],
+ [/^\(je (.+)\)$/,m=>"(each "+m[1]+")"],
+ [/^Kasse ([A-Z0-9-]+)$/,m=>"Register "+m[1]],
+ [/^TSE ([A-Z0-9-]+) \(simuliert, nicht änderbar\)$/,m=>"TSE "+m[1]+" (simulated, not editable)"],
+ [/^Nach Artikeln teilen$/,()=>"Split by item"],
+ [/^Nachbestellen$/,()=>"Reorder"],
+ [/^E-Bon$/,()=>"E-receipt"],
+ [/^to go (\d+) %$/,m=>"to go "+m[1]+" %"],
+ [/^Außer Haus: (.+) mit 7 % \(Milchgetränk ≥ 75 % Milch\)\.$/,m=>"To go: "+(tr(m[1])||m[1])+" at 7 % (milk drink ≥ 75 % milk)."],
+ [/^Außer Haus: (.+)$/,m=>"To go: "+m[1]],
+ [/^„(.+)“$/,m=>"“"+m[1]+"”"],
+ [/^Z (\d+)$/,m=>m[0]],
+ [/^Noch keine Umsätze seit Start\.$/,()=>"No sales since start yet."],
+ [/^gegeben (.+)$/,m=>"tendered "+m[1]],[/^zurück (.+)$/,m=>"change "+m[1]],
+ [/^Stornos \((\d+)\)$/,m=>"Voids ("+m[1]+")"],
+ [/^Karte: höchstens der offene Betrag \((.+)\)\.$/,m=>"Card: at most the open amount ("+m[1]+")."],
+ [/^Warenkorb: (\d+) Artikel, Gesamt (.+)$/,m=>"Cart: "+m[1]+(m[1]==="1"?" item":" items")+", total "+m[2]]
+];
+const KEEP=new Set(["agra","English","Deutsch","System","Status","Name","Snacks","Lounge","PAY","Agra Café","Espresso","Doppio","Cappuccino","Latte Macchiato","Flat White","Chai Latte","Cold Brew","Croissant","Pain au Chocolat","Porridge","Panini Caprese","Quiche Lorraine","Matcha Latte","Enter","Esc","H","T","Z","to go","DE","EN","OK","min"]);
+const cache=new Map();
+function tr1(s){
+  s=s.replace(/\u00a0/g," ");
+  if(Object.prototype.hasOwnProperty.call(D,s))return D[s];
+  for(const [re,f] of RX){const m=s.match(re);if(m)return f(m);}
+  return null;
+}
+/* Übersetzt einen getrimmten Text; null = nichts Bekanntes */
+function tr(s){
+  if(cache.has(s))return cache.get(s);
+  let r=tr1(s);
+  if(r==null){
+    for(const sep of [" · "," → ",", "]){
+      if(s.includes(sep)){
+        const parts=s.split(sep);let any=false;
+        const out=parts.map(p=>{const lead=p.match(/^\s*/)[0],trail=p.match(/\s*$/)[0],core=p.trim();if(!core||NUM.test(core)||KEEP.has(core))return p;const t=tr(core);if(t!=null){any=true;return lead+t+trail;}return p;});
+        if(any){r=out.join(sep);break;}
+      }
+    }
+  }
+  if(r==null){ /* führendes/abschließendes „·“ */
+    const m=s.match(/^(·\s*)?(.*?)(\s*·)?$/);
+    if(m&&(m[1]||m[3])&&m[2]){const t=tr(m[2]);if(t!=null)r=(m[1]||"")+t+(m[3]||"");}
+  }
+  if(r==null&&!NUM.test(s)&&!KEEP.has(s)&&/[A-Za-zÄÖÜäöüß]/.test(s))missing.add(s);
+  cache.set(s,r);return r;
+}
+const missing=new Set();
+let lang="de";
+const origT=new WeakMap(),doneT=new WeakMap(),origA=new WeakMap();
+const ATTRS=["placeholder","aria-label","title"];
+function skipEl(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(e.nodeType===1&&(e.classList.contains("receipt")||e.classList.contains("no-i18n")||e.tagName==="SCRIPT"||e.tagName==="STYLE"||e.tagName==="TEXTAREA"))return true;}return false;}
+function doText(n){
+  const cur=n.nodeValue;
+  if(doneT.has(n)&&doneT.get(n)!==cur)origT.delete(n); /* App hat den Text selbst geändert */
+  if(lang==="en"){
+    const o=origT.has(n)?origT.get(n):cur;const core=o.trim();if(!core)return;
+    const t=tr(core);if(t==null)return;
+    const v=o.replace(core,t);origT.set(n,o);doneT.set(n,v);if(cur!==v)n.nodeValue=v;
+  }else if(origT.has(n)){const o=origT.get(n);origT.delete(n);doneT.delete(n);if(cur!==o)n.nodeValue=o;}
+}
+function doAttrs(el){
+  let o=origA.get(el);
+  for(const a of ATTRS){if(!el.hasAttribute(a))continue;const cur=el.getAttribute(a);
+    if(o&&o[a]&&o[a].done!==cur)delete o[a];
+    if(lang==="en"){const src=o&&o[a]?o[a].orig:cur;const t=tr(src.trim());if(t==null)continue;if(!o){o={};origA.set(el,o);}o[a]={orig:src,done:t};if(cur!==t)el.setAttribute(a,t);}
+    else if(o&&o[a]){const src=o[a].orig;delete o[a];if(cur!==src)el.setAttribute(a,src);}
+  }
+}
+function walk(root){
+  if(!root)return;
+  if(root.nodeType===3){if(root.parentElement&&!skipEl(root.parentElement))doText(root);return;}
+  if(root.nodeType!==1||skipEl(root))return;
+  doAttrs(root);
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1&&(n.classList.contains("receipt")||n.classList.contains("no-i18n")||n.tagName==="SCRIPT"||n.tagName==="STYLE")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while((n=tw.nextNode())){if(n.nodeType===3)doText(n);else doAttrs(n);}
+}
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(walk);else if(m.type==="characterData"){if(m.target.parentElement&&!skipEl(m.target.parentElement))doText(m.target);}else if(m.type==="attributes"){if(!skipEl(m.target))doAttrs(m.target);}}});
+function paintSwitch(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-lang]").forEach(b=>{b.classList.toggle("on",b.dataset.lang===lang);b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");});
+}
+function setLang(l,persist){
+  lang=l==="en"?"en":"de";
+  if(persist!==false){try{localStorage.setItem(LKEY,lang);}catch(e){}}
+  walk(document.body);paintSwitch();
+}
+/* Start: ?lang=en|de > gespeichert > Deutsch */
+let start="de";
+try{const s=localStorage.getItem(LKEY);if(s==="en"||s==="de")start=s;}catch(e){}
+try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="de")start=q;}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lang]");if(b){setLang(b.dataset.lang);}});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+setLang(start,false);
+window.agraI18n={setLang,lang:()=>lang,tr:s=>lang==="en"?(tr(String(s).trim())||s):s,trAny:s=>tr(String(s).trim())||s,missing:()=>[...missing]};
+})();
+</script>
+</body>
+</html>

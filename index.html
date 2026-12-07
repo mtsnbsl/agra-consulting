@@ -339,6 +339,14 @@ a.ref small{color:var(--muted)}
 .mv-cal{display:flex;gap:10px;align-items:center;margin-top:16px;border:1px solid #e3e6ec;border-radius:8px;padding:10px 12px;font-size:11px}
 .mv-cal>div{flex:1}
 .mv-cal>span{background:#0d389e;color:#fff;border-radius:6px;padding:5px 10px;font-size:10.5px}
+.posg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.posg i{font-style:normal;background:rgba(255,255,255,.1);border-radius:7px;padding:8px 7px;display:grid;gap:2px}
+.posg i b{font-weight:600}.posg i small{color:var(--muted)}
+.posg i.cf{box-shadow:inset 3px 0 0 #eda100}.posg i.bk{box-shadow:inset 3px 0 0 #2fbf4a}.posg i.dr{box-shadow:inset 3px 0 0 #3987e5}
+.paybtn{background:#fff;color:#05246e;border-radius:7px;padding:7px 10px;text-align:center;font-weight:600}
+.demo-link{display:inline-block;margin:0 0 36px;padding:10px 16px;border-radius:8px;background:var(--accent,#1f4fbf);color:#fff}
+.demo-link:hover{opacity:.9}
+@media (max-width:480px){aside nav a{padding:6px 4px;font-size:.9em;letter-spacing:.04em}}
 </style>
 </head>
 <body>
@@ -352,7 +360,7 @@ a.ref small{color:var(--muted)}
   <nav class="up" aria-label="Menü">
     <a href="#ueber-mich"><span class="de">Über mich</span><span class="en">About</span></a>
     <a href="#leistungen"><span class="de">Leistungen</span><span class="en">Services</span></a>
-    <a href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a>
+    <a href="#projekte"><span class="de">Softwarebeispiele</span><span class="en">Software examples</span></a>
     <a href="#kontakt"><span class="de">Kontakt</span><span class="en">Contact</span></a>
   </nav>
   <div class="foot up"><span class="de">KI-Beratung</span><span class="en">AI consulting</span><br>Frankfurt am Main<br><a href="#impressum"><span class="de">Impressum</span><span class="en">Legal notice</span></a> · <a href="#datenschutz"><span class="de">Datenschutz</span><span class="en">Privacy</span></a></div>
@@ -372,8 +380,8 @@ a.ref small{color:var(--muted)}
 
   <div class="view" id="v-projekte">
     <section id="projekte-sec" class="projsec">
-      <div class="label up"><span class="de">Projekte</span><span class="en">Projects</span></div>
-      <p class="projintro"><span class="de">Alle Projekte habe ich zuerst für mich selbst gebaut. Auf jeder Projektseite steht, was ich für mich angepasst habe und warum.</span><span class="en">I built all of these projects for myself first. Each project page shows what I customised for myself and why.</span></p>
+      <div class="label up"><span class="de">Softwarebeispiele</span><span class="en">Software examples</span></div>
+      <p class="projintro"><span class="de">Alle Softwarebeispiele habe ich selbst gebaut, die meisten zuerst für mich. Auf jeder Seite steht, was ich für mich angepasst habe und warum.</span><span class="en">I built all of these software examples myself, most of them for my own use first. Each page shows what I customised for myself and why.</span></p>
     <a class="product" href="#crm">
       <div class="txt">
         <div class="up" style="color:var(--muted)">01 · <span class="st"><span class="de">Im Einsatz</span><span class="en">In use</span></span></div>
@@ -562,12 +570,36 @@ a.ref small{color:var(--muted)}
         </div>
       </div>
     </a>
+    <a class="product" href="#pay">
+      <div class="txt">
+        <div class="up" style="color:var(--muted)">06 · <span class="st"><span class="de">Demo</span><span class="en">Demo</span></span></div>
+        <h3>agraPAY</h3>
+        <p><span class="de">Kassensystem für Café und kleinen Laden. Verkaufen, bezahlen, Bon, Storno, Tische und Tagesabschluss – im Browser, ohne Installation.</span><span class="en">Point-of-sale system for cafés and small shops. Sell, take payment, receipts, voids, tables and end-of-day report – in the browser, no installation.</span></p>
+        <p class="up">Web · macOS</p>
+        <p class="more up"><span class="de">Mehr erfahren</span><span class="en">Learn more</span> →</p>
+      </div>
+      <div class="win" role="img" aria-label="agraPAY, Kasse mit Warenkorb">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">agra KASSE</div><div class="it on">Kasse</div><div class="it">Bons</div><div class="it">Tagesabschluss</div><div class="it">Tische</div><div class="h">Verwaltung</div><div class="it">Artikel <small>24</small></div><div class="it">Einstellungen</div></div>
+        <div class="body">
+          <div class="title">Kasse · Im Haus</div>
+          <div class="posg"><i class="cf"><b>Cappuccino</b><small>3,40 €</small></i><i class="cf"><b>Flat White</b><small>3,80 €</small></i><i class="cf"><b>Latte Macchiato</b><small>3,90 €</small></i><i class="bk"><b>Croissant</b><small>2,60 €</small></i><i class="bk"><b>Bagel Lachs</b><small>6,90 €</small></i><i class="dr"><b>Limonade</b><small>3,50 €</small></i></div>
+          <div class="c"><div class="t">Warenkorb · Tisch 4</div>
+            <div class="row"><span>2 × Cappuccino · Hafermilch</span><span>7,40 €</span></div>
+            <div class="row"><span>1 × Croissant</span><span>2,60 €</span></div>
+            <div class="row"><span>MwSt 7 % / 19 %</span><span>0,17 € / 1,18 €</span></div>
+            <div class="row"><span><b>Summe</b></span><span><b>10,00 €</b></span></div>
+          </div>
+          <div class="paybtn">Bezahlen · Bar oder Karte</div>
+        </div>
+      </div>
+    </a>
     </section>
   </div>
 
   <div class="view" id="v-crm">
     <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
       <div class="dhead">
         <h2>agraCRM</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
@@ -646,12 +678,12 @@ a.ref small{color:var(--muted)}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: Mac-App im täglichen Einsatz, iOS-Version in Planung.</span><span class="en">As of 26 Nov 2026: Mac app in daily use, iOS version planned.</span></p></div>
       </div>
             <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Gebaut für meine eigenen Abläufe. Das habe ich selbst festgelegt:</span><span class="en">Built for my own workflow. This is what I decided myself:</span></p><ul><li><span class="de">Akquise mit einem Klick: große Buttons statt Formulare</span><span class="en">One-click prospecting: big buttons instead of forms</span><span class="why"><span class="de">Jeder Anruf zählt sofort in der Statistik.</span><span class="en">Every call counts in the statistics immediately.</span></span></li><li><span class="de">Anmeldung per PIN oder 3×3-Muster, ohne Touch ID</span><span class="en">Sign-in by PIN or 3×3 pattern, no Touch ID</span></li><li><span class="de">Mehrere Benutzer mit eigener Datenbank, neue starten leer</span><span class="en">Several users with their own database, new ones start empty</span></li><li><span class="de">Rechner für Altersvorsorge-Produkte im eigenen Vertrieb</span><span class="en">Calculator for the retirement products I sell</span></li><li><span class="de">Import aus CSV und Excel ohne Fremdpakete</span><span class="en">Import from CSV and Excel without third-party packages</span></li></ul></div>
-      <a class="nextp up" href="#trade"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraTRADE →</a>
+      <a class="nextp up" href="#trade"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraTRADE →</a>
     </section>
   </div>
   <div class="view" id="v-trade">
     <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
       <div class="dhead">
         <h2>agraTRADE</h2>
         <span class="pillst up"><span class="de">Testbetrieb</span><span class="en">Testing</span></span>
@@ -718,12 +750,12 @@ a.ref small{color:var(--muted)}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 26.11.2026: 10 Bots im Testbetrieb, Daten werden für spätere Backtests gesammelt.</span><span class="en">As of 26 Nov 2026: 10 bots in test mode, data is being recorded for later backtests.</span></p></div>
       </div>
             <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Gebaut für meine eigenen Abläufe. Das habe ich selbst festgelegt:</span><span class="en">Built for my own workflow. This is what I decided myself:</span></p><ul><li><span class="de">Eigene Strategie: Wale verfolgen</span><span class="en">My own strategy: following whales</span><span class="why"><span class="de">On-Chain-Bewegungen als Vorwarnung, große Orderbuch-Aufträge als Bestätigung.</span><span class="en">On-chain moves as early warning, large order-book orders as confirmation.</span></span></li><li><span class="de">Nur Krypto über Kraken, Daten zunächst kostenlos</span><span class="en">Crypto only via Kraken, free data sources first</span><span class="why"><span class="de">Bezahldienste erst, wenn sich die Idee im Test bewährt.</span><span class="en">Paid services only once the idea proves itself in testing.</span></span></li><li><span class="de">Abkühlzeit 60 min und Mindesthaltezeit 30 min</span><span class="en">60 min cool-down and 30 min minimum holding time</span><span class="why"><span class="de">Gegen Hin-und-her-Handel; Stop-Loss greift immer.</span><span class="en">Against back-and-forth trading; stop-loss always applies.</span></span></li><li><span class="de">Ein Benutzer, Anmeldung nur per PIN, keine Fremdpakete</span><span class="en">Single user, PIN-only sign-in, no third-party packages</span></li><li><span class="de">Kein echter Handel ohne meine ausdrückliche Entscheidung</span><span class="en">No real trading without my explicit decision</span><span class="why"><span class="de">Erst Backtest, dann Paper-Trading, dann live.</span><span class="en">Backtest first, then paper trading, then live.</span></span></li></ul></div>
-      <a class="nextp up" href="#career"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraHUNT →</a>
+      <a class="nextp up" href="#career"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraHUNT →</a>
     </section>
   </div>
   <div class="view" id="v-career">
     <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
       <div class="dhead">
         <h2>agraHUNT</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
@@ -788,12 +820,12 @@ a.ref small{color:var(--muted)}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 30.11.2026: täglich im Einsatz, umbenannt in agraHUNT; Job, Wohnung und Portal-Nachrichten jetzt in einer App.</span><span class="en">As of 30 Nov 2026: in daily use, renamed agraHUNT; jobs, flats and portal messages now in one app.</span></p></div>
       </div>
             <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Gebaut für meine eigenen Abläufe. Das habe ich selbst festgelegt:</span><span class="en">Built for my own workflow. This is what I decided myself:</span></p><ul><li><span class="de">Eingebauter Browser statt Safari</span><span class="en">Built-in browser instead of Safari</span><span class="why"><span class="de">Safari verlangte nach jedem Neustart eine neue Freigabe für die Erweiterung.</span><span class="en">Safari asked to re-approve the extension after every restart.</span></span></li><li><span class="de">Job, Wohnung und Portal-Nachrichten in einer App</span><span class="en">Jobs, flats and portal messages in one app</span><span class="why"><span class="de">Ein geplanter Lauf statt mehrerer Apps.</span><span class="en">One scheduled run instead of several apps.</span></span></li><li><span class="de">Ablehnen mit einem X, 5 s rückgängig</span><span class="en">Reject with one X, undo within 5 s</span><span class="why"><span class="de">Ablehnen über das Menü war zu langsam.</span><span class="en">Rejecting via the menu was too slow.</span></span></li><li><span class="de">Anfrage und Anschreiben mit einem Klick kopieren</span><span class="en">Copy enquiry and cover letter in one click</span></li><li><span class="de">Abgelehnte Stellen bleiben als „verworfen“ in der Liste</span><span class="en">Rejected jobs stay in the list as “discarded”</span><span class="why"><span class="de">Sonst schlägt die Suche sie erneut vor.</span><span class="en">Otherwise the search would suggest them again.</span></span></li><li><span class="de">Logins bei Portalen bleiben über Neustarts erhalten</span><span class="en">Portal logins persist across restarts</span><span class="why"><span class="de">Passwörter speichert die App nie.</span><span class="en">The app never stores passwords.</span></span></li></ul></div>
-      <a class="nextp up" href="#chat"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCHAT →</a>
+      <a class="nextp up" href="#chat"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraCHAT →</a>
     </section>
   </div>
   <div class="view" id="v-chat">
     <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
       <div class="dhead">
         <h2>agraCHAT</h2>
         <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
@@ -828,12 +860,12 @@ a.ref small{color:var(--muted)}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 05.12.2026: installiert, CTRLX mit Themen-Erkennung, Profilen und Freigaben läuft, Feinschliff in Arbeit.</span><span class="en">As of 5 Dec 2026: installed; CTRLX with topic detection, profiles and approvals is running, fine-tuning in progress.</span></p></div>
       </div>
             <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Gebaut für meine eigenen Abläufe. Das habe ich selbst festgelegt:</span><span class="en">Built for my own workflow. This is what I decided myself:</span></p><ul><li><span class="de">Als Lernprojekt gebaut</span><span class="en">Built as a learning project</span><span class="why"><span class="de">Ich wollte verstehen, wie KI mit eigenen Dokumenten arbeitet (RAG).</span><span class="en">I wanted to understand how AI works with your own documents (RAG).</span></span></li><li><span class="de">Wissen-Reiter mit lokalem Modell über Ollama statt Cloud-API</span><span class="en">Knowledge tab with a local model via Ollama instead of a cloud API</span><span class="why"><span class="de">Keine Kosten, die Daten bleiben auf dem Mac.</span><span class="en">No costs, data stays on the Mac.</span></span></li><li><span class="de">Durchsucht meinen eigenen Arbeitsordner</span><span class="en">Searches my own working folder</span></li><li><span class="de">Native Mac-App statt Browser-Chat</span><span class="en">Native Mac app instead of a browser chat</span></li><li><span class="de">Ein Chat für alle Projekte, je Thema eine eigene Sitzung</span><span class="en">One chat for all projects, a separate session per topic</span><span class="why"><span class="de">Läuft im Hintergrund ohne Dialoge, Riskantes nur per Knopf.</span><span class="en">Runs in the background without dialogs, risky steps only at the click of a button.</span></span></li><li><span class="de">Claude über die Kommandozeile statt über die API</span><span class="en">Claude via the command line instead of the API</span><span class="why"><span class="de">Läuft über mein Abo, jede Sitzung bleibt eine normale Claude-Code-Sitzung mit Gedächtnis.</span><span class="en">Runs on my subscription; every session stays a normal Claude Code session with memory.</span></span></li><li><span class="de">Über agraCHAT wird nie Code geändert</span><span class="en">agraCHAT never changes code</span><span class="why"><span class="de">Software-Änderungen setze ich selbst um, so behalte ich die volle Kontrolle.</span><span class="en">I make software changes myself, so I keep full control.</span></span></li><li><span class="de">Thema automatisch erkennen, lieber nachfragen als falsch zuordnen</span><span class="en">Detect the topic automatically, rather ask than misroute</span><span class="why"><span class="de">Kostenlos per lokalem Modell, Farbe und Projekt folgen dem Thema.</span><span class="en">Free via a local model; colour and project follow the topic.</span></span></li><li><span class="de">Profile je Agent, wahlweise Claude, lokales Modell oder keins</span><span class="en">Profiles per agent, with Claude, a local model or none</span><span class="why"><span class="de">Mehrere Agenten aus einer App bedienen, nicht nur mit Claude.</span><span class="en">Run several agents from one app, not only with Claude.</span></span></li></ul></div>
-      <a class="nextp up" href="#waves"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraWAVES →</a>
+      <a class="nextp up" href="#waves"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraWAVES →</a>
     </section>
   </div>
   <div class="view" id="v-waves">
     <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Projekte</span><span class="en">All projects</span></a>
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
       <div class="dhead">
         <h2>agraWAVES</h2>
         <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
@@ -879,9 +911,76 @@ a.ref small{color:var(--muted)}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 03.12.2026: Grundversion und zweite Ausbaustufe installiert. Geplant: KI-Audio (Spuren trennen, Entrauschen), eigene Stimme, KI-Assistent beim Songschreiben.</span><span class="en">As of 3 Dec 2026: base version and second release installed. Planned: AI audio (stem splitting, denoising), own voice, AI songwriting assistant.</span></p></div>
       </div>
             <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Gebaut für meine eigenen Abläufe. Das habe ich selbst festgelegt:</span><span class="en">Built for my own workflow. This is what I decided myself:</span></p><ul><li><span class="de">0 €: alles lokal, keine Bezahldienste</span><span class="en">€0: everything local, no paid services</span><span class="why"><span class="de">Die Sounds mache ich selbst.</span><span class="en">I make the sounds myself.</span></span></li><li><span class="de">Ohne Vorwissen bedienbar, sehr aufgeräumt</span><span class="en">Usable without prior knowledge, very tidy</span></li><li><span class="de">App-Sprache Englisch</span><span class="en">App language English</span><span class="why"><span class="de">Wegen der gängigen Musikbegriffe.</span><span class="en">Because of the common music terms.</span></span></li><li><span class="de">Instrumente aus Apples eingebauten Klängen</span><span class="en">Instruments from Apple’s built-in sounds</span><span class="why"><span class="de">Kein zusätzlicher Download nötig.</span><span class="en">No extra download needed.</span></span></li><li><span class="de">agra-Farbwelt wie meine anderen Apps, eigenes Logo</span><span class="en">agra colours like my other apps, own logo</span></li></ul></div>
-      <a class="nextp up" href="#crm"><span class="de">Nächstes Projekt</span><span class="en">Next project</span>: agraCRM →</a>
+      <a class="nextp up" href="#pay"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraPAY →</a>
     </section>
   </div>
+  <div class="view" id="v-pay">
+    <section class="detail">
+      <a class="back up" href="#projekte">← <span class="de">Alle Softwarebeispiele</span><span class="en">All software examples</span></a>
+      <div class="dhead">
+        <h2>agraPAY</h2>
+        <span class="pillst up"><span class="de">Demo</span><span class="en">Demo</span></span>
+      </div>
+      <p class="dlead"><span class="de">Wie fühlt sich eine Kasse an, wenn sie so ruhig ist wie eine Mac-App? agraPAY zeigt den ganzen Tag eines kleinen Cafés: verkaufen, bezahlen, Bon ausgeben, stornieren, Tische führen und abends den Tagesabschluss machen. Kleine Cafés brauchen eine Kasse, die schnell ist, ohne Schulung verständlich und die deutschen Regeln ernst nimmt (MwSt 7/19 %, Bonpflicht, TSE, GoBD).</span><span class="en">What does a till feel like when it is as calm as a Mac app? agraPAY shows a whole day in a small café: selling, taking payment, issuing receipts, voiding, managing tables and closing the day in the evening. Small cafés need a till that is fast, needs no training and takes German rules seriously (VAT 7/19 %, receipt obligation, TSE, GoBD).</span></p>
+      <p class="up dplat">Web · macOS</p>
+      <a class="demo-link up" href="agrapay/" target="_blank" rel="noopener"><span class="de">Demo ansehen</span><span class="en">View demo</span> ↗</a>
+      <div class="shots"><div class="shot"><div class="win" role="img" aria-label="agraPAY, Kasse mit Warenkorb">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">agra KASSE</div><div class="it on">Kasse</div><div class="it">Bons</div><div class="it">Tagesabschluss</div><div class="it">Tische</div><div class="h">Verwaltung</div><div class="it">Artikel <small>24</small></div><div class="it">Einstellungen</div></div>
+        <div class="body">
+          <div class="title">Kasse · Im Haus</div>
+          <div class="posg"><i class="cf"><b>Cappuccino</b><small>3,40 €</small></i><i class="cf"><b>Flat White</b><small>3,80 €</small></i><i class="cf"><b>Latte Macchiato</b><small>3,90 €</small></i><i class="bk"><b>Croissant</b><small>2,60 €</small></i><i class="bk"><b>Bagel Lachs</b><small>6,90 €</small></i><i class="dr"><b>Limonade</b><small>3,50 €</small></i></div>
+          <div class="c"><div class="t">Warenkorb · Tisch 4</div>
+            <div class="row"><span>2 × Cappuccino · Hafermilch</span><span>7,40 €</span></div>
+            <div class="row"><span>1 × Croissant</span><span>2,60 €</span></div>
+            <div class="row"><span>MwSt 7 % / 19 %</span><span>0,17 € / 1,18 €</span></div>
+            <div class="row"><span><b>Summe</b></span><span><b>10,00 €</b></span></div>
+          </div>
+          <div class="paybtn">Bezahlen · Bar oder Karte</div>
+        </div>
+      </div></div><div class="shot"><div class="win" role="img" aria-label="agraPAY, Tagesabschluss">
+        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
+          <div class="h">agra KASSE</div><div class="it">Kasse</div><div class="it">Bons</div><div class="it on">Tagesabschluss</div><div class="it">Tische</div><div class="h">Verwaltung</div><div class="it">Artikel <small>24</small></div><div class="it">Einstellungen</div></div>
+        <div class="body">
+          <div class="title">Tagesabschluss · Z 12</div>
+          <div class="cards">
+            <div class="c"><div class="t">Umsatz pro Stunde</div>
+              <div class="bars"><i style="height:30%"></i><i style="height:62%"></i><i class="hi" style="height:88%"></i><i style="height:54%"></i><i style="height:70%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:22%"></i></div>
+              <div class="axis"><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div></div>
+            <div class="c"><div class="t">Heute</div>
+              <div class="row"><span>Umsatz</span><span>1.284,60 €</span></div>
+              <div class="row"><span>Bons</span><span>143</span></div>
+              <div class="row"><span>Rohertrag</span><span>71 %</span></div>
+              <div class="row"><span>Stornos</span><span>2</span></div></div>
+          </div>
+          <div class="c"><div class="t">Kassensturz</div>
+            <div class="row"><span>Soll bar</span><span>412,30 €</span></div>
+            <div class="row"><span>Gezählt</span><span>412,30 €</span></div>
+            <div class="row"><span>Differenz</span><span class="pill g">0,00 €</span></div></div>
+        </div>
+      </div></div></div>
+      <p class="muted note"><span class="de">Beispielansichten mit erfundenen Daten. Demo – keine zertifizierte Kasse, TSE und Signaturen sind simuliert.</span><span class="en">Sample views with made-up data. Demo – not a certified till; TSE and signatures are simulated.</span></p>
+      <div class="label up" style="margin-top:56px"><span class="de">Aufbau</span><span class="en">Structure</span></div>
+      <div class="flow"><div class="node"><span class="de">Kasse</span><span class="en">Till</span><small><span class="de">Kacheln · Warenkorb</span><span class="en">tiles · cart</span></small></div><span class="arr">→</span><div class="node"><span class="de">Bezahlen</span><span class="en">Payment</span><small><span class="de">bar · Karte · Split</span><span class="en">cash · card · split</span></small></div><span class="arr">→</span><div class="node"><span class="de">Bon</span><span class="en">Receipt</span><small><span class="de">Papier · E-Bon (QR)</span><span class="en">paper · e-receipt (QR)</span></small></div><span class="arr">→</span><div class="node"><span class="de">Tagesabschluss</span><span class="en">End of day</span><small><span class="de">Z-Bon · Kassensturz</span><span class="en">Z report · cash count</span></small></div></div>
+      <div class="dgrid">
+        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul>
+          <li><span class="de">Große Kacheln, Warenkorb immer sichtbar, Bezahlen in zwei Taps</span><span class="en">Large tiles, cart always visible, payment in two taps</span></li>
+          <li><span class="de">MwSt automatisch richtig, auch bei Außer Haus und Extras</span><span class="en">VAT always correct, including takeaway and extras</span></li>
+          <li><span class="de">Bar mit Rückgeld, Karte (simuliert), Trinkgeld, Rechnung teilen</span><span class="en">Cash with change, card (simulated), tips, split bill</span></li>
+          <li><span class="de">Bon als Papier oder E-Bon per QR-Code, Storno als Gegenbuchung</span><span class="en">Paper or e-receipt via QR code, voids as reversal entries</span></li>
+          <li><span class="de">Tischplan mit geparkten Bestellungen</span><span class="en">Table plan with parked orders</span></li>
+          <li><span class="de">Tagesabschluss mit Diagramm, Rohertrag, Kassensturz und Z-Archiv</span><span class="en">End-of-day report with chart, gross profit, cash count and Z archive</span></li>
+          <li><span class="de">Artikel mit Einkaufspreis, Bestand und Nachbestellen</span><span class="en">Items with cost price, stock and reordering</span></li>
+          <li><span class="de">Hell/dunkel, Deutsch/Englisch, Handy, Tablet und Desktop</span><span class="en">Light/dark, German/English, phone, tablet and desktop</span></li></ul></div>
+        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>HTML · CSS · JavaScript</span><span><span class="de">ohne Server</span><span class="en">no server</span></span><span><span class="de">Mac-App (WKWebView)</span><span class="en">Mac app (WKWebView)</span></span><span><span class="de">607 automatische Tests</span><span class="en">607 automated tests</span></span><span>KassenSichV · DSFinV-K (Demo)</span></div>
+          <div class="label up" style="margin-top:28px"><span class="de">Meine Rolle</span><span class="en">My role</span></div><p class="muted"><span class="de">Konzept und Recherche (Marktvergleich und gesetzliche Grundlagen), UX- und UI-Design, Umsetzung mit KI-Unterstützung (Claude) in acht nächtlichen Bau-Läufen, Qualitätssicherung mit über 600 automatischen Tests.</span><span class="en">Concept and research (market comparison and legal basics), UX and UI design, built with AI support (Claude) in eight overnight build runs, quality assurance with over 600 automated tests.</span></p>
+          <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 07.12.2026: Demo fertig, im Browser und als Mac-App. Geplant: eigene Tischbereiche, mehrere Kassierer mit Kürzel auf dem Bon.</span><span class="en">As of 7 Dec 2026: demo complete, in the browser and as a Mac app. Planned: custom table areas, several cashiers with initials on the receipt.</span></p></div>
+      </div>
+      <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Das habe ich selbst festgelegt:</span><span class="en">This is what I decided myself:</span></p><ul><li><span class="de">Als Softwarebeispiel für Kunden gebaut</span><span class="en">Built as a software example for clients</span><span class="why"><span class="de">Damit man direkt ausprobieren kann, wie ich Software baue.</span><span class="en">So you can try out directly how I build software.</span></span></li><li><span class="de">Läuft ohne Server, die Daten bleiben im Browser</span><span class="en">Runs without a server, data stays in the browser</span></li><li><span class="de">Zusätzlich als eigene Mac-App</span><span class="en">Also available as its own Mac app</span></li></ul></div>
+      <a class="nextp up" href="#crm"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraCRM →</a>
+    </section>
+  </div>
+
     <div class="view" id="v-agent">
     <section class="detail">
       <a class="back up" href="#leistungen">← <span class="de">Alle Leistungen</span><span class="en">All services</span></a>
@@ -1001,7 +1100,7 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Dubletten erkannt</span><span class="pill o">17</span></div>
             <div class="row"><span>Anrufliste „Hausverwaltungen“</span><span class="pill b">48 offen</span></div>
           </div></div>
-      </div></div></div><div class="swinfo"><h3>agraCRM</h3><p class="swtxt"><span class="de">Native App für den Versicherungs- und Energievertrieb. Akquise läuft über große Buttons statt Formulare, jeder Anruf landet sofort in der Statistik. Mehrere Benutzer arbeiten mit getrennten, lokalen Datenbanken.</span><span class="en">Native app for insurance and energy sales. Prospecting runs on big buttons instead of forms, every call lands in the statistics instantly. Several users work with separate local databases.</span></p><p class="up dplat">macOS · iOS <span class="de">folgt</span><span class="en">coming</span></p><a class="more up" href="#crm"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-trade" role="tabpanel" aria-label="agraTRADE"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
+      </div></div></div><div class="swinfo"><h3>agraCRM</h3><p class="swtxt"><span class="de">Native App für den Versicherungs- und Energievertrieb. Akquise läuft über große Buttons statt Formulare, jeder Anruf landet sofort in der Statistik. Mehrere Benutzer arbeiten mit getrennten, lokalen Datenbanken.</span><span class="en">Native app for insurance and energy sales. Prospecting runs on big buttons instead of forms, every call lands in the statistics instantly. Several users work with separate local databases.</span></p><p class="up dplat">macOS · iOS <span class="de">folgt</span><span class="en">coming</span></p><a class="more up" href="#crm"><span class="de">Zum Softwarebeispiel</span><span class="en">Software example</span> →</a></div></div><div class="swp" id="swp-trade" role="tabpanel" aria-label="agraTRADE"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="it">Übersicht</div>
@@ -1052,7 +1151,7 @@ a.ref small{color:var(--muted)}
             <div class="c"><div class="t">Gefolgte Wale</div><div class="row"><span>Adressen</span><span>10</span></div><div class="row"><span>Bewegung 24 h</span><span>3</span></div></div>
             <div class="c"><div class="t">Risiko je Bot</div><div class="row"><span>Stop-Loss</span><span>3 %</span></div><div class="row"><span>Take-Profit</span><span>6 %</span></div></div>
           </div></div>
-      </div></div></div><div class="swinfo"><h3>agraTRADE</h3><p class="swtxt"><span class="de">Bots folgen großen Marktteilnehmern („Walen“): Große Überweisungen auf der Blockchain sind die Vorwarnung, große Aufträge im Orderbuch die Bestätigung. Alles läuft als Paper-Trading mit Spielgeld, damit sich jede Strategie erst beweisen muss.</span><span class="en">Bots follow large market players (“whales”): large on-chain transfers are the early warning, large order-book walls the confirmation. Everything runs as paper trading with play money, so every strategy has to prove itself first.</span></p><p class="up dplat">macOS · <span class="de">Krypto-Trading</span><span class="en">Crypto trading</span></p><a class="more up" href="#trade"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-career" role="tabpanel" aria-label="agraHUNT"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraHUNT, Ansicht Heute">
+      </div></div></div><div class="swinfo"><h3>agraTRADE</h3><p class="swtxt"><span class="de">Bots folgen großen Marktteilnehmern („Walen“): Große Überweisungen auf der Blockchain sind die Vorwarnung, große Aufträge im Orderbuch die Bestätigung. Alles läuft als Paper-Trading mit Spielgeld, damit sich jede Strategie erst beweisen muss.</span><span class="en">Bots follow large market players (“whales”): large on-chain transfers are the early warning, large order-book walls the confirmation. Everything runs as paper trading with play money, so every strategy has to prove itself first.</span></p><p class="up dplat">macOS · <span class="de">Krypto-Trading</span><span class="en">Crypto trading</span></p><a class="more up" href="#trade"><span class="de">Zum Softwarebeispiel</span><span class="en">Software example</span> →</a></div></div><div class="swp" id="swp-career" role="tabpanel" aria-label="agraHUNT"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraHUNT, Ansicht Heute">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
           <div class="it on">Heute</div>
@@ -1101,7 +1200,7 @@ a.ref small{color:var(--muted)}
             <div class="row"><span>Fläche</span><span>54 m²</span></div>
             <div class="row"><span>Status</span><span class="pill g">neu</span></div>
           </div></div>
-      </div></div></div><div class="swinfo"><h3>agraHUNT</h3><p class="swtxt"><span class="de">Ein KI-Agent sucht zweimal täglich Stellen, bewertet sie gegen das eigene Profil und legt Anschreiben, Lebenslauf und Mail-Entwurf an. Dazu kommen Wohnungsangebote mit fertiger Anfrage und die Nachrichten aus Job- und Wohnungsportalen. Die App zeigt alles an einem Ort und öffnet mit einem Klick die Bewerbungsseite samt fertigem Upload-Ordner. Früher agraCAREER.</span><span class="en">An AI agent searches for jobs twice a day, scores them against the profile and prepares cover letter, CV and e-mail draft. Flat listings with a ready enquiry and the messages from job and flat portals come on top. The app shows everything in one place and opens the application page with a ready upload folder in one click. Formerly agraCAREER.</span></p><p class="up dplat">macOS</p><a class="more up" href="#career"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-chat" role="tabpanel" aria-label="agraCHAT"><div class="swshots"><div class="shot"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
+      </div></div></div><div class="swinfo"><h3>agraHUNT</h3><p class="swtxt"><span class="de">Ein KI-Agent sucht zweimal täglich Stellen, bewertet sie gegen das eigene Profil und legt Anschreiben, Lebenslauf und Mail-Entwurf an. Dazu kommen Wohnungsangebote mit fertiger Anfrage und die Nachrichten aus Job- und Wohnungsportalen. Die App zeigt alles an einem Ort und öffnet mit einem Klick die Bewerbungsseite samt fertigem Upload-Ordner. Früher agraCAREER.</span><span class="en">An AI agent searches for jobs twice a day, scores them against the profile and prepares cover letter, CV and e-mail draft. Flat listings with a ready enquiry and the messages from job and flat portals come on top. The app shows everything in one place and opens the application page with a ready upload folder in one click. Formerly agraCAREER.</span></p><p class="up dplat">macOS</p><a class="more up" href="#career"><span class="de">Zum Softwarebeispiel</span><span class="en">Software example</span> →</a></div></div><div class="swp" id="swp-chat" role="tabpanel" aria-label="agraCHAT"><div class="swshots"><div class="shot"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="it on">Chat</div><div class="it">Quellen</div><div class="it">Index</div><div class="h">Modell</div><div class="it">qwen3 · lokal</div></div>
         <div class="body">
@@ -1120,7 +1219,7 @@ a.ref small{color:var(--muted)}
           <div class="msg ai"><span class="pill b">Marketing · automatisch erkannt</span><br>Drei Entwürfe liegen bereit: Praxisbeispiel, Vorher/Nachher und eine kurze Checkliste. Welcher soll es werden?</div>
           <div class="c"><div class="t">Freigabe nötig</div><div class="row"><span>Entwurf als Datei ablegen</span><span class="pill o">Einmal erlauben</span></div></div>
           <div class="input">Nachricht … · Sonnet · Mittel</div></div>
-      </div></div></div><div class="swinfo"><h3>agraCHAT</h3><p class="swtxt"><span class="de">agraCHAT ist meine Schaltzentrale für KI-Agenten. Im Reiter CTRLX steuere ich aus einem einzigen Chat mehrere Claude-Code-Sitzungen, je Thema eine dauerhafte mit Gedächtnis. Ein lokales Modell erkennt das Thema jeder Nachricht und leitet sie weiter, riskante Schritte laufen nur nach Freigabe per Knopf. Der Reiter Wissen beantwortet Fragen über eigene Dokumente mit Quellen, komplett offline.</span><span class="en">agraCHAT is my control centre for AI agents. In the CTRLX tab I run several Claude Code sessions from one single chat, one persistent session with memory per topic. A local model detects the topic of each message and routes it; risky steps only run after approval at the click of a button. The Knowledge tab answers questions about your own documents with sources, fully offline.</span></p><p class="up dplat">macOS · Claude Code · Ollama</p><a class="more up" href="#chat"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div><div class="swp" id="swp-waves" role="tabpanel" aria-label="agraWAVES"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
+      </div></div></div><div class="swinfo"><h3>agraCHAT</h3><p class="swtxt"><span class="de">agraCHAT ist meine Schaltzentrale für KI-Agenten. Im Reiter CTRLX steuere ich aus einem einzigen Chat mehrere Claude-Code-Sitzungen, je Thema eine dauerhafte mit Gedächtnis. Ein lokales Modell erkennt das Thema jeder Nachricht und leitet sie weiter, riskante Schritte laufen nur nach Freigabe per Knopf. Der Reiter Wissen beantwortet Fragen über eigene Dokumente mit Quellen, komplett offline.</span><span class="en">agraCHAT is my control centre for AI agents. In the CTRLX tab I run several Claude Code sessions from one single chat, one persistent session with memory per topic. A local model detects the topic of each message and routes it; risky steps only run after approval at the click of a button. The Knowledge tab answers questions about your own documents with sources, fully offline.</span></p><p class="up dplat">macOS · Claude Code · Ollama</p><a class="more up" href="#chat"><span class="de">Zum Softwarebeispiel</span><span class="en">Software example</span> →</a></div></div><div class="swp" id="swp-waves" role="tabpanel" aria-label="agraWAVES"><div class="swshots"><div class="shot"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
         <div class="body">
@@ -1149,7 +1248,7 @@ a.ref small{color:var(--muted)}
           <div class="tbar"><b>Piano Roll</b><span>Electric Piano</span><span>Scale: A minor</span><span>Quantize 1/8</span></div>
           <div class="roll"><i style="left:0%;top:60px;width:12%"></i><i style="left:12.5%;top:48px;width:12%"></i><i style="left:25%;top:36px;width:12%"></i><i style="left:37.5%;top:48px;width:24%"></i><i style="left:62.5%;top:24px;width:12%"></i><i style="left:75%;top:36px;width:12%"></i><i style="left:87.5%;top:48px;width:12%"></i></div>
         </div>
-      </div></div></div><div class="swinfo"><h3>agraWAVES</h3><p class="swtxt"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p><p class="up dplat">macOS</p><a class="more up" href="#waves"><span class="de">Zur Projektseite</span><span class="en">Project page</span> →</a></div></div></div><div class="swside"><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Projekte als Referenz</span><span class="en">Projects as reference</span></div><div class="refs" role="tablist"><button type="button" class="ref on" role="tab" aria-selected="true" aria-controls="swp-crm" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-trade" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-career" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-chat" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-waves" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></button></div></div></div>
+      </div></div></div><div class="swinfo"><h3>agraWAVES</h3><p class="swtxt"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p><p class="up dplat">macOS</p><a class="more up" href="#waves"><span class="de">Zum Softwarebeispiel</span><span class="en">Software example</span> →</a></div></div></div><div class="swside"><div class="label up" style="text-align:left;margin-bottom:14px"><span class="de">Softwarebeispiele als Referenz</span><span class="en">Software examples as reference</span></div><div class="refs" role="tablist"><button type="button" class="ref on" role="tab" aria-selected="true" aria-controls="swp-crm" data-p="crm"><b>agraCRM</b><small><span class="de">CRM für den Vertrieb</span><span class="en">Sales CRM</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-trade" data-p="trade"><b>agraTRADE</b><small><span class="de">Handelsbots im Test</span><span class="en">Trading bots in test</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-career" data-p="career"><b>agraHUNT</b><small><span class="de">Bewerbungsautomatisierung</span><span class="en">Application automation</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-chat" data-p="chat"><b>agraCHAT</b><small><span class="de">Lokaler Chatbot</span><span class="en">Local chatbot</span></small></button><button type="button" class="ref" role="tab" aria-selected="false" aria-controls="swp-waves" data-p="waves"><b>agraWAVES</b><small><span class="de">Musikproduktion</span><span class="en">Music production</span></small></button></div></div></div>
       <hr class="swline">
       <div class="label up" style="margin-top:56px"><span class="de">Ablauf</span><span class="en">How it works</span></div>
       <div class="flow"><div class="node"><span class="de">Erstgespräch</span><span class="en">First call</span><small><span class="de">Ablauf verstehen</span><span class="en">understand the process</span></small></div><span class="arr">→</span><div class="node"><span class="de">Entwurf</span><span class="en">Draft</span></div><span class="arr">→</span><div class="node"><span class="de">Umsetzung</span><span class="en">Build</span><small><span class="de">in Etappen</span><span class="en">in stages</span></small></div><span class="arr">→</span><div class="node"><span class="de">Betreuung</span><span class="en">Support</span><small><span class="de">Updates</span><span class="en">updates</span></small></div></div>
@@ -1293,12 +1392,12 @@ a.ref small{color:var(--muted)}
 <script>
 (function(){
   var root=document.documentElement;
-  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","waves","web","agent","phone","software"];
-  var proj=["crm","trade","career","chat","waves"], svcs=["web","agent","phone","software"];
+  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","waves","pay","web","agent","phone","software"];
+  var proj=["crm","trade","career","chat","waves","pay"], svcs=["web","agent","phone","software"];
   var sec=document.getElementById("leistungen-sec");
   function nav(h){document.querySelectorAll("aside nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)})}
   function show(){
-    var h=(location.hash||"").slice(1); if(h==="produkte")h="projekte";
+    var h=(location.hash||"").slice(1); if(h==="produkte"||h==="softwarebeispiele")h="projekte";
     if(h==="mail"||h==="sms")h="agent";
     var v=h==="leistungen"?"start":(names.indexOf(h)<0?"start":h);
     names.forEach(function(n){document.getElementById("v-"+n).classList.toggle("on",n===v)});
