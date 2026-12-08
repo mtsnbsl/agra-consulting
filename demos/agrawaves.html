@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agraWAVES Demo · Agra Consulting</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#1c1c1e;--ink:#f2f2f4;--muted:#9a9aa3}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Helvetica,Arial,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+header a{color:var(--muted);text-decoration:none}header a:hover{color:var(--ink)}header span{color:var(--muted)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px 24px}
+main .teaser{width:min(1200px,100%,calc((100vh - 90px) * 1.6));box-shadow:0 30px 80px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<header><a href="../#waves">← agraWAVES</a><span>Demo</span></header>
+<main>
+<div class="teaser" id="t-agrawaves-ablauf" data-breite="1280" data-hoehe="800" data-endpause="2200" role="img" aria-label="agraWAVES: Beat im Drum-Raster bauen">
+<style>
+#t-agrawaves-ablauf .buehne{font:15px/1.4 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#eaf0ff;background:linear-gradient(160deg,#123f9f,#05246e)}
+#t-agrawaves-ablauf .buehne .fenster{position:absolute;inset:36px 48px;border-radius:14px;background:rgba(5,24,80,.55);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+#t-agrawaves-ablauf .buehne .leiste{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:rgba(255,255,255,.04)}
+#t-agrawaves-ablauf .buehne .leiste i{width:12px;height:12px;border-radius:50%;background:#ff5f57}#t-agrawaves-ablauf .buehne .leiste i:nth-child(2){background:#febc2e}#t-agrawaves-ablauf .buehne .leiste i:nth-child(3){background:#28c840}
+#t-agrawaves-ablauf .buehne .leiste b{margin-left:14px;font-weight:600;opacity:.85}
+#t-agrawaves-ablauf .buehne .kopf{display:flex;justify-content:space-between;align-items:center;padding:22px 28px 10px}
+#t-agrawaves-ablauf .buehne h2{margin:0;font-size:26px;font-weight:700}
+#t-agrawaves-ablauf .buehne .knopf{background:#3987e5;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:600 15px/1 inherit}
+#t-agrawaves-ablauf .buehne .kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 28px}
+#t-agrawaves-ablauf .buehne .kachel{background:#1c1c1e;border-radius:12px;padding:16px}
+#t-agrawaves-ablauf .buehne .kachel small{opacity:.6}#t-agrawaves-ablauf .buehne .kachel div{font-size:28px;font-weight:700;margin-top:4px}
+#t-agrawaves-ablauf .buehne .liste{margin:14px 28px;background:#1c1c1e;border-radius:12px;overflow:hidden}
+#t-agrawaves-ablauf .buehne .zeile{display:grid;grid-template-columns:2fr 1.4fr 1fr 110px;padding:13px 18px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+#t-agrawaves-ablauf .buehne .zeile.kopfzeile{border:0;opacity:.55;font-size:13px}
+#t-agrawaves-ablauf .buehne .zeile.neu{background:rgba(57,135,229,.18)}
+#t-agrawaves-ablauf .buehne .marke{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(57,135,229,.25);color:#9cc3ff;font-size:12px;font-weight:600}
+#t-agrawaves-ablauf .buehne .dialog{position:absolute;left:50%;top:50%;width:460px;transform:translate(-50%,-50%);background:#1c1c1e;border-radius:16px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#t-agrawaves-ablauf .buehne .dialog h3{margin:0 0 14px;font-size:19px}
+#t-agrawaves-ablauf .buehne .feld{display:block;margin:10px 0}#t-agrawaves-ablauf .buehne .feld span{display:block;font-size:12px;opacity:.6;margin-bottom:4px}
+#t-agrawaves-ablauf .buehne .feld input{width:100%;box-sizing:border-box;background:#2a2a2e;border:1px solid #3a3a40;border-radius:9px;padding:10px 12px;color:#fff;font:15px inherit}
+#t-agrawaves-ablauf .buehne .dialog .unten{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#t-agrawaves-ablauf .buehne .grau{background:#3a3a40}
+
+#t-agrawaves-ablauf .buehne .app{position:absolute;inset:36px 48px;border-radius:14px;background:rgba(5,24,80,.55);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;display:grid;grid-template-columns:200px 1fr;grid-template-rows:40px 1fr}
+#t-agrawaves-ablauf .buehne .app>.leiste{grid-column:1/-1}
+#t-agrawaves-ablauf .buehne .sb{background:rgba(255,255,255,.05);padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+#t-agrawaves-ablauf .buehne .sb .h{opacity:.5;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:12px 8px 4px}
+#t-agrawaves-ablauf .buehne .sb .it{padding:7px 10px;border-radius:8px;opacity:.8;display:flex;justify-content:space-between}
+#t-agrawaves-ablauf .buehne .sb .it.on{background:rgba(57,135,229,.35);opacity:1}
+#t-agrawaves-ablauf .buehne .main{padding:22px 26px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+#t-agrawaves-ablauf .buehne .main h2{font-size:24px}
+#t-agrawaves-ablauf .buehne .karte{background:#1c1c1e;border-radius:12px;padding:16px}
+#t-agrawaves-ablauf .buehne .karte .t{font-size:12px;opacity:.6;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+#t-agrawaves-ablauf .buehne .z{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+#t-agrawaves-ablauf .buehne .z:first-of-type{border-top:0}
+#t-agrawaves-ablauf .buehne .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+#t-agrawaves-ablauf .buehne .pill.g{background:rgba(48,209,88,.2);color:#7ee2a0}#t-agrawaves-ablauf .buehne .pill.b{background:rgba(57,135,229,.25);color:#9cc3ff}#t-agrawaves-ablauf .buehne .pill.o{background:rgba(255,159,10,.2);color:#ffc56b}#t-agrawaves-ablauf .buehne .pill.r{background:rgba(255,69,58,.2);color:#ff8e86}
+#t-agrawaves-ablauf .buehne .z[data-t-versteckt],#t-agrawaves-ablauf .buehne .tz[data-t-versteckt],#t-agrawaves-ablauf .buehne .pos[data-t-versteckt],#t-agrawaves-ablauf .buehne .sig[data-t-versteckt]{display:none}
+#t-agrawaves-ablauf .buehne .toast{position:absolute;right:70px;bottom:62px;background:#1c1c1e;border:1px solid rgba(57,135,229,.6);border-radius:12px;padding:12px 18px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+
+#t-agrawaves-ablauf .buehne .transport{display:flex;align-items:center;gap:14px}
+#t-agrawaves-ablauf .buehne .transport .tempo{opacity:.7;font-variant-numeric:tabular-nums}
+#t-agrawaves-ablauf .buehne .play{width:46px;height:46px;border-radius:50%;background:#3987e5;border:0;color:#fff;font-size:18px}
+#t-agrawaves-ablauf .buehne .raster{position:relative;display:flex;flex-direction:column;gap:8px}
+#t-agrawaves-ablauf .buehne .dr{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px}
+#t-agrawaves-ablauf .buehne .dr b{font-weight:500;font-size:14px;opacity:.85}
+#t-agrawaves-ablauf .buehne .cells{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+#t-agrawaves-ablauf .buehne .cells i{height:38px;border-radius:6px;background:rgba(255,255,255,.08)}
+#t-agrawaves-ablauf .buehne .cells i:nth-child(4n+1){background:rgba(255,255,255,.14)}
+#t-agrawaves-ablauf .buehne .cells i.an{background:#3987e5;box-shadow:0 0 12px rgba(57,135,229,.6)}
+#t-agrawaves-ablauf .buehne .kopfzahlen{display:grid;grid-template-columns:90px 1fr;gap:10px;font-size:11px;opacity:.5}
+#t-agrawaves-ablauf .buehne .kopfzahlen div{display:grid;grid-template-columns:repeat(4,1fr)}
+#t-agrawaves-ablauf .buehne .ph{position:absolute;top:-6px;bottom:-6px;left:100px;width:2px;background:#f5c542;box-shadow:0 0 10px #f5c542;opacity:0}
+#t-agrawaves-ablauf .buehne .ph.laeuft{opacity:1;animation:wph 2.4s linear infinite}
+@keyframes wph{from{left:100px}to{left:100%}}
+#t-agrawaves-ablauf .buehne .spuren .z span:first-child{display:flex;gap:10px;align-items:center}
+#t-agrawaves-ablauf .buehne .spuren .z i{width:10px;height:10px;border-radius:3px;display:inline-block}
+</style>
+<div class="buehne"><div class="app"><div class="leiste"><i></i><i></i><i></i><b>agraWAVES</b></div>
+<div class="sb"><div class="h">Song</div><div class="it">Spuren</div><div class="it on">Drum-Raster</div><div class="it">Piano-Roll</div><div class="it">Mixer</div><div class="h">Kit</div><div class="it">808 Classic</div><div class="it">Swing 12 %</div></div>
+<div class="main">
+ <div class="transport"><button class="play" id="play" data-name="Knopf „Abspielen“">▶</button><h2>Beat 01</h2><span class="tempo">92 BPM · 4/4</span></div>
+ <div class="karte" id="raster" data-name="Drum-Raster"><div class="raster">
+  <div class="kopfzahlen"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+  <div class="dr"><b>Kick</b><div class="cells"><i id="k-0" class="an"></i><i id="k-1"></i><i id="k-2"></i><i id="k-3"></i><i id="k-4"></i><i id="k-5"></i><i id="k-6"></i><i id="k-7"></i><i id="k-8" class="an"></i><i id="k-9"></i><i id="k-10" class="an"></i><i id="k-11"></i><i id="k-12"></i><i id="k-13"></i><i id="k-14"></i><i id="k-15"></i></div></div><div class="dr"><b>Snare</b><div class="cells"><i id="s-0"></i><i id="s-1"></i><i id="s-2"></i><i id="s-3"></i><i id="s-4" class="an"></i><i id="s-5"></i><i id="s-6"></i><i id="s-7"></i><i id="s-8"></i><i id="s-9"></i><i id="s-10"></i><i id="s-11"></i><i id="s-12" class="an"></i><i id="s-13"></i><i id="s-14"></i><i id="s-15"></i></div></div><div class="dr"><b>Hi-Hat</b><div class="cells"><i id="h-0" class="an"></i><i id="h-1"></i><i id="h-2" class="an"></i><i id="h-3"></i><i id="h-4" class="an"></i><i id="h-5"></i><i id="h-6" class="an"></i><i id="h-7"></i><i id="h-8" class="an"></i><i id="h-9"></i><i id="h-10" class="an"></i><i id="h-11"></i><i id="h-12" class="an"></i><i id="h-13"></i><i id="h-14" class="an"></i><i id="h-15"></i></div></div><div class="dr"><b>Clap</b><div class="cells"><i id="c-0"></i><i id="c-1"></i><i id="c-2"></i><i id="c-3"></i><i id="c-4"></i><i id="c-5"></i><i id="c-6"></i><i id="c-7"></i><i id="c-8"></i><i id="c-9"></i><i id="c-10"></i><i id="c-11"></i><i id="c-12"></i><i id="c-13"></i><i id="c-14"></i><i id="c-15"></i></div></div>
+  <div class="ph" id="ph" data-name="Abspielkopf"></div>
+ </div></div>
+ <div class="karte spuren"><div class="t">Spuren</div>
+  <div class="z"><span><i style="background:#3987e5"></i>Drums</span><span>Raster</span></div>
+  <div class="z"><span><i style="background:#30d158"></i>Bass</span><span>Piano-Roll</span></div>
+  <div class="z"><span><i style="background:#ff9f0a"></i>Gitarre (Aufnahme)</span><span>Audio</span></div>
+ </div>
+</div></div></div>
+<script type="application/json" class="drehbuch">[{"tu": "pause", "ms": 500}, {"tu": "klick", "ziel": "#k-14", "dauer": 800}, {"tu": "klasse", "ziel": "#k-14", "plus": "an"}, {"tu": "klick", "ziel": "#s-15", "dauer": 500}, {"tu": "klasse", "ziel": "#s-15", "plus": "an"}, {"tu": "klick", "ziel": "#c-4", "dauer": 700}, {"tu": "klasse", "ziel": "#c-4", "plus": "an"}, {"tu": "klick", "ziel": "#c-12", "dauer": 600}, {"tu": "klasse", "ziel": "#c-12", "plus": "an"}, {"tu": "klick", "ziel": "#play", "dauer": 900}, {"tu": "text", "ziel": "#play", "text": "❚❚"}, {"tu": "klasse", "ziel": "#ph", "plus": "laeuft"}, {"tu": "zoom", "ziel": "#raster", "faktor": 1.3, "dauer": 900}, {"tu": "pause", "ms": 800}, {"tu": "hinweis", "text": "Beats im Raster, Melodien in der Piano-Roll – alles lokal auf dem Mac", "pos": "unten", "dauer": 2600}, {"tu": "zoom", "aus": true, "dauer": 800}, {"tu": "pause", "ms": 600}]</script>
+</div>
+<script>/* teaser-player.js – spielt ein Drehbuch als „Bildschirmaufnahme“ auf einer HTML-Bühne ab.
+   Einbinden: div.teaser (data-breite, data-hoehe) mit div.buehne (Oberfläche) und einem JSON-Skriptblock
+              der Klasse "drehbuch" (Liste der Schritte); danach dieses Skript. Baut teaser.py automatisch.
+   Schritte (Feld "tu"):
+     maus {ziel|xy, dauer}         Mauszeiger fährt hin (weicher Bogen)
+     klick {ziel?}                 Klick mit Welle; Element bekommt kurz .gedrueckt
+     tippe {ziel, text, tempo}     tippt Buchstabe für Buchstabe (input/textarea oder Text)
+     text {ziel, text}             setzt Text sofort
+     zeige / verstecke {ziel}      blendet ein/aus (sanft)
+     klasse {ziel, plus?, minus?}  CSS-Klassen setzen/entfernen
+     scroll {ziel, y, dauer}       scrollt einen Bereich
+     zoom {ziel?|rect?, faktor, dauer} / zoom {aus:true}   Kamera
+     markiere {ziel, dauer}        leuchtender Rahmen
+     zaehle {ziel, von, bis, dauer, nachkomma, vor, nach}  Zahl hochzählen
+     hinweis {text, pos:"oben"|"unten", dauer}            Einblendung
+     pause {ms}
+   Ende: Pause, dann Neustart (Bühne wird zurückgesetzt). Bei „Bewegung reduzieren“: Endzustand als Standbild. */
+(() => {
+  const SVG_MAUS = '<svg viewBox="0 0 24 32" width="24" height="32"><path d="M2 2 L2 25 L8 19.5 L12 29 L16 27.3 L12 18 L20 18 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const warte = ms => new Promise(r => setTimeout(r, ms));
+  const weich = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const stil = document.createElement("style");
+  stil.textContent = `
+.teaser{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:var(--b)/var(--h);background:#05246e;isolation:isolate}
+.teaser .kamera{position:absolute;left:0;top:0;transform-origin:0 0}
+.teaser .buehne{position:relative;width:calc(var(--b)*1px);height:calc(var(--h)*1px);overflow:hidden}
+.teaser .t-maus{position:absolute;left:0;top:0;z-index:50;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:transform .12s}
+.teaser .t-maus.unten{transform:scale(.86)}
+.teaser .t-welle{position:absolute;z-index:49;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(57,135,229,.9);pointer-events:none;animation:t-welle .55s ease-out forwards}
+@keyframes t-welle{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
+.teaser .gedrueckt{filter:brightness(.88);transform:translateY(1px)}
+.teaser .t-mark{position:absolute;z-index:48;border-radius:10px;box-shadow:0 0 0 3px #3987e5,0 0 24px 6px rgba(57,135,229,.55);pointer-events:none;transition:opacity .4s}
+.teaser .t-hinweis{position:absolute;left:50%;z-index:60;transform:translateX(-50%);background:rgba(10,20,50,.88);color:#fff;font:600 clamp(13px,2.2cqw,22px)/1.3 -apple-system,Inter,system-ui,sans-serif;
+ padding:.55em 1em;border-radius:999px;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:opacity .35s,transform .35s;opacity:0}
+.teaser .t-hinweis.da{opacity:1}
+.teaser [data-t-versteckt]{opacity:0;pointer-events:none}
+.teaser .t-blende{transition:opacity .3s,transform .3s}
+.teaser .t-caret::after{content:"";display:inline-block;width:2px;height:1em;background:currentColor;margin-left:1px;vertical-align:-.15em;animation:t-blink 1s steps(1) infinite}
+@keyframes t-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.teaser *{transition:none!important;animation:none!important}}`;
+  document.head.appendChild(stil);
+
+  class Teaser {
+    constructor(el) {
+      this.el = el; this.B = +el.dataset.breite || 1280; this.H = +el.dataset.hoehe || 800;
+      el.style.setProperty("--b", this.B); el.style.setProperty("--h", this.H); el.style.containerType = "inline-size";
+      this.buehne = el.querySelector(".buehne"); this.vorlage = this.buehne.innerHTML;
+      this.schritte = JSON.parse(el.querySelector("script.drehbuch").textContent);
+      this.kamera = document.createElement("div"); this.kamera.className = "kamera";
+      this.buehne.parentNode.insertBefore(this.kamera, this.buehne); this.kamera.appendChild(this.buehne);
+      this.maus = document.createElement("div"); this.maus.className = "t-maus"; this.maus.innerHTML = SVG_MAUS; this.buehne.appendChild(this.maus);
+      this.hinweisEl = document.createElement("div"); this.hinweisEl.className = "t-hinweis"; el.appendChild(this.hinweisEl);
+      this.pos = { x: this.B * 0.62, y: this.H * 0.72 }; this.cam = { s: 1, x: 0, y: 0 }; this.lauf = 0; this.sichtbar = false;
+      new ResizeObserver(() => this.passe()).observe(el); this.passe();
+      this.reduziert = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      new IntersectionObserver(e => { this.sichtbar = e[0].isIntersecting; if (this.sichtbar && !this.laeuft) this.start(); }, { threshold: .35 }).observe(el);
+      this.buehne.querySelectorAll("[data-start-versteckt]").forEach(e => e.setAttribute("data-t-versteckt", ""));
+      this.setzeMaus();
+    }
+    passe() { this.basis = this.el.clientWidth / this.B; this.setzeKamera(); }
+    setzeKamera() { const c = this.cam, s = this.basis * c.s; this.kamera.style.transform = `translate(${-c.x * s}px,${-c.y * s}px) scale(${s})`; }
+    setzeMaus() { this.maus.style.left = this.pos.x + "px"; this.maus.style.top = this.pos.y + "px"; }
+    q(sel) { return sel ? this.buehne.querySelector(sel) : null; }
+    mitte(sel) {   // Mitte eines Elements in Bühnenkoordinaten
+      const e = this.q(sel); if (!e) return null; const r = e.getBoundingClientRect(), b = this.buehne.getBoundingClientRect(), s = b.width / this.B;
+      return { x: (r.left - b.left + r.width / 2) / s, y: (r.top - b.top + r.height / 2) / s, w: r.width / s, h: r.height / s, l: (r.left - b.left) / s, t: (r.top - b.top) / s };
+    }
+    async tween(dauer, fn) {
+      if (this.schnell) { fn(1); return; }
+      const t0 = performance.now(), lauf = this.lauf;
+      await new Promise(res => { const f = now => { if (lauf !== this.lauf) return res(); const t = Math.min(1, (now - t0) / dauer); fn(weich(t)); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    }
+    async schritt(s) {
+      const W = this.schnell ? () => Promise.resolve() : warte;
+      switch (s.tu) {
+        case "maus": {
+          const z = s.xy ? { x: s.xy[0], y: s.xy[1] } : this.mitte(s.ziel); if (!z) return;
+          const a = { ...this.pos }, ex = z.x + (s.versatz?.[0] || 0), ey = z.y + (s.versatz?.[1] || 0);
+          const kx = (a.x + ex) / 2 + (ey - a.y) * 0.12, ky = (a.y + ey) / 2 - (ex - a.x) * 0.12;   // leichter Bogen
+          await this.tween(s.dauer || 700, t => { const u = 1 - t; this.pos.x = u * u * a.x + 2 * u * t * kx + t * t * ex; this.pos.y = u * u * a.y + 2 * u * t * ky + t * t * ey; this.setzeMaus(); });
+          break;
+        }
+        case "klick": {
+          if (s.ziel) await this.schritt({ tu: "maus", ziel: s.ziel, dauer: s.dauer });
+          this.maus.classList.add("unten"); const w = document.createElement("div"); w.className = "t-welle";
+          w.style.left = this.pos.x + "px"; w.style.top = this.pos.y + "px"; this.buehne.appendChild(w);
+          const e = s.ziel ? this.q(s.ziel) : null; e?.classList.add("gedrueckt");
+          await W(140); this.maus.classList.remove("unten"); e?.classList.remove("gedrueckt"); await W(260); w.remove(); break;
+        }
+        case "tippe": {
+          const e = this.q(s.ziel); if (!e) return; const feld = "value" in e && e.tagName !== "BUTTON";
+          e.classList.add("t-caret"); let txt = s.ersetzen === false ? (feld ? e.value : e.textContent) : "";
+          for (const ch of s.text) { txt += ch; feld ? (e.value = txt) : (e.textContent = txt); await W((s.tempo || 55) + Math.random() * 40); }
+          if (!s.cursorBleibt) e.classList.remove("t-caret"); break;
+        }
+        case "text": { const e = this.q(s.ziel); if (e) e.textContent = s.text; break; }
+        case "zeige": case "verstecke": {
+          const e = this.q(s.ziel); if (!e) return; e.classList.add("t-blende");
+          if (s.tu === "zeige") { e.hidden = false; e.style.display = s.display || ""; await W(16); e.removeAttribute("data-t-versteckt"); }
+          else { e.setAttribute("data-t-versteckt", ""); await W(300); if (s.entfernen) e.hidden = true; }
+          await W(s.dauer || 300); break;
+        }
+        case "klasse": { const e = this.q(s.ziel); if (!e) return; (s.plus || "").split(" ").filter(Boolean).forEach(c => e.classList.add(c)); (s.minus || "").split(" ").filter(Boolean).forEach(c => e.classList.remove(c)); await W(s.dauer || 0); break; }
+        case "scroll": { const e = this.q(s.ziel); if (!e) return; const a = e.scrollTop; await this.tween(s.dauer || 800, t => e.scrollTop = a + (s.y - a) * t); break; }
+        case "zoom": {
+          const a = { ...this.cam }; let z = { s: 1, x: 0, y: 0 };
+          if (!s.aus) { const f = s.faktor || 1.8, m = s.rect ? { x: s.rect[0] + s.rect[2] / 2, y: s.rect[1] + s.rect[3] / 2 } : this.mitte(s.ziel);
+            z = { s: f, x: Math.max(0, Math.min(this.B - this.B / f, m.x - this.B / f / 2)), y: Math.max(0, Math.min(this.H - this.H / f, m.y - this.H / f / 2)) }; }
+          await this.tween(s.dauer || 900, t => { this.cam = { s: a.s + (z.s - a.s) * t, x: a.x + (z.x - a.x) * t, y: a.y + (z.y - a.y) * t }; this.setzeKamera(); });
+          break;
+        }
+        case "markiere": {
+          const m = this.mitte(s.ziel); if (!m) return; const r = document.createElement("div"); r.className = "t-mark"; const p = s.abstand ?? 6;
+          Object.assign(r.style, { left: m.l - p + "px", top: m.t - p + "px", width: m.w + 2 * p + "px", height: m.h + 2 * p + "px" }); this.buehne.appendChild(r);
+          await W(s.dauer || 1200); r.style.opacity = 0; await W(400); r.remove(); break;
+        }
+        case "zaehle": {
+          const e = this.q(s.ziel); if (!e) return; const n = s.nachkomma || 0, f = v => (s.vor || "") + v.toLocaleString("de-DE", { minimumFractionDigits: n, maximumFractionDigits: n }) + (s.nach || "");
+          await this.tween(s.dauer || 1200, t => e.textContent = f(s.von + (s.bis - s.von) * t)); break;
+        }
+        case "hinweis": {
+          const h = this.hinweisEl; h.textContent = s.text; h.style.top = s.pos === "unten" ? "" : "5%"; h.style.bottom = s.pos === "unten" ? "5%" : "";
+          h.classList.add("da"); await W(s.dauer || 1800); if (!s.bleibt) { h.classList.remove("da"); await W(350); } break;
+        }
+        case "pause": await W(s.ms || 600); break;
+      }
+    }
+    zuruecksetzen() {
+      this.buehne.innerHTML = this.vorlage; this.buehne.appendChild(this.maus);
+      this.buehne.querySelectorAll("[data-start-versteckt]").forEach(e => e.setAttribute("data-t-versteckt", ""));
+      this.hinweisEl.classList.remove("da"); this.cam = { s: 1, x: 0, y: 0 }; this.setzeKamera();
+    }
+    async start() {
+      this.laeuft = true;
+      if (this.reduziert) { this.zuruecksetzen(); this.schnell = true; for (const s of this.schritte) if (s.tu !== "zoom") await this.schritt(s); this.maus.style.display = "none"; return; }
+      while (true) {
+        const lauf = ++this.lauf; this.zuruecksetzen(); this.pos = { x: this.B * 0.62, y: this.H * 0.72 }; this.setzeMaus();
+        await warte(500);
+        for (const s of this.schritte) { if (lauf !== this.lauf) return; while (!this.sichtbar) await warte(300); await this.schritt(s); }
+        await warte(+this.el.dataset.endpause || 2200);
+      }
+    }
+  }
+  const los = () => document.querySelectorAll(".teaser:not([data-t-bereit])").forEach(el => { el.dataset.tBereit = 1; el.__teaser = new Teaser(el); });
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", los) : los();
+  window.TeaserPlayer = { los };
+})();
+</script>
+
+</main>
+</body>
+</html>
