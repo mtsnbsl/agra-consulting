@@ -405,10 +405,12 @@ a.ref small{color:var(--muted)}
 .demovid{margin:0 0 36px}.demovid video{width:100%;max-width:960px;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
 button.demo-link{border:0;font:inherit;cursor:pointer}
 /* Über mich: 3 Spalten (Bild, Text, Chat), darunter CV-Zugang */
-.about3{display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:start}
-.about3 .portrait{width:200px;margin:0}
+.about3{display:grid;grid-template-columns:170px minmax(0,1.8fr) minmax(0,1fr);gap:32px;align-items:start}
+.about3 .portrait{width:170px;margin:0}
 .about3 .abouttxt{max-width:none;margin:0}
 .about3 .abouttxt .abouth{margin-top:0}
+.about3 .abouttxt .abouth{font-size:clamp(20px,1.8vw,23px);margin-bottom:10px;text-wrap:wrap}
+.about3 .abouttxt .lead{font-size:14.5px;line-height:1.6}
 .about3 .chatbox{max-width:none;margin:0}
 .about3 .chatlog{max-height:320px}
 .cvsec2{display:flex;justify-content:center}
@@ -432,7 +434,7 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
 .chatin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--bg)}
 .chatin input{flex:1;min-width:0;width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);outline:none}
 .chatin input:focus{border-color:var(--blue1)}
-.chatin button{border:0;border-radius:8px;padding:0 16px;background:var(--blue1);color:#fff;cursor:pointer}
+.chatin button{border:0;border-radius:8px;padding:0 14px;background:var(--blue1);color:#fff;cursor:pointer}
 .chatin button:disabled{opacity:.5;cursor:default}
 .chatnote{margin:0;padding:0 14px 12px;font-size:11px;color:var(--muted);background:var(--bg)}
 /* Lebenslauf: PIN-Sperre und Ansicht */
