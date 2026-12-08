@@ -348,6 +348,20 @@ a.ref small{color:var(--muted)}
 .demo-link{display:inline-block;margin:0 0 36px;padding:10px 16px;border-radius:8px;background:var(--accent,#1f4fbf);color:#fff}
 .demo-link:hover{opacity:.9}
 @media (max-width:480px){aside nav a{padding:6px 4px;font-size:.9em;letter-spacing:.04em}}
+/* Über mich: Fragen an mich (lokale KI) */
+.askme{padding-top:0}
+.chatbox{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.chatlog{display:flex;flex-direction:column;gap:10px;padding:18px;max-height:380px;min-height:120px;overflow-y:auto}
+.msg{max-width:85%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a{align-self:flex-start;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.msg.u{align-self:flex-end;background:#3987e5;color:#fff}
+.msg.w{opacity:.6}
+.chatin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--bg)}
+.chatin input{flex:1;min-width:0;width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);outline:none}
+.chatin input:focus{border-color:var(--blue1)}
+.chatin button{border:0;border-radius:8px;padding:0 16px;background:var(--blue1);color:#fff;cursor:pointer}
+.chatin button:disabled{opacity:.5;cursor:default}
+.chatnote{margin:0;padding:0 14px 12px;font-size:11px;color:var(--muted);background:var(--bg)}
 /* Lebenslauf: PIN-Sperre und Ansicht */
 .cvlock{text-align:center;padding:40px 0 20px}
 .cvlock input{font:inherit;font-size:28px;letter-spacing:.6em;text-indent:.6em;width:200px;text-align:center;padding:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);outline:none}
@@ -1331,6 +1345,19 @@ a.ref small{color:var(--muted)}
         </div>
       </div>
     </section>
+    <section class="askme">
+      <div class="label up"><span class="de">Fragen an mich</span><span class="en">Ask me</span></div>
+      <div class="chatbox" id="askme" data-endpoint="">
+        <div class="chatlog" id="asklog" aria-live="polite">
+          <div class="msg a"><span class="de">Hallo! Fragen Sie mich etwas über mich, meine Leistungen oder meine Projekte.</span><span class="en">Hi! Ask me anything about me, my services or my projects.</span></div>
+        </div>
+        <form class="chatin" id="askform" autocomplete="off">
+          <input id="askq" maxlength="400" aria-label="Frage / Question">
+          <button type="submit" class="up"><span class="de">Senden</span><span class="en">Send</span></button>
+        </form>
+        <p class="chatnote" id="asknote"><span class="de">Antworten erzeugt eine lokale KI auf meinem Rechner und können Fehler enthalten.</span><span class="en">Answers come from a local AI on my computer and may contain mistakes.</span></p>
+      </div>
+    </section>
   </div>
 
 
@@ -1478,6 +1505,23 @@ inp.addEventListener("input",function(){inp.value=inp.value.replace(/\D/g,"").sl
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&inp.value.length===4)open(inp.value)});
 function f(){if(location.hash==="#lebenslauf"&&!box.hidden)setTimeout(function(){inp.focus()},50)}
 window.addEventListener("hashchange",f);f();})();
+</script>
+<script>
+(function(){var box=document.getElementById("askme"),log=document.getElementById("asklog"),f=document.getElementById("askform"),q=document.getElementById("askq"),btn=f.querySelector("button"),ep=(box.dataset.endpoint||"").replace(/\/$/,""),hist=[];
+function add(c,de,en){var d=document.createElement("div");d.className="msg "+c;if(en===undefined)d.textContent=de;else d.innerHTML='<span class="de">'+de+'</span><span class="en">'+en+'</span>';log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+var OFF=["Ich bin gerade offline. Schreiben Sie mir gern an agra.consulting@icloud.com.","I'm offline right now. Feel free to write to agra.consulting@icloud.com."];
+f.addEventListener("submit",async function(e){e.preventDefault();var t=q.value.trim();if(!t||btn.disabled)return;
+  add("u",t);q.value="";btn.disabled=true;var w=add("a w","…","…");
+  try{if(!ep)throw 0;var c=new AbortController(),tm=setTimeout(function(){c.abort()},60000);
+    var r=await fetch(ep+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:t,history:hist.slice(-6)}),signal:c.signal});clearTimeout(tm);
+    var d=await r.json();w.remove();
+    if(r.status===429)add("a","Bitte einen Moment warten und dann erneut fragen.","Please wait a moment and ask again.");
+    else if(!r.ok||!d.a)throw 0;
+    else{add("a",d.a);hist.push({r:"u",t:t},{r:"a",t:d.a})}}
+  catch(x){w.remove();add("a",OFF[0],OFF[1])}
+  btn.disabled=false;q.focus()});
+var ph={de:"Ihre Frage …",en:"Your question …"};function setph(){q.placeholder=ph[document.documentElement.getAttribute("data-lang")]||ph.de}
+setph();new MutationObserver(setph).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});})();
 </script>
 </body>
 </html>
