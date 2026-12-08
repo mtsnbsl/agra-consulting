@@ -361,7 +361,7 @@ a.ref small{color:var(--muted)}
 .cvcard .cvlock{padding:0}.cvcard .cvlock input{background:var(--bg)}
 @media (max-width:860px){.aboutr{position:static}}
 /* Über mich: Foto + PIN-Tastenfeld nebeneinander, Text darunter */
-.abouttop{display:flex;justify-content:center;align-items:center;gap:56px;margin:0 auto 48px;flex-wrap:wrap}
+.abouttop{display:flex;justify-content:center;align-items:center;gap:56px;margin:0 auto;flex-wrap:wrap}
 .abouttop .portrait{width:230px;margin:0}
 #cvlock2.pinpad{width:230px;padding:0;text-align:center}
 .pinpad .pinlbl{color:var(--muted);margin-bottom:10px}
@@ -403,6 +403,12 @@ a.ref small{color:var(--muted)}
 /* Demo als Animation */
 .demovid{margin:0 0 36px}.demovid video{width:100%;max-width:960px;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
 button.demo-link{border:0;font:inherit;cursor:pointer}
+/* Über mich: Text links, Chatbot rechts */
+.aboutrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.aboutrow .abouttxt{max-width:none;margin:0}
+.aboutrow .chatbox{max-width:none;margin:0}
+.aboutrow .chatlog{max-height:340px}
+@media (max-width:860px){.aboutrow{grid-template-columns:1fr;gap:36px}}
 /* Über mich: Fragen an mich (lokale KI) */
 .askme{padding-top:56px}
 .chatbox{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
@@ -1397,13 +1403,13 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
           <p class="cvmsg" id="cvmsg2" aria-live="polite"></p>
         </div>
       </div>
+    </section>
+
+    <section class="aboutrow">
       <div class="abouttxt">
           <h1 class="abouth"><span class="de">KI-Lösungen, die Ihren Alltag vereinfachen.</span><span class="en">AI solutions that simplify your everyday work.</span></h1>
           <p class="lead"><span class="de">Ich bin Vasilios Mitsiioannou, Physiker (M.Sc. 2024) aus Frankfurt und Gründer von Agra Consulting (2026). Die Physik hat mich gelehrt, Dinge bis zu ihren Ursachen zu verfolgen – so erkenne ich schnell, worauf es in Ihrem Fall ankommt. Meine Spezialisierung ist agentenbasierte KI: Ich baue KI-Agenten, Apps und Websites, die ich selbst einsetze, und kläre mit Ihnen Ziele und Einsatzmöglichkeiten für Ihr Unternehmen – als langfristige Beratungspartnerschaft.</span><span class="en">I’m Vasilios Mitsiioannou, a physicist (M.Sc. 2024) from Frankfurt and founder of Agra Consulting (2026). Physics taught me to trace things back to their causes – so I quickly see what matters in your case. My specialisation is agentic AI: I build AI agents, apps and websites that I use myself, and together we work out the goals and uses for your business – as a long-term consulting partnership.</span></p>
       </div>
-    </section>
-
-    <section class="askme">
       <div class="chatbox" id="askme" data-endpoint="">
         <div class="chatlog" id="asklog" aria-live="polite">
           <div class="msg a"><span class="de">Hallo! Fragen Sie mich etwas über mich, meine Leistungen oder meine Projekte.</span><span class="en">Hi! Ask me anything about me, my services or my projects.</span></div>
