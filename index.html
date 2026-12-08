@@ -85,7 +85,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   footer{padding:24px 16px}
 }
 
-.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
 aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:36px;padding:28px 22px;background:linear-gradient(160deg,var(--blue1),var(--blue2));--ink:#fff;--muted:rgba(255,255,255,.62);color:#fff}
 .brand{display:flex;align-items:center;gap:10px}
 .brand{justify-content:center}.brand img{width:96px;height:auto;display:block}
@@ -196,14 +196,15 @@ a.product:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
 .pillst{border:1px solid var(--line);padding:5px 10px;border-radius:20px;color:var(--muted)}
 .dlead{max-width:62ch;color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 8px}
 .dplat{color:var(--muted);margin:0 0 36px}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .shots.one{grid-template-columns:minmax(0,760px)}
+@media (max-width:1250px){.shots .win{grid-template-columns:1fr}.shots .side{display:none}}
 .shot .win{min-height:300px}
 .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;justify-content:center}
 .node{border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:150px;text-align:center;background:var(--soft)}
 .node small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 .arr{align-self:center;color:var(--muted)}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:56px}
 .dgrid .label{text-align:left;margin-bottom:14px}
 .dgrid ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -403,6 +404,17 @@ a.ref small{color:var(--muted)}
 /* Demo als Animation */
 .demovid{margin:0 0 36px}.demovid video{width:100%;max-width:960px;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
 button.demo-link{border:0;font:inherit;cursor:pointer}
+/* Über mich: 3 Spalten (Bild, Text, Chat), darunter CV-Zugang */
+.about3{display:grid;grid-template-columns:200px minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:start}
+.about3 .portrait{width:200px;margin:0}
+.about3 .abouttxt{max-width:none;margin:0}
+.about3 .abouttxt .abouth{margin-top:0}
+.about3 .chatbox{max-width:none;margin:0}
+.about3 .chatlog{max-height:320px}
+.cvsec2{display:flex;justify-content:center}
+.cvsec2 #cvlock2.pinpad{width:250px}
+@media (max-width:1100px){.about3{grid-template-columns:160px minmax(0,1fr)}.about3 .portrait{width:160px}.about3 .chatbox{grid-column:1/-1}}
+@media (max-width:700px){.about3{grid-template-columns:1fr;gap:28px}.about3 .portrait{width:150px;margin:0 auto}.about3 .chatbox{grid-column:auto}}
 /* Über mich: Text links, Chatbot rechts */
 .aboutrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
 .aboutrow .abouttxt{max-width:none;margin:0}
@@ -1387,25 +1399,9 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
   <div class="view" id="v-ueber-mich">
     <section>
       <div class="label up"><span class="de">Über mich</span><span class="en">About</span></div>
-      <div class="abouttop">
+      <div class="about3">
         <!-- Porträtfoto: <img src="..."> statt des Platzhalters einsetzen -->
         <div class="portrait" role="img" aria-label="Porträt Vasilios Mitsiioannou (folgt)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></svg></div>
-        <div class="pinpad cvlock" id="cvlock2">
-          <div class="up pinlbl"><span class="de">CV · PIN eingeben</span><span class="en">CV · Enter PIN</span></div>
-          <input id="cvpin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
-          <div class="keys" role="group" aria-label="Tastenfeld / Keypad">
-            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-            <button type="button" data-k="*" aria-label="Alles löschen / Clear">*</button><button type="button" data-k="0">0</button><button type="button" data-k="#" aria-label="Bestätigen / Confirm">#</button>
-            <button type="button" data-k="del" class="del" aria-label="Löschen / Delete">⌫</button>
-          </div>
-          <p class="cvmsg" id="cvmsg2" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="aboutrow">
       <div class="abouttxt">
           <h1 class="abouth"><span class="de">KI-Lösungen, die Ihren Alltag vereinfachen.</span><span class="en">AI solutions that simplify your everyday work.</span></h1>
           <p class="lead"><span class="de">Ich bin Vasilios Mitsiioannou, Physiker (M.Sc. 2024) aus Frankfurt und Gründer von Agra Consulting (2026). Die Physik hat mich gelehrt, Dinge bis zu ihren Ursachen zu verfolgen – so erkenne ich schnell, worauf es in Ihrem Fall ankommt. Meine Spezialisierung ist agentenbasierte KI: Ich baue KI-Agenten, Apps und Websites, die ich selbst einsetze, und kläre mit Ihnen Ziele und Einsatzmöglichkeiten für Ihr Unternehmen – als langfristige Beratungspartnerschaft.</span><span class="en">I’m Vasilios Mitsiioannou, a physicist (M.Sc. 2024) from Frankfurt and founder of Agra Consulting (2026). Physics taught me to trace things back to their causes – so I quickly see what matters in your case. My specialisation is agentic AI: I build AI agents, apps and websites that I use myself, and together we work out the goals and uses for your business – as a long-term consulting partnership.</span></p>
@@ -1419,6 +1415,21 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
           <button type="submit" class="up"><span class="de">Senden</span><span class="en">Send</span></button>
         </form>
       </div>
+      </div>
+    </section>
+    <section class="cvsec2">
+        <div class="pinpad cvlock" id="cvlock2">
+          <div class="up pinlbl"><span class="de">CV · PIN eingeben</span><span class="en">CV · Enter PIN</span></div>
+          <input id="cvpin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+          <div class="keys" role="group" aria-label="Tastenfeld / Keypad">
+            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+            <button type="button" data-k="*" aria-label="Alles löschen / Clear">*</button><button type="button" data-k="0">0</button><button type="button" data-k="#" aria-label="Bestätigen / Confirm">#</button>
+            <button type="button" data-k="del" class="del" aria-label="Löschen / Delete">⌫</button>
+          </div>
+          <p class="cvmsg" id="cvmsg2" aria-live="polite"></p>
+        </div>
     </section>
   </div>
 
