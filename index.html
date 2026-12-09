@@ -404,6 +404,11 @@ a.ref small{color:var(--muted)}
 /* Demo als Animation */
 .demovid{margin:0 0 36px}.demovid video{width:100%;max-width:960px;display:block;border-radius:12px;border:1px solid var(--line);background:#000}
 button.demo-link{border:0;font:inherit;cursor:pointer}
+.dintro{display:flex;align-items:center;gap:40px;margin:0 0 36px}
+.dintro .dtxt{flex:1;min-width:0}.dintro .dplat{margin:0}
+.dintro .demo-link{flex:none;margin:0;padding:16px 30px;font-size:13px;font-weight:600;letter-spacing:.08em;border-radius:10px;box-shadow:0 8px 24px rgba(31,79,191,.35)}
+@media (max-width:860px){.dintro{flex-direction:column;align-items:flex-start;gap:20px}}
+
 /* Über mich: 3 Spalten (Bild, Text, Chat), darunter CV-Zugang */
 .about3{display:grid;grid-template-columns:170px minmax(0,1.8fr) minmax(0,1fr);gap:32px;align-items:start}
 .about3 .portrait{width:170px;margin:0}
@@ -720,9 +725,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraCRM</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">Native App für den Versicherungs- und Energievertrieb. Akquise läuft über große Buttons statt Formulare, jeder Anruf landet sofort in der Statistik. Mehrere Benutzer arbeiten mit getrennten, lokalen Datenbanken.</span><span class="en">Native app for insurance and energy sales. Prospecting runs on big buttons instead of forms, every call lands in the statistics instantly. Several users work with separate local databases.</span></p>
       <p class="up dplat">macOS · iOS <span class="de">folgt</span><span class="en">coming</span></p>
-      <a class="demo-link up" href="demos/agracrm.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agracrm.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots "><div class="shot"><div class="win" role="img" aria-label="agraCRM, Ansicht Akquise">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
@@ -805,9 +811,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraTRADE</h2>
         <span class="pillst up"><span class="de">Testbetrieb</span><span class="en">Testing</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">Bots folgen großen Marktteilnehmern („Walen“): Große Überweisungen auf der Blockchain sind die Vorwarnung, große Aufträge im Orderbuch die Bestätigung. Alles läuft als Paper-Trading mit Spielgeld, damit sich jede Strategie erst beweisen muss.</span><span class="en">Bots follow large market players (“whales”): large on-chain transfers are the early warning, large order-book walls the confirmation. Everything runs as paper trading with play money, so every strategy has to prove itself first.</span></p>
       <p class="up dplat">macOS · <span class="de">Krypto-Trading</span><span class="en">Crypto trading</span></p>
-      <a class="demo-link up" href="demos/agratrade.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agratrade.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots "><div class="shot"><div class="win" role="img" aria-label="agraTRADE, Bot-Ansicht mit Trades">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
@@ -878,9 +885,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraSTRIVE</h2>
         <span class="pillst up"><span class="de">Im Einsatz</span><span class="en">In use</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">Ein KI-Agent sucht zweimal täglich Stellen, bewertet sie gegen das eigene Profil und legt Anschreiben, Lebenslauf und Mail-Entwurf an. Dazu kommen Wohnungsangebote mit fertiger Anfrage und die Nachrichten aus Job- und Wohnungsportalen. Die App zeigt alles an einem Ort und öffnet mit einem Klick die Bewerbungsseite samt fertigem Upload-Ordner. Früher agraCAREER und agraHUNT.</span><span class="en">An AI agent searches for jobs twice a day, scores them against the profile and prepares cover letter, CV and e-mail draft. Flat listings with a ready enquiry and the messages from job and flat portals come on top. The app shows everything in one place and opens the application page with a ready upload folder in one click. Formerly agraCAREER and agraHUNT.</span></p>
       <p class="up dplat">macOS</p>
-      <a class="demo-link up" href="demos/agrastrive.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agrastrive.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots "><div class="shot"><div class="win" role="img" aria-label="agraSTRIVE, Ansicht Heute">
         <div class="side">
           <div class="dots"><i></i><i></i><i></i></div>
@@ -949,9 +957,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraCHAT</h2>
         <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">agraCHAT ist meine Schaltzentrale für KI-Agenten. Im Reiter CTRLX steuere ich aus einem einzigen Chat mehrere Claude-Code-Sitzungen, je Thema eine dauerhafte mit Gedächtnis. Ein lokales Modell erkennt das Thema jeder Nachricht und leitet sie weiter, riskante Schritte laufen nur nach Freigabe per Knopf. Der Reiter Wissen beantwortet Fragen über eigene Dokumente mit Quellen, komplett offline.</span><span class="en">agraCHAT is my control centre for AI agents. In the CTRLX tab I run several Claude Code sessions from one single chat, one persistent session with memory per topic. A local model detects the topic of each message and routes it; risky steps only run after approval at the click of a button. The Knowledge tab answers questions about your own documents with sources, fully offline.</span></p>
       <p class="up dplat">macOS · Claude Code · Ollama</p>
-      <a class="demo-link up" href="demos/agrachat.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agrachat.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots "><div class="shot"><div class="win " role="img" aria-label="agraCHAT, Antwort mit Quellen">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="it on">Chat</div><div class="it">Quellen</div><div class="it">Index</div><div class="h">Modell</div><div class="it">qwen3 · lokal</div></div>
@@ -990,9 +999,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraWAVES</h2>
         <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">Eigene Musikproduktions-Software, bewusst einfach gehalten. Sounds, Loops und Aufnahmen landen als Clips auf Spuren, dazu kommen Drums aus dem Raster und Melodien aus der Piano-Roll. Alles läuft lokal und ohne Bezahldienste. Als Nächstes folgt KI-Audio: Songs in Spuren trennen und Aufnahmen säubern.</span><span class="en">My own music production software, deliberately simple. Sounds, loops and recordings become clips on tracks, with drums from a step grid and melodies from a piano roll. Everything runs locally without paid services. Next up is AI audio: splitting songs into stems and cleaning up recordings.</span></p>
       <p class="up dplat">macOS</p>
-      <a class="demo-link up" href="demos/agrawaves.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agrawaves.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots "><div class="shot"><div class="win" role="img" aria-label="agraWAVES, Song mit fünf Spuren">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="h">Library</div><div class="it">Sounds <small>24</small></div><div class="it">Loops <small>9</small></div><div class="it">Recordings <small>3</small></div><div class="h">Project</div><div class="it on">Night Drive</div></div>
@@ -1042,9 +1052,10 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
         <h2>agraPAY</h2>
         <span class="pillst up"><span class="de">Demo</span><span class="en">Demo</span></span>
       </div>
+      <div class="dintro"><div class="dtxt">
       <p class="dlead"><span class="de">Wie fühlt sich eine Kasse an, wenn sie so ruhig ist wie eine Mac-App? agraPAY zeigt den ganzen Tag eines kleinen Cafés: verkaufen, bezahlen, Bon ausgeben, stornieren, Tische führen und abends den Tagesabschluss machen. Kleine Cafés brauchen eine Kasse, die schnell ist, ohne Schulung verständlich und die deutschen Regeln ernst nimmt (MwSt 7/19 %, Bonpflicht, TSE, GoBD).</span><span class="en">What does a till feel like when it is as calm as a Mac app? agraPAY shows a whole day in a small café: selling, taking payment, issuing receipts, voiding, managing tables and closing the day in the evening. Small cafés need a till that is fast, needs no training and takes German rules seriously (VAT 7/19 %, receipt obligation, TSE, GoBD).</span></p>
       <p class="up dplat">Web · macOS</p>
-      <a class="demo-link up" href="demos/agrapay.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a>
+      </div><a class="demo-link up" href="demos/agrapay.html"><span class="de">Demo ansehen</span><span class="en">View demo</span> ▶</a></div>
       <div class="shots"><div class="shot"><div class="win" role="img" aria-label="agraPAY, Kasse mit Warenkorb">
         <div class="side"><div class="dots"><i></i><i></i><i></i></div>
           <div class="h">agra KASSE</div><div class="it on">Kasse</div><div class="it">Bons</div><div class="it">Tagesabschluss</div><div class="it">Tische</div><div class="h">Verwaltung</div><div class="it">Artikel <small>24</small></div><div class="it">Einstellungen</div></div>
