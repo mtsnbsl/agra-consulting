@@ -407,8 +407,6 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
 /* Software: letzte Karte bei ungerader Anzahl mittig */
 #projekte-sec>.product:last-of-type:nth-of-type(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 80px)/2)}
 @media (max-width:700px){#projekte-sec>.product:last-of-type:nth-of-type(odd){width:100%}}
-.scigame{margin:0 0 36px}.scigame iframe{width:100%;height:720px;border:0;display:block;border-radius:14px;background:transparent;color-scheme:dark}
-.sciwin{display:block;width:100%;height:100%}
 
 .dintro{display:flex;align-items:center;gap:40px;margin:0 0 36px}
 .dintro .dtxt{flex:1;min-width:0}.dintro .dplat{margin:0}
@@ -718,35 +716,6 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
             <div class="row"><span><b>Summe</b></span><span><b>10,00 €</b></span></div>
           </div>
           <div class="paybtn">Bezahlen · Bar oder Karte</div>
-        </div>
-      </div>
-    </a>
-    <a class="product" href="#science">
-      <div class="txt">
-        <div class="up pnum" style="color:var(--muted)"><b>07</b><span class="st"><span class="de">In Arbeit</span><span class="en">In progress</span></span></div>
-        <h3>agraSCIENCE</h3>
-        <p><span class="de">Wissenschaft lernen wie in einem kleinen, vernetzten Wikipedia – zu jedem Thema ein Experiment. Man kommt nur weiter, wenn man die Aufgabe im Experiment löst.</span><span class="en">Learn science like in a small, linked Wikipedia – an experiment for every topic. You only move on once you solve the task in the experiment.</span></p>
-        <p class="up">macOS · <span class="de">Lernspiele im Browser</span><span class="en">learning games in the browser</span></p>
-        <p class="more up"><span class="de">Jetzt spielen</span><span class="en">Play now</span> →</p>
-      </div>
-      <div class="win" role="img" aria-label="agraSCIENCE, Experiment Schiefer Wurf">
-        <div class="side"><div class="dots"><i></i><i></i><i></i></div>
-          <div class="h">agra SCIENCE</div><div class="it">Reflexion</div><div class="it on">Schiefer Wurf</div><div class="it">Elastischer Stoß</div></div>
-        <div class="body">
-          <div class="title">Schiefer Wurf · Physik</div>
-          <svg class="sciwin" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="10" y1="108" x2="310" y2="108" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
-            <path d="M10 108 Q 90 20 170 108" fill="none" stroke="rgba(255,255,255,.18)"/>
-            <path d="M10 108 Q 120 40 230 108" fill="none" stroke="rgba(255,255,255,.18)"/>
-            <path d="M10 108 Q 135 -12 262 108" fill="none" stroke="#fff" stroke-width="2.2"/>
-            <circle cx="262" cy="108" r="4.5" fill="#fff"/>
-            <line x1="262" y1="108" x2="262" y2="94" stroke="#eda100" stroke-width="2"/>
-            <path d="M40 108 A 30 30 0 0 0 31 87" fill="none" stroke="#3987e5" stroke-width="1.5"/>
-            <text x="46" y="100" fill="#3987e5" font-size="9">45°</text>
-          </svg>
-          <div class="c"><div class="t">Aufgabe</div>
-            <div class="row"><span>Finde den weitesten Wurf</span><span class="pill g">45° ✓</span></div>
-            <div class="row"><span>Versuche</span><span>5 / 5</span></div></div>
         </div>
       </div>
     </a>
@@ -1144,38 +1113,6 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
           <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 07.12.2026: Demo fertig, im Browser und als Mac-App. Geplant: eigene Tischbereiche, mehrere Kassierer mit Kürzel auf dem Bon.</span><span class="en">As of 7 Dec 2026: demo complete, in the browser and as a Mac app. Planned: custom table areas, several cashiers with initials on the receipt.</span></p></div>
       </div>
       <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Das habe ich selbst festgelegt:</span><span class="en">This is what I decided myself:</span></p><ul><li><span class="de">Als Softwarebeispiel für Kunden gebaut</span><span class="en">Built as a software example for clients</span><span class="why"><span class="de">Damit man direkt ausprobieren kann, wie ich Software baue.</span><span class="en">So you can try out directly how I build software.</span></span></li><li><span class="de">Läuft ohne Server, die Daten bleiben im Browser</span><span class="en">Runs without a server, data stays in the browser</span></li><li><span class="de">Zusätzlich als eigene Mac-App</span><span class="en">Also available as its own Mac app</span></li></ul></div>
-      <a class="nextp up" href="#science"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraSCIENCE →</a>
-    </section>
-  </div>
-
-  <div class="view" id="v-science">
-    <section class="detail">
-      <a class="back up" href="#projekte">← <span class="de">Alle Software</span><span class="en">All software</span></a>
-      <div class="dhead">
-        <h2>agraSCIENCE</h2>
-        <span class="pillst up"><span class="de">In Arbeit</span><span class="en">In progress</span></span>
-      </div>
-      <p class="dlead"><span class="de">Wissenschaft lernen durch Ausprobieren. Die Themen sind vernetzt wie in einem kleinen Wikipedia: Schlagwörter im Text führen zum nächsten Thema. Zu jedem Thema gibt es ein Experiment mit einer Aufgabe – erst wenn man sie im Experiment löst, wird das nächste Thema freigeschaltet. Unten kannst du die ersten drei Lernspiele direkt spielen.</span><span class="en">Learning science by trying things out. Topics are linked like in a small Wikipedia: keywords in the text lead to the next topic. Every topic comes with an experiment and a task – only once you solve it in the experiment does the next topic unlock. You can play the first three learning games right here.</span></p>
-      <p class="up dplat">macOS · <span class="de">Lernspiele im Browser</span><span class="en">learning games in the browser</span></p>
-      <div class="scigame"><iframe id="sciframe" title="agraSCIENCE Lernspiele" loading="lazy" data-src="science/index.html"></iframe></div>
-      <p class="muted note"><span class="de">Web-Version der ersten Experimente (Reflexion, schiefer Wurf, elastischer Stoß). Der Fortschritt bleibt nur in deinem Browser.</span><span class="en">Web version of the first experiments (reflection, projectile motion, elastic collision). Progress stays in your browser only.</span></p>
-      <div class="label up" style="margin-top:56px"><span class="de">Aufbau</span><span class="en">Structure</span></div>
-      <div class="flow"><div class="node"><span class="de">Disziplin</span><span class="en">Discipline</span><small><span class="de">Physik zuerst</span><span class="en">physics first</span></small></div><span class="arr">→</span><div class="node"><span class="de">Themenfeld</span><span class="en">Topic</span><small><span class="de">vernetzter Artikel</span><span class="en">linked article</span></small></div><span class="arr">→</span><div class="node"><span class="de">Experiment</span><span class="en">Experiment</span><small><span class="de">Regler · Hilfslinien</span><span class="en">sliders · guides</span></small></div><span class="arr">→</span><div class="node"><span class="de">Aufgabe gelöst</span><span class="en">Task solved</span><small><span class="de">nächstes Thema frei</span><span class="en">next topic unlocked</span></small></div></div>
-      <div class="dgrid">
-        <div><div class="label up"><span class="de">Funktionen</span><span class="en">Features</span></div><ul>
-          <li><span class="de">Startseite mit Disziplinen und „Zuletzt besucht“</span><span class="en">Home screen with disciplines and “Recently visited”</span></li>
-          <li><span class="de">Vernetzte Artikel: Schlagwörter sind Links zu anderen Themen</span><span class="en">Linked articles: keywords link to other topics</span></li>
-          <li><span class="de">Interaktive Experimente mit Reglern und ein-/ausblendbaren Hilfslinien (Lot, Bahn, Vektoren)</span><span class="en">Interactive experiments with sliders and toggleable guides (normal, path, vectors)</span></li>
-          <li><span class="de">Freischalt-Spiel: mindestens fünf Versuche, „Fertig“, dann prüft die App den besten Versuch</span><span class="en">Unlock game: at least five attempts, “Done”, then the app checks the best attempt</span></li>
-          <li><span class="de">Zwei Hinweise pro Aufgabe</span><span class="en">Two hints per task</span></li>
-          <li><span class="de">Erste Experimente: Reflexion, Stöße, schiefer Wurf (auch mit Luftwiderstand)</span><span class="en">First experiments: reflection, collisions, projectile motion (also with air resistance)</span></li></ul></div>
-        <div><div class="label up"><span class="de">Technik</span><span class="en">Technology</span></div><div class="chips"><span>Swift · SwiftUI</span><span><span class="de">Inhalte als Markdown</span><span class="en">content as Markdown</span></span><span><span class="de">Web-Spiele: HTML · Canvas</span><span class="en">web games: HTML · Canvas</span></span></div>
-          <div class="label up" style="margin-top:28px"><span class="de">Stand</span><span class="en">Status</span></div><p class="muted"><span class="de">Stand 11.12.2026: Mac-App in Arbeit, Physik mit Mechanik und Optik. Später Chemie, Biologie, Mathematik, Informatik und Geschichte mit Karten- und Bildaufgaben.</span><span class="en">As of 11 Dec 2026: Mac app in progress, physics with mechanics and optics. Later chemistry, biology, maths, computer science and history with map and picture tasks.</span></p></div>
-      </div>
-      <div class="mine"><div class="label up"><span class="de">Für mich angepasst</span><span class="en">Customised for myself</span></div><p class="sub"><span class="de">Das habe ich selbst festgelegt:</span><span class="en">This is what I decided myself:</span></p><ul>
-        <li><span class="de">Weiter nur, wenn die Aufgabe im Experiment gelöst ist</span><span class="en">You only move on once the task is solved in the experiment</span><span class="why"><span class="de">Man lernt durch Ausprobieren, nicht durch Auswendiglernen.</span><span class="en">You learn by experimenting, not by memorising.</span></span></li>
-        <li><span class="de">Artikel vernetzt wie ein kleines Wikipedia</span><span class="en">Articles linked like a small Wikipedia</span><span class="why"><span class="de">Lernen durch Weiterklicken von Thema zu Thema.</span><span class="en">Learning by clicking from topic to topic.</span></span></li>
-        <li><span class="de">Start mit Physik, später weitere Fächer und Geschichte</span><span class="en">Starting with physics, more subjects and history later</span></li></ul></div>
       <a class="nextp up" href="#crm"><span class="de">Nächstes Beispiel</span><span class="en">Next example</span>: agraCRM →</a>
     </section>
   </div>
@@ -1607,12 +1544,12 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
 <script>
 (function(){
   var root=document.documentElement;
-  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","waves","pay","science","web","agent","phone","software","lebenslauf"];
-  var proj=["crm","trade","career","chat","waves","pay","science"], svcs=["web","agent","phone","software"];
+  var names=["start","projekte","ueber-mich","kontakt","impressum","datenschutz","crm","trade","career","chat","waves","pay","web","agent","phone","software","lebenslauf"];
+  var proj=["crm","trade","career","chat","waves","pay"], svcs=["web","agent","phone","software"];
   var sec=document.getElementById("leistungen-sec");
   function nav(h){document.querySelectorAll("aside nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)})}
   function show(){
-    var h=(location.hash||"").slice(1); if(h==="produkte"||h==="softwarebeispiele"||h==="software-uebersicht")h="projekte";if(h==="science"){var fr=document.getElementById("sciframe");if(fr&&!fr.src)fr.src=fr.dataset.src+"?lang="+(document.documentElement.lang||"de")}
+    var h=(location.hash||"").slice(1); if(h==="produkte"||h==="softwarebeispiele"||h==="software-uebersicht")h="projekte";
     if(h==="mail"||h==="sms")h="agent";
     var v=h==="leistungen"?"start":(names.indexOf(h)<0?"start":h);
     names.forEach(function(n){document.getElementById("v-"+n).classList.toggle("on",n===v)});
@@ -1625,8 +1562,7 @@ button.demo-link{border:0;font:inherit;cursor:pointer}
   },{passive:true});
   function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  window.addEventListener("message",function(e){if(e.data&&e.data.agraSciH){var sf=document.getElementById("sciframe");if(sf&&e.source===sf.contentWindow)sf.style.height=Math.ceil(e.data.agraSciH)+"px"}});
-  function setLang(l){root.setAttribute("data-lang",l);root.setAttribute("lang",l);try{var sf=document.getElementById("sciframe");if(sf&&sf.contentWindow)sf.contentWindow.postMessage({agraLang:l},"*")}catch(e){}
+  function setLang(l){root.setAttribute("data-lang",l);root.setAttribute("lang",l);
     document.querySelectorAll("[data-lang]").forEach(function(b){if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",b.dataset.lang===l)});}
   function setTheme(t){root.setAttribute("data-theme",t);
     document.querySelectorAll("button[data-theme]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.theme===t)});}
