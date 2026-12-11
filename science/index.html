@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>agraSCIENCE – Lernspiele</title>
+<style>
+:root{--b1:#112c74;--b2:#0b2261;--card:#141b2e;--card2:#1d2640;--ink:#fff;--dim:rgba(255,255,255,.62);--line:rgba(255,255,255,.12);--accent:#3987e5;--hit:#eda100;--ok:#2fbf4a;--bad:#e66767;--font:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:var(--font);font-size:14px}
+.app{display:grid;grid-template-columns:200px 1fr;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.side{background:linear-gradient(160deg,var(--b1),var(--b2));padding:16px 12px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:12px;letter-spacing:.12em;margin:4px 8px 14px}.logo b{font-weight:700}
+.h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:6px 8px 2px}
+.side button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:var(--dim);font-size:13px}
+.side button:hover{color:#fff}.side button.on{background:rgba(255,255,255,.14);color:#fff}
+.side button.lock{opacity:.55;cursor:not-allowed}
+.side button small{font-size:11px}
+.soon{padding:9px 10px;color:rgba(255,255,255,.35);font-size:13px}
+.main{padding:18px 20px 20px;display:grid;gap:14px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h2{margin:0;font-weight:500;font-size:20px}.crumb{color:var(--dim);font-size:12px}
+.intro{color:var(--dim);line-height:1.55;margin:0;max-width:70ch}
+canvas{width:100%;height:auto;display:block;background:#0e1424;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);touch-action:none}
+.row{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.box{background:var(--card2);border-radius:10px;padding:12px 14px;display:grid;gap:10px;align-content:start}
+.lab{font-size:12px;color:var(--dim)}
+.sl{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px}
+.sl input{width:100%;accent-color:var(--accent)}.sl b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{all:unset;cursor:pointer;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:13px}
+.btn.sec{background:rgba(255,255,255,.1);font-weight:500}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.chk{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:13px;cursor:pointer}
+.meas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.meas div{background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px}
+.meas span{display:block;font-size:11px;color:var(--dim)}.meas b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.task b.t{font-size:14px;font-weight:600;line-height:1.45}
+.att{display:grid;gap:4px;max-height:132px;overflow:auto;font-size:12.5px;font-variant-numeric:tabular-nums}
+.att div{display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.04)}
+.att div.best{background:rgba(237,161,0,.2)}
+.fb{padding:9px 11px;border-radius:8px;font-size:13px;line-height:1.45}
+.fb.no{background:rgba(230,103,103,.18)}.fb.ok{background:rgba(47,191,74,.2)}.fb.hint{background:rgba(57,135,229,.18)}
+.solved{color:var(--ok);font-size:12px;font-weight:600}
+@media (max-width:760px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;gap:4px;padding:10px}.logo,.h,.soon{display:none}.row{grid-template-columns:1fr}.meas{grid-template-columns:repeat(2,1fr)}.sl{grid-template-columns:96px 1fr 56px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side"></nav>
+  <main class="main" id="main"></main>
+</div>
+<script>
+(function(){
+"use strict";
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var lang=new URLSearchParams(location.search).get("lang")||load("agra-lang")||((navigator.language||"de").slice(0,2)==="de"?"de":"en");
+var solved={};try{solved=JSON.parse(load("agrascience-web")||"{}")}catch(e){solved={}}
+function saveSolved(){store("agrascience-web",JSON.stringify(solved))}
+function T(de,en){return lang==="en"?en:de}
+function f(n,d){return n.toLocaleString(lang==="en"?"en-GB":"de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})}
+
+/* ---------- Spiele ---------- */
+var G=9.81;
+function rangeFor(deg,v,drag){var a=deg*Math.PI/180,vx=v*Math.cos(a),vy=v*Math.sin(a),x=0,y=0,dt=0.002,pts=[[0,0]],k=drag?0.045:0,t=0;
+  while(t<20){var sp=Math.hypot(vx,vy);vx+=(-k*sp*vx)*dt;vy+=(-G-k*sp*vy)*dt;x+=vx*dt;y+=vy*dt;t+=dt;if(y<0)break;if(Math.round(t/dt)%10===0)pts.push([x,y])}
+  pts.push([x,0]);return {x:x,pts:pts,t:t};}
+function bestDrag(v){var b=0,ba=0;for(var a=10;a<=80;a+=0.5){var r=rangeFor(a,v,true).x;if(r>b){b=r;ba=a}}return ba}
+var V0=15,DRAG_BEST=bestDrag(V0);
+
+var games=[
+ {id:"reflexion",min:3,
+  title:function(){return T("Reflexion","Reflection")},
+  crumb:function(){return T("Physik · Optik","Physics · Optics")},
+  intro:function(){return T("Ein Lichtstrahl trifft einen Spiegel und wird zu 100 % zurückgeworfen. Das Lot steht senkrecht auf dem Spiegel. Stell den Einfallswinkel so ein, dass der Strahl das Ziel trifft.","A light ray hits a mirror and is reflected completely. The normal stands perpendicular to the mirror. Set the angle of incidence so the ray hits the target.")},
+  task:function(){return T("Triff das Ziel mit dem reflektierten Strahl.","Hit the target with the reflected ray.")},
+  question:function(){return T("Ist das ein Treffer?","Is that a hit?")},
+  wrong:function(){return T("Knapp daneben – schau, wo der Strahl auf den Spiegel trifft.","Just missed – look where the ray meets the mirror.")},
+  hints:function(){return [T("Am Spiegel ist der Ausfallswinkel genauso groß wie der Einfallswinkel.","At the mirror the angle of reflection equals the angle of incidence."),T("Versuch einen Winkel zwischen 45° und 55°.","Try an angle between 45° and 55°.")]},
+  result:function(b){return T("Richtig! Einfallswinkel = Ausfallswinkel, hier "+Math.round(b.x)+"°. Freigeschaltet: Schiefer Wurf.","Correct! Angle of incidence = angle of reflection, here "+Math.round(b.x)+"°. Unlocked: Projectile motion.")}},
+ {id:"wurf",min:5,
+  title:function(){return T("Schiefer Wurf","Projectile motion")},
+  crumb:function(){return T("Physik · Mechanik","Physics · Mechanics")},
+  intro:function(){return T("Ein Ball wird mit 15 m/s abgeworfen. Der Winkel entscheidet, wie weit er fliegt. Wirf mindestens fünfmal mit verschiedenen Winkeln und finde den weitesten Wurf. Danach kommt Luftwiderstand dazu.","A ball is thrown at 15 m/s. The angle decides how far it flies. Throw at least five times with different angles and find the longest throw. Then air resistance comes in.")},
+  task:function(s){return s.drag?T("Stufe 2 – mit Luftwiderstand: Welcher Winkel wirft jetzt am weitesten?","Level 2 – with air resistance: which angle throws furthest now?"):T("Stufe 1: Finde den Winkel mit der größten Wurfweite.","Level 1: find the angle with the longest range.")},
+  question:function(){return T("Ist das der weiteste Wurf?","Is that the longest throw?")},
+  wrong:function(){return T("Da geht noch mehr – probier Winkel rund um deinen besten Versuch.","You can do better – try angles around your best attempt.")},
+  hints:function(s){return s.drag?[T("Luftwiderstand bremst lange Flüge besonders stark.","Air resistance slows long flights down most."),T("Der beste Winkel liegt jetzt etwas unter 45°.","The best angle is now a bit below 45°.")]:[T("Zu flach: der Ball landet schnell. Zu steil: er fliegt hoch, aber nicht weit.","Too flat: the ball lands quickly. Too steep: it flies high but not far."),T("Ohne Luftwiderstand liegt das Optimum genau in der Mitte zwischen 0° und 90°.","Without air resistance the optimum is exactly halfway between 0° and 90°.")]},
+  result:function(b,s){return s.drag?T("Richtig! Mit Luftwiderstand fliegt der Ball bei etwa "+Math.round(DRAG_BEST)+"° am weitesten – flacher als ohne. Freigeschaltet: Stoß.","Correct! With air resistance the ball flies furthest at about "+Math.round(DRAG_BEST)+"° – flatter than without. Unlocked: Collisions."):T("Richtig, 45°! Weite = v²·sin(2α)/g ist bei 2α = 90° am größten. Weiter mit Stufe 2.","Correct, 45°! Range = v²·sin(2α)/g is largest at 2α = 90°. On to level 2.")}},
+ {id:"stoss",min:3,
+  title:function(){return T("Elastischer Stoß","Elastic collision")},
+  crumb:function(){return T("Physik · Mechanik","Physics · Mechanics")},
+  intro:function(){return T("Zwei gleich schwere Billardkugeln. Beim elastischen Stoß fliegt die getroffene Kugel entlang der Verbindungslinie der Mittelpunkte weiter – die stoßende Kugel weicht rechtwinklig dazu ab.","Two billiard balls of equal mass. In an elastic collision the struck ball moves along the line through both centres – the cue ball moves off at a right angle to it.")},
+  task:function(){return T("Stoß die weiße Kugel so, dass die blaue ins Loch rollt.","Strike the white ball so the blue one rolls into the pocket.")},
+  question:function(){return T("Ist die Kugel versenkt?","Is the ball potted?")},
+  wrong:function(){return T("Noch nicht drin – die blaue Kugel läuft immer in Richtung der Verbindungslinie.","Not in yet – the blue ball always follows the line between the centres.")},
+  hints:function(){return [T("Denk dir eine Linie vom Loch durch die blaue Kugel. Dort, wo sie auf der anderen Seite austritt, muss die weiße treffen.","Imagine a line from the pocket through the blue ball. The white ball must hit where that line comes out on the other side."),T("Probier kleine positive Winkel, etwa 4° bis 7°, in halben Grad-Schritten.","Try small positive angles, about 4° to 7°, in half-degree steps.")]},
+  result:function(b){return T("Versenkt! Impuls und Energie bleiben erhalten – bei gleicher Masse laufen beide Kugeln danach im rechten Winkel auseinander.","Potted! Momentum and energy are conserved – with equal masses both balls move apart at a right angle.")}}
+];
+
+function unlocked(i){if(i===0)return true;var p=games[i-1];return !!solved[p.id+(p.id==="wurf"?"2":"")]}
+
+/* ---------- Oberfläche ---------- */
+var cur=0,st,raf=0;
+var side=document.getElementById("side"),main=document.getElementById("main");
+function renderSide(){
+  var h='<div class="logo">agra <b>SCIENCE</b></div><div class="h">'+T("Physik","Physics")+'</div>';
+  games.forEach(function(g,i){var lk=!unlocked(i),done=solved[g.id+(g.id==="wurf"?"2":"")];
+    h+='<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lock":"")+'"'+(lk?' title="'+T("Erst das vorige Spiel lösen","Solve the previous game first")+'"':"")+'><span>'+(i+1)+' · '+g.title()+'</span><small>'+(lk?"🔒":done?"✓":"")+'</small></button>'});
+  h+='<div class="h">'+T("Bald","Soon")+'</div><div class="soon">'+T("Chemie · Biologie · Mathematik · Informatik","Chemistry · Biology · Maths · Computer science")+'</div>';
+  side.innerHTML=h;
+  side.querySelectorAll("button").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)){cur=i;open()}}});
+}
+function open(){cancelAnimationFrame(raf);var g=games[cur];
+  st={angle:g.id==="wurf"?30:g.id==="stoss"?0:20,att:[],phase:"exp",fb:null,hint:0,run:false,s:0,drag:g.id==="wurf"&&!!solved.wurf,guides:true};
+  renderSide();
+  main.innerHTML='<div class="top"><h2>'+g.title()+'</h2><span class="crumb">'+g.crumb()+'</span></div><p class="intro">'+g.intro()+'</p>'+
+   '<canvas id="cv" width="960" height="420"></canvas>'+
+   '<div class="row"><div class="box"><div class="sl"><span class="lab">'+(g.id==="stoss"?T("Stoßrichtung","Cue direction"):T("Winkel","Angle"))+'</span><input id="ang" type="range" min="'+(g.id==="stoss"?-40:g.id==="wurf"?5:5)+'" max="'+(g.id==="stoss"?40:g.id==="wurf"?85:60)+'" step="'+(g.id==="stoss"?0.5:1)+'" value="'+st.angle+'"><b id="angv"></b></div>'+
+   '<div class="btns"><button class="btn" id="go">'+(g.id==="wurf"?T("Werfen","Throw"):g.id==="stoss"?T("Stoßen","Strike"):T("Strahl starten","Fire ray"))+'</button><label class="chk"><input type="checkbox" id="gd" checked> '+T("Hilfslinien","Guides")+'</label></div>'+
+   '<div class="meas" id="meas"></div></div>'+
+   '<div class="box task" id="task"></div></div>';
+  var ang=document.getElementById("ang");
+  ang.oninput=function(){st.angle=+ang.value;st.run=false;st.s=0;st.done=false;draw();meas()};
+  document.getElementById("go").onclick=function(){st.s=0;st.run=true;st.done=false;st.t0=performance.now();loop()};
+  document.getElementById("gd").onchange=function(e){st.guides=e.target.checked;draw()};
+  draw();meas();task();
+}
+function record(a){st.att=st.att.filter(function(x){return x.key!==a.key});st.att.push(a);st.fb=null;if(st.phase==="conf")st.phase="exp";task()}
+function best(){return st.att.reduce(function(m,a){return !m||a.value>m.value?a:m},null)}
+function task(){var g=games[cur],el=document.getElementById("task"),b=best(),key=g.id+(g.id==="wurf"&&st.drag?"2":""),done=solved[key];
+  var h='<div style="display:flex;justify-content:space-between"><span class="lab">'+T("Aufgabe","Task")+'</span>'+(done?'<span class="solved">✓ '+T("Gelöst","Solved")+'</span>':"")+'</div><b class="t">'+g.task(st)+'</b>';
+  h+='<span class="lab">'+T("Versuche","Attempts")+' '+st.att.length+' / '+g.min+'</span><div class="att">';
+  st.att.slice().reverse().forEach(function(a){h+='<div class="'+(b&&a===b?"best":"")+'"><span>'+a.label+'</span><span>'+a.tag+'</span></div>'});
+  h+='</div>';
+  if(st.phase==="conf"&&b){h+='<b class="t">'+g.question()+'</b><span class="fb hint">'+T("Bester Versuch","Best attempt")+': '+b.label+' · '+b.tag+'</span><div class="btns"><button class="btn" id="yes">'+T("Ja","Yes")+'</button><button class="btn sec" id="no">'+T("Nein, weiter probieren","No, keep trying")+'</button></div>'}
+  else if(st.phase==="solved"){h+='<div class="fb ok">'+g.result(b,{drag:st.lastDrag})+'</div><div class="btns"><button class="btn" id="next">'+T("Weiter","Continue")+' →</button></div>'}
+  else{h+='<div class="btns"><button class="btn" id="stop"'+(st.att.length<g.min?" disabled":"")+'>'+T("Fertig","Done")+'</button>'+(st.hint<2?'<button class="btn sec" id="hint">'+T("Hinweis","Hint")+'</button>':"")+'</div>'}
+  if(st.fb)h+='<div class="fb no">'+st.fb+'</div>';
+  for(var i=0;i<st.hint;i++)h+='<div class="fb hint">'+g.hints(st)[i]+'</div>';
+  el.innerHTML=h;
+  var q=function(id){return document.getElementById(id)};
+  if(q("stop"))q("stop").onclick=function(){if(st.att.length>=g.min){st.phase="conf";task()}};
+  if(q("hint"))q("hint").onclick=function(){st.hint++;task()};
+  if(q("no"))q("no").onclick=function(){st.phase="exp";task()};
+  if(q("yes"))q("yes").onclick=function(){if(judge(g,b)){st.phase="solved";st.lastDrag=st.drag;solved[key]=1;saveSolved();renderSide();task()}else{st.phase="exp";st.fb=g.wrong();task()}};
+  if(q("next"))q("next").onclick=function(){if(g.id==="wurf"&&!st.lastDrag){open()}else if(cur<games.length-1){cur++;open()}else{open()}};
+}
+function judge(g,b){if(!b)return false;if(g.id==="reflexion"||g.id==="stoss")return b.hit;if(g.id==="wurf")return Math.abs(b.x-(st.drag?DRAG_BEST:45))<=(st.drag?2.5:2)}
+
+/* ---------- Zeichnen ---------- */
+var cv,ctx;function C(){cv=document.getElementById("cv");ctx=cv.getContext("2d")}
+function line(a,b,c,w,dash){ctx.save();ctx.strokeStyle=c;ctx.lineWidth=w||1;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore()}
+function dot(p,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.fill()}
+function ring(p,r,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(p[0],p[1],r,0,7);ctx.stroke()}
+function text(s,p,c,sz,al){var k=Math.max(1,Math.min(2.2,cv.width/(cv.clientWidth||cv.width)));ctx.fillStyle=c;ctx.font=Math.round((sz||13)*k)+"px Helvetica Neue,Helvetica,Arial";ctx.textAlign=al||"center";ctx.fillText(s,p[0],p[1])}
+var COL={w:"#fff",dim:"rgba(255,255,255,.55)",acc:"#3987e5",hit:"#eda100",ok:"#2fbf4a"};
+
+/* Reflexion: Welt 16x9, Spiegel y=0 */
+var R={W:16,H:7.6,src:[2,6],tg:[13,3.5],rad:0.55};
+function rGeo(){var a=st.angle*Math.PI/180,hp=[R.src[0]+R.src[1]*Math.tan(a),0];var tx=(R.W-hp[0])/Math.sin(a),ty=R.H/Math.cos(a),t=Math.min(tx,ty);var e=[hp[0]+t*Math.sin(a),t*Math.cos(a)];
+  var l1=Math.hypot(hp[0]-R.src[0],R.src[1]),l2=Math.hypot(e[0]-hp[0],e[1]);var dx=e[0]-hp[0],dy=e[1],u=Math.max(0,Math.min(1,((R.tg[0]-hp[0])*dx+R.tg[1]*dy)/(dx*dx+dy*dy)));
+  return {hp:hp,e:e,l1:l1,l2:l2,miss:Math.hypot(R.tg[0]-(hp[0]+u*dx),R.tg[1]-u*dy)}}
+function rP(x,y){var s=cv.width/R.W;return [x*s,cv.height-30-y*((cv.height-50)/R.H)]}
+
+/* Wurf: Welt 0..26 m x 0..10 m */
+var WW={W:26,H:10};function wP(x,y){return [40+x*(cv.width-60)/WW.W,cv.height-34-y*(cv.height-60)/WW.H]}
+
+/* Stoß: Tisch 0..2 x 0..1 (m) */
+var S={A:[0.75,0.55],B:[1.2,0.62],pk:[1.94,0.94],r:0.045,pr:0.09};
+function sP(x,y){var m=30,w=cv.width-2*m,h=cv.height-2*m;return [m+x*w/2,m+(1-y)*h]}
+function sGeo(){var a=st.angle*Math.PI/180,d=[Math.cos(a),Math.sin(a)];var fx=S.B[0]-S.A[0],fy=S.B[1]-S.A[1];var tca=fx*d[0]+fy*d[1],d2=fx*fx+fy*fy-tca*tca,R2=4*S.r*S.r;
+  if(tca<0||d2>R2)return {hit:false,d:d};var th=Math.sqrt(R2-d2),t=tca-th,C=[S.A[0]+d[0]*t,S.A[1]+d[1]*t];var n=[(S.B[0]-C[0])/(2*S.r),(S.B[1]-C[1])/(2*S.r)];
+  var vn=d[0]*n[0]+d[1]*n[1];var vb=[n[0]*vn,n[1]*vn],va=[d[0]-vb[0],d[1]-vb[1]];
+  var tp=(S.pk[0]-S.B[0])*n[0]+(S.pk[1]-S.B[1])*n[1];var px=S.B[0]+n[0]*tp-S.pk[0],py=S.B[1]+n[1]*tp-S.pk[1];var potted=tp>0&&Math.hypot(px,py)<S.pr;
+  return {hit:true,d:d,t:t,C:C,n:n,vn:vn,vb:vb,va:va,potted:potted}}
+
+function draw(){C();ctx.clearRect(0,0,cv.width,cv.height);var g=games[cur].id;
+ document.getElementById("angv").textContent=f(st.angle,g==="stoss"?1:0)+"°";
+ if(g==="reflexion"){var q=rGeo(),S0=rP(R.src[0],R.src[1]),H=rP(q.hp[0],0),Tg=rP(R.tg[0],R.tg[1]),sc=cv.width/R.W;
+  line(rP(0,0),rP(R.W,0),COL.w,4);for(var i=0;i<R.W;i+=0.5)line(rP(i,0),[rP(i,0)[0]-8,rP(i,0)[1]+8],"rgba(255,255,255,.3)",1);
+  dot(S0,8,COL.acc);text(T("Quelle","Source"),[S0[0],S0[1]-16],COL.dim,12);
+  var tr=R.rad*sc;ring(Tg,tr,COL.hit,3);ring(Tg,tr*.45,COL.hit,2);text(T("Ziel","Target"),[Tg[0],Tg[1]-tr-8],COL.hit,12);
+  line(S0,H,"rgba(255,255,255,.2)",1.5,[6,5]);
+  if(st.guides){line(H,[H[0],H[1]-150],"rgba(255,255,255,.6)",1.3,[5,4]);text(T("Lot","Normal"),[H[0]+18,H[1]-140],COL.dim,12);
+   ctx.strokeStyle=COL.acc;ctx.lineWidth=2;ctx.beginPath();ctx.arc(H[0],H[1],52,-Math.PI/2-st.angle*Math.PI/180,-Math.PI/2);ctx.stroke();text("α "+st.angle+"°",[H[0]-40,H[1]-62],COL.acc,13);
+   if(st.s>q.l1){ctx.strokeStyle=COL.hit;ctx.beginPath();ctx.arc(H[0],H[1],52,-Math.PI/2,-Math.PI/2+st.angle*Math.PI/180);ctx.stroke();text("β "+st.angle+"°",[H[0]+40,H[1]-62],COL.hit,13)}}
+  if(st.s>0){var tot=q.l1+q.l2,s=Math.min(st.s,tot),p;if(s<=q.l1){var k=s/q.l1;p=[R.src[0]+(q.hp[0]-R.src[0])*k,R.src[1]*(1-k)];line(S0,rP(p[0],p[1]),COL.w,2.2)}else{var k2=(s-q.l1)/q.l2;p=[q.hp[0]+(q.e[0]-q.hp[0])*k2,q.e[1]*k2];line(S0,H,COL.w,2.2);line(H,rP(p[0],p[1]),COL.w,2.2)}dot(rP(p[0],p[1]),6,COL.w)}
+ }
+ if(g==="wurf"){var gx=wP(0,0);line(wP(0,0),wP(WW.W,0),"rgba(255,255,255,.5)",2);
+  for(var m=0;m<=25;m+=5){var p0=wP(m,0);line(p0,[p0[0],p0[1]+6],COL.dim,1);text(m+" m",[p0[0],p0[1]+20],COL.dim,11)}
+  if(st.drag)text(T("Luftwiderstand an","Air resistance on"),[cv.width-20,24],COL.hit,12,"right");
+  st.att.forEach(function(a){var r=rangeFor(a.x,V0,st.drag);ctx.beginPath();r.pts.forEach(function(pt,i){var P=wP(pt[0],pt[1]);i?ctx.lineTo(P[0],P[1]):ctx.moveTo(P[0],P[1])});ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=1;ctx.stroke()});
+  var a=st.angle*Math.PI/180;if(st.guides){line(gx,[gx[0]+70*Math.cos(a),gx[1]-70*Math.sin(a)],COL.acc,3);ctx.strokeStyle=COL.acc;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(gx[0],gx[1],40,-a,0);ctx.stroke();text("α "+st.angle+"°",[gx[0]+62,gx[1]-10],COL.acc,13,"left")}
+  var b=best();if(b){var bp=wP(b.val,0);line([bp[0],bp[1]],[bp[0],bp[1]-18],COL.hit,2);text(T("Rekord","Best"),[bp[0],bp[1]-24],COL.hit,11)}
+  if(st.s>0){var r2=st.cur||rangeFor(st.angle,V0,st.drag),n=Math.min(r2.pts.length,Math.floor(st.s*r2.pts.length));ctx.beginPath();for(var j=0;j<n;j++){var P2=wP(r2.pts[j][0],r2.pts[j][1]);j?ctx.lineTo(P2[0],P2[1]):ctx.moveTo(P2[0],P2[1])}ctx.strokeStyle=COL.w;ctx.lineWidth=2.2;ctx.stroke();var lp=r2.pts[Math.max(0,n-1)];dot(wP(lp[0],lp[1]),7,COL.w)}else dot(gx,7,COL.w)
+ }
+ if(g==="stoss"){var q2=sGeo(),tl=sP(0,1),br=sP(2,0);ctx.fillStyle="#0f3b2c";ctx.fillRect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);ctx.strokeStyle="#5b3a1e";ctx.lineWidth=10;ctx.strokeRect(tl[0]-5,tl[1]-5,br[0]-tl[0]+10,br[1]-tl[1]+10);
+  var sc2=(cv.width-60)/2;dot(sP(S.pk[0],S.pk[1]),S.pr*sc2,"#05070c");
+  var A=sP(S.A[0],S.A[1]),B=sP(S.B[0],S.B[1]),pos=st.s;
+  ctx.save();ctx.beginPath();ctx.rect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);ctx.clip();
+  if(st.guides){var e=[S.A[0]+q2.d[0]*1.2,S.A[1]+q2.d[1]*1.2];line(A,sP(e[0],e[1]),"rgba(255,255,255,.3)",1.2,[6,5]);if(q2.hit){line(B,sP(S.B[0]+q2.n[0]*1.2,S.B[1]+q2.n[1]*1.2),"rgba(57,135,229,.6)",1.2,[4,4]);ring(sP(q2.C[0],q2.C[1]),S.r*sc2,"rgba(255,255,255,.35)",1)}}
+  function lim(p,v,L){var t=L;[[0,0],[1,1]].forEach(function(){});for(var k=0;k<2;k++){var lo=S.r,hi=(k?1:2)-S.r;if(v[k]>1e-9)t=Math.min(t,(hi-p[k])/v[k]);if(v[k]<-1e-9)t=Math.min(t,(lo-p[k])/v[k])}return [p[0]+v[0]*Math.max(0,t),p[1]+v[1]*Math.max(0,t)]}
+  var Ap=S.A,Bp=S.B;if(pos>0){if(!q2.hit||pos<=q2.t){Ap=lim(S.A,q2.d,pos)}else{var L2=pos-q2.t;Ap=lim(q2.C,q2.va,L2);Bp=q2.potted?[S.B[0]+q2.vb[0]*L2,S.B[1]+q2.vb[1]*L2]:lim(S.B,q2.vb,L2);if(q2.potted){var vbl=Math.hypot(q2.vb[0],q2.vb[1]),dd=Math.hypot(S.pk[0]-S.B[0],S.pk[1]-S.B[1]);if(L2*vbl>=dd)Bp=null}}}
+  function inP(p){return Math.hypot(p[0]-S.pk[0],p[1]-S.pk[1])<S.pr}
+  if(Bp)dot(sP(Bp[0],Bp[1]),S.r*sc2,"#3987e5");
+  dot(sP(Ap[0],Ap[1]),S.r*sc2,"#f4f4f4");ctx.restore();
+ }
+}
+function meas(){var g=games[cur].id,el=document.getElementById("meas"),it=[];
+ if(g==="reflexion"){var q=rGeo();it=[[T("Einfallswinkel","Incidence"),st.angle+"°"],[T("Ausfallswinkel","Reflection"),st.s>q.l1?st.angle+"°":"–"],[T("Auftreffpunkt","Hit point"),f(q.hp[0],1)+" m"],[T("Abstand Ziel","Miss"),st.done?f(q.miss,2)+" m":"–"]]}
+ if(g==="wurf"){var r=st.cur;it=[["v₀","15 m/s"],[T("Winkel","Angle"),st.angle+"°"],[T("Flugzeit","Flight time"),st.done&&r?f(r.t,2)+" s":"–"],[T("Weite","Range"),st.done&&r?f(r.x,2)+" m":"–"]]}
+ if(g==="stoss"){var q2=sGeo();it=[[T("Masse","Mass"),"A = B"],[T("Treffer","Contact"),q2.hit?T("ja","yes"):T("nein","no")],[T("Tempo blau","Blue speed"),q2.hit?Math.round(Math.abs(q2.vn)*100)+" %":"–"],[T("Winkel danach","Angle after"),q2.hit&&Math.hypot(q2.va[0],q2.va[1])>0.02?"90°":"–"]]}
+ el.innerHTML=it.map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")}
+function loop(){var g=games[cur].id;cancelAnimationFrame(raf);
+ if(g==="wurf")st.cur=rangeFor(st.angle,V0,st.drag);
+ var start=performance.now(),dur=g==="wurf"?1400:g==="reflexion"?1500:1800;
+ (function step(now){var k=Math.min(1,(now-start)/dur);
+  if(g==="reflexion"){var q=rGeo();st.s=k*(q.l1+q.l2)}
+  if(g==="wurf")st.s=k;
+  if(g==="stoss"){var q2=sGeo();st.potted=q2.potted;st.s=k*(q2.hit?q2.t+1.1:1.4)}
+  draw();
+  if(k<1){raf=requestAnimationFrame(step);return}
+  st.run=false;st.done=true;meas();finish(g)})(start);}
+function finish(g){
+ if(g==="reflexion"){var q=rGeo(),hit=q.miss<=R.rad;record({key:""+st.angle,x:st.angle,value:-q.miss,hit:hit,label:"α = "+st.angle+"°",tag:hit?T("Treffer","Hit"):T("daneben","miss")+" ("+f(q.miss,1)+" m)"})}
+ if(g==="wurf"){var r=st.cur;record({key:""+st.angle,x:st.angle,val:r.x,value:r.x,label:"α = "+st.angle+"°",tag:f(r.x,2)+" m"})}
+ if(g==="stoss"){var q2=sGeo();record({key:""+st.angle,x:st.angle,value:q2.potted?1:0,hit:q2.potted,label:T("Richtung ","Direction ")+f(st.angle,1)+"°",tag:q2.potted?T("versenkt","potted"):q2.hit?T("daneben","missed"):T("verfehlt","no contact")})}
+ draw();
+}
+window.addEventListener("storage",function(e){if(e.key==="agra-lang"&&e.newValue){lang=e.newValue;open()}});
+window.addEventListener("message",function(e){if(e.data&&e.data.agraLang){lang=e.data.agraLang;open()}});
+open();
+function tell(){try{parent.postMessage({agraSciH:document.querySelector(".app").offsetHeight},"*")}catch(e){}}
+if(window.ResizeObserver)new ResizeObserver(tell).observe(document.querySelector(".app"));tell();
+})();
+</script>
+</body>
+</html>
